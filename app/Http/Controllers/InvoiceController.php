@@ -8,6 +8,7 @@ use App\Actions\InvoiceStoreAction;
 use App\Actions\InvoiceUpdateDiscountAction;
 use App\Actions\InvoiceUpdatePaymentValueAction;
 use App\Actions\InvoiceUpdateRefundValueAction;
+use App\Enums\InvoiceElegantly\InvoiceElegantlyState;
 use App\Http\Requests\StoreInvoiceRequest;
 use App\Http\Requests\UpdateInvoiceDiscountRequest;
 use App\Http\Requests\UpdateInvoiceDueDateRequest;
@@ -17,20 +18,29 @@ use App\Http\Requests\UpdateInvoiceRefundValueRequest;
 use App\Models\Client;
 use App\Models\Company;
 use App\Models\Invoice;
+use App\Models\Invoice\InvoiceElegantly;
+use App\Models\Invoice\InvoiceItemElegantly;
 use App\Models\Vehicle;
 use App\Notifications\InvoiceSendClientRemainderNotification;
 use App\Traits\RelatedModelGuard;
 use App\Traits\ResponseMessage;
 use Brick\Money\Money;
+use Elegantly\Invoices\Collections\InvoiceDiscountCollection;
+use Elegantly\Invoices\Collections\InvoiceTaxCollection;
 use Elegantly\Invoices\Enums\InvoiceState;
 use Elegantly\Invoices\Enums\InvoiceType;
+use Elegantly\Invoices\InvoiceDiscount;
+use Elegantly\Invoices\InvoiceTax;
 use Elegantly\Invoices\Pdf\PdfInvoice;
 use Elegantly\Invoices\Pdf\PdfInvoiceItem;
+use Elegantly\Invoices\Support\Party;
+use Elegantly\Invoices\Support\PaymentInstruction;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 
 class InvoiceController extends Controller
@@ -212,6 +222,78 @@ class InvoiceController extends Controller
         $clientAddress = $invoice->client->address;
         $clientContact = $invoice->client->contact;
 
+        $internal = new InvoiceElegantly([
+            'type' => InvoiceType::Invoice,
+            'state' => InvoiceElegantlyState::DISPUTED,
+        ]);
+        $internal->configureSerialNumber(
+            format: 'PPP-YYCCCC',
+            prefix: 'INV',
+            year: now()->year,
+        );
+        $internal->seller_information = Party::make([
+            'company' => $invoice->company->name,
+            'email' => $companyContact->email,
+            'address' => [
+                'street' => $companyAddress->number . ' ' . $companyAddress->name,
+                'city' => $companyAddress->city->name,
+                'country' => $companyAddress->country->name,
+                'postal_code' => $companyAddress->postcode,
+            ],
+            'fields' => [
+                'Mobile:' => $companyContact->mobile,
+                'Landline:' => $companyContact->landline,
+                'Website:' => $companyContact->url,
+            ],
+        ]);
+        $internal->buyer_information = Party::make([
+            'name' => $invoice->client->name,
+            'email' => $clientContact->email,
+            'address' => [
+                'street' => $clientAddress->number . ' ' . $clientAddress->name,
+                'postal_code' => $clientAddress->postcode,
+                'country' => $clientAddress->country->name,
+            ],
+            'fields' => [
+                'Mobile:' => $clientContact->mobile,
+                'Landline:' => $clientContact->landline,
+                'Website:' => $clientContact->url,
+            ],
+        ]);
+        $internal->payment_instructions = [
+            new PaymentInstruction(
+                name: 'Bank transfer',
+                description: 'Use the invoice number as the reference.',
+                fields: ['IBAN' => 'GB12ACME12345678123456'],
+            )
+        ];
+        $internal->setItems([
+            new InvoiceItemElegantly([
+                'label' => 'Investigation',
+                'quantity' => 1,
+                'unit_price' => Money::of('153.00', 'EUR'),
+                'discounts' => new InvoiceDiscountCollection([
+                    new InvoiceDiscount(code: 'WELCOME', amount: Money::of('10.00', 'EUR')),
+                ]),
+                'taxes' => new InvoiceTaxCollection([
+                    new InvoiceTax(type: 'vat', country: 'RO', percentage: 20.00),
+                ]),
+            ]),
+            new InvoiceItemElegantly([
+                'label' => 'Replacing Part',
+                'description' => 'Oil Pan replaced + gasket',
+                'quantity' => 1,
+                'unit_price' => Money::of('1374.21', 'EUR'),
+                'taxes' => new InvoiceTaxCollection([
+                    new InvoiceTax(type: 'vat', country: 'RO', percentage: 20.00),
+                ]),
+            ]),
+        ]);
+
+        DB::transaction(fn () => $internal->denormalize()->saveWithItems());
+        // $internal->denormalize()->save();
+        return $internal->toPdfInvoice()->stream();
+
         $inv = PdfInvoice::make([
             'type' => InvoiceType::Invoice,
             'state' => InvoiceState::tryFrom($invoice->status->value) ?? InvoiceState::Pending,
@@ -226,8 +308,9 @@ class InvoiceController extends Controller
                 'email' => $companyContact->email,
                 'address' => [
                     'street' => $companyAddress->number . ' ' . $companyAddress->name,
-                    'postal_code' => $companyAddress->postcode,
+                    'city' => $companyAddress->city->name,
                     'country' => $companyAddress->country->name,
+                    'postal_code' => $companyAddress->postcode,
                 ],
                 'fields' => [
                     'Mobile:' => $companyContact->mobile,
@@ -250,10 +333,16 @@ class InvoiceController extends Controller
                 ],
             ],
             'items' => [
-                ...$invoice->items->flatMap(fn ($item) => $item->lineItems->map(fn ($lineItem) => new PdfInvoiceItem(
+                ...$invoice->items->flatMap(fn($item) => $item->lineItems->map(fn($lineItem) => new PdfInvoiceItem(
                     label: $item->job_name->label() . ' ' . $lineItem->type->label(),
-                    price: Money::of($lineItem->total_cost, 'EUR'),
                     description: $item->workorder_number,
+                    unit_price: Money::of($lineItem->total_cost, 'EUR'),
+                    taxes: new InvoiceTaxCollection([
+                        new InvoiceTax(type: 'vat', percentage: 20)
+                    ]),
+                    discounts: new InvoiceDiscountCollection([
+                        new InvoiceDiscount(label: 'Manual Discount', percentage: 10)
+                    ])
                 ))),
             ],
             'paymentInstructions' => [
@@ -267,17 +356,13 @@ class InvoiceController extends Controller
                     ],
                 ],
             ],
-            'subtotal_amount' => Money::of($invoice->subtotal, 'EUR'),
-            'discount_amount' => Money::of(5, 'EUR'),
-            'price_tax' => Money::of(20, 'EUR'),
-            // 'total_amount' => Money::of($invoice->total, 'EUR'),
             'fields' => [
                 'Customer reference' => 'CUS-26738-00001',
-            ],
+            ]
         ]);
 
 
-        $inv->denormalize();
+        $inv->denormalize(force: true);
 
         return $inv->stream();
     }

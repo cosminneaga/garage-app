@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Models\Invoice\InvoiceElegantly;
+use App\Models\Invoice\InvoiceItemElegantly;
 use Brick\Math\RoundingMode;
 use Elegantly\Invoices\Enums\InvoiceType;
 use Elegantly\Invoices\InvoiceDiscount;
 use Elegantly\Invoices\InvoiceTax;
-use Elegantly\Invoices\Models\Invoice;
-use Elegantly\Invoices\Models\InvoiceItem;
 use Elegantly\Invoices\Support\Address;
 use Elegantly\Invoices\Support\Identity;
 use Elegantly\Invoices\Support\Party;
@@ -16,8 +16,8 @@ use Elegantly\Invoices\Support\TaxId;
 
 return [
 
-    'model_invoice' => Invoice::class,
-    'model_invoice_item' => InvoiceItem::class,
+    'model_invoice' => InvoiceElegantly::class,
+    'model_invoice_item' => InvoiceItemElegantly::class,
     'discount_class' => InvoiceDiscount::class,
     'tax_class' => InvoiceTax::class,
     'party_class' => Party::class,
@@ -32,7 +32,7 @@ return [
          * If true, will generate a serial number on creation
          * If false, you will have to set the serial_number yourself
          */
-        'auto_generate' => false,
+        'auto_generate' => true,
 
         /**
          * Define the serial number format used for each invoice type
