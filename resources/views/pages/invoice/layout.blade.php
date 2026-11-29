@@ -1,9 +1,13 @@
+@push('styles')
+    @vite('resources/css/invoice.css')
+@endpush
+
 @php
     $font = data_get($invoice->templateData, 'font');
     $fonts = data_get($invoice->templateData, 'fonts', []);
 @endphp
 
-<!DOCTYPE html>
+{{-- <!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -27,6 +31,7 @@
 
 <body>
 
+    <x-button>Submit</x-button>
     <div class="fixed -left-12 -right-12 -top-12">
         @include('invoices::default.includes.header', ['invoice' => $invoice])
     </div>
@@ -36,7 +41,13 @@
     </div>
 
     @include('invoices::default.invoice', ['invoice' => $invoice])
-
 </body>
 
-</html>
+</html> --}}
+
+
+<x-layout::index>
+
+        @include('invoices::default.invoice', ['invoice' => $invoice])
+
+</x-layout::index>

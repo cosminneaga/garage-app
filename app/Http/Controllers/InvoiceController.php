@@ -40,7 +40,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 
 class InvoiceController extends Controller
@@ -61,17 +60,116 @@ class InvoiceController extends Controller
         ]);
     }
 
-    public function modelCreate(Request $request, string|int $model_id): View
+    public function modelCreate(Request $request, string|int $model_id)
     {
         self::guard('update', $request, $model_id);
         $this->authorize('store', Invoice::class);
 
-        return view('pages.invoice.create.index', [
-            'resource' => self::$entity,
-            'vehicle' => self::$entity->vehicle,
-            'client' => self::$entity->client,
-            'company' => self::$entity->company,
-        ]);
+        // return view('pages.invoice.create.index', [
+        //     'resource' => self::$entity,
+        //     'vehicle' => self::$entity->vehicle,
+        //     'client' => self::$entity->client,
+        //     'company' => self::$entity->company,
+        // ]);
+
+        // $invoice = new InvoiceElegantly([
+        //     'type' => InvoiceType::Invoice,
+        //     'state' => InvoiceElegantlyState::DISPUTED,
+        // ]);
+        // $invoice->configureSerialNumber(
+        //     format: 'PPP-YYCCCC',
+        //     prefix: 'INV',
+        //     year: now()->year,
+        // );
+
+        $companyAddress = self::$entity->company->address;
+        $companyContact = self::$entity->company->contact;
+        $clientAddress = self::$entity->client->address;
+        $clientContact = self::$entity->client->contact;
+
+        // dd(self::$entity->workorders);
+
+        $invoice = PdfInvoice::make([
+            'type' => InvoiceType::Invoice,
+            'state' => InvoiceElegantlyState::PAID_PARTIALLY,
+            'serial_number' => self::$entity->number,
+            'created_at' => self::$entity->created_at,
+            'due_at' => null,
+            'paid_at' => null,
+            'description' => 'Thank you for your business. This invoice has been created using Garage Application.',
+            'logo' => asset('logo-4x3.webp'),
+            'seller' => [
+                'company' => self::$entity->company->name,
+                'email' => $companyContact->email,
+                'address' => [
+                    'street' => $companyAddress->number . ' ' . $companyAddress->name,
+                    'city' => $companyAddress->city->name,
+                    'country' => $companyAddress->country->name,
+                    'postal_code' => $companyAddress->postcode,
+                ],
+                'fields' => [
+                    'Mobile:' => $companyContact->mobile,
+                    'Landline:' => $companyContact->landline,
+                    'Website:' => $companyContact->url,
+                ],
+            ],
+            'buyer' => [
+                'name' => self::$entity->client->name,
+                'email' => $companyContact->email,
+                'address' => [
+                    'street' => $clientAddress->number . ' ' . $clientAddress->name,
+                    'postal_code' => $clientAddress->postcode,
+                    'country' => $clientAddress->country->name,
+                ],
+                'fields' => [
+                    'Mobile:' => $clientContact->mobile,
+                    'Landline:' => $clientContact->landline,
+                    'Website:' => $clientContact->url,
+                ],
+            ],
+            'paymentInstructions' => [
+                [
+                    'name' => 'Bank Transfer',
+                    'description' => 'Use the invoice number as the payment reference.',
+                    'fields' => [
+                        'IBAN' => 'GB12ACME12345678123456',
+                        'SWIFT/BIC' => 'ACMEGB2L',
+                        'Reference' => self::$entity->number,
+                    ],
+                ],
+            ],
+            // 'items' => [
+            //     ...self::$entity->items->flatMap(fn($item) => $item->lineItems->map(fn($lineItem) => new PdfInvoiceItem(
+            //         label: $item->job_name->label() . ' ' . $lineItem->type->label(),
+            //         description: $item->workorder_number,
+            //         unit_price: Money::of($lineItem->total_cost, 'EUR'),
+            //         taxes: new InvoiceTaxCollection([
+            //             new InvoiceTax(type: 'vat', percentage: 20)
+            //         ]),
+            //         discounts: new InvoiceDiscountCollection([
+            //             new InvoiceDiscount(label: 'Manual Discount', percentage: 10)
+            //         ])
+            //     ))),
+            // ],
+            'items' => [
+                [
+                    'label' => 'Replacing Part',
+                    'description' => 'Oil Pan replaced + gasket',
+                    'quantity' => 1,
+                    'unit_price' => Money::of('1374.21', 'EUR'),
+                    'taxes' => new InvoiceTaxCollection([
+                        new InvoiceTax(type: 'vat', country: 'RO', percentage: 20.00),
+                    ]),
+                    'discounts' => new InvoiceDiscountCollection([
+                        new InvoiceDiscount(code: '1stPurchase', percentage: 20)
+                    ]),
+                ]
+            ],
+        ])->denormalize();
+
+        return view('pages.invoice.create', ['invoice' => $invoice]);
+        dd($invoice);
+        return $invoice->view();
     }
 
     public function modelStore(
@@ -290,8 +388,9 @@ class InvoiceController extends Controller
             ]),
         ]);
 
-        DB::transaction(fn () => $internal->denormalize()->saveWithItems());
+        // DB::transaction(fn () => $internal->denormalize()->saveWithItems());
         // $internal->denormalize()->save();
+        $internal->denormalize();
         return $internal->toPdfInvoice()->stream();
 
         $inv = PdfInvoice::make([

@@ -28,7 +28,7 @@
         rel="icon"
     >
 
-    @vite (['resources/css/app.css', 'resources/js/app.js'])
+    @vite (['resources/css/app.css', 'resources/js/app.js', 'resources/css/invoice.css'])
 </head>
 
 <body class="bg-neutral-200 text-black dark:bg-gray-800 dark:text-white">

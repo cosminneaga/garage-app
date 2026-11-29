@@ -1,0 +1,406 @@
+
+/* --------------------------------------------------
+   Theme variables
+-------------------------------------------------- */
+
+:root {
+    /* Colors */
+    --invoice-bg: #0e0e10;
+    --invoice-surface: #1e293b;
+    --invoice-surface-alt: #263449;
+    --invoice-border: #334155;
+
+    --invoice-primary: #60a5fa;
+    --invoice-primary-dark: #172554;
+    --invoice-primary-soft: #1e3a5f;
+
+    --invoice-text: #e2e8f0;
+    --invoice-text-muted: #94a3b8;
+    --invoice-text-subtle: #64748b;
+    --invoice-text-inverse: #ffffff;
+
+    --invoice-total-bg: #1e3a5f;
+    --invoice-total-border: #60a5fa;
+
+    /* Font families */
+    --invoice-font-family: DejaVu Sans, sans-serif;
+
+    /* Font sizes (previous sizes × 1.2) */
+    --invoice-font-xs: 10.8px;
+    --invoice-font-sm: 12px;
+    --invoice-font-base: 13.2px;
+    --invoice-font-md: 14.4px;
+    --invoice-font-lg: 18px;
+    --invoice-font-xl: 32.4px;
+
+    /* Line heights */
+    --invoice-line-height: 1.5;
+    --invoice-line-height-tight: 1.25;
+    --invoice-line-height-relaxed: 1.8;
+
+    /* Letter spacing */
+    --invoice-letter-spacing: 0.5px;
+    --invoice-letter-spacing-wide: 0.8px;
+    --invoice-letter-spacing-heading: 1px;
+
+    /* Spacing */
+    --invoice-spacing-xs: 4px;
+    --invoice-spacing-sm: 8px;
+    --invoice-spacing-md: 12px;
+    --invoice-spacing-lg: 18px;
+    --invoice-spacing-xl: 24px;
+    --invoice-spacing-2xl: 28px;
+    --invoice-spacing-3xl: 36px;
+}
+
+/* --------------------------------------------------
+   Page and base typography
+-------------------------------------------------- */
+.invoice-container {
+    width: 100%;
+    padding: var(--invoice-spacing-xl);
+    background: var(--invoice-bg);
+    color: var(--invoice-text);
+    font-family: var(--invoice-font-family);
+    font-size: var(--invoice-font-base);
+    line-height: var(--invoice-line-height);
+    position: relative;
+}
+
+/* --------------------------------------------------
+   Invoice header
+-------------------------------------------------- */
+
+.invoice-header {
+    width: 100%;
+    margin-bottom: var(--invoice-spacing-3xl);
+    border-bottom: 2px solid var(--invoice-primary);
+    border-collapse: collapse;
+}
+
+.invoice-header td {
+    padding: 0 0 22px;
+    vertical-align: top;
+}
+
+.invoice-header h1 {
+    margin: 0 0 5px;
+    padding: 0;
+    color: var(--invoice-text-inverse);
+    font-size: var(--invoice-font-xl);
+    line-height: var(--invoice-line-height-tight);
+    font-weight: bold;
+    letter-spacing: var(--invoice-letter-spacing);
+    text-transform: uppercase;
+}
+
+.invoice-header h1 strong {
+    font-weight: bold;
+}
+
+.invoice-header h1 + p {
+    display: inline-block;
+    margin: 0 0 20px;
+    padding: var(--invoice-spacing-xs) var(--invoice-spacing-sm);
+    border-radius: 3px;
+    background: var(--invoice-primary-soft);
+    color: var(--invoice-primary);
+    font-size: var(--invoice-font-xs);
+    font-weight: bold;
+    letter-spacing: var(--invoice-letter-spacing-wide);
+    text-transform: uppercase;
+}
+
+.invoice-header table {
+    width: auto;
+    border-collapse: collapse;
+}
+
+.invoice-header table td {
+    padding: 3px var(--invoice-spacing-md) 3px 0;
+    color: var(--invoice-text-muted);
+    font-size: var(--invoice-font-sm);
+    vertical-align: top;
+}
+
+.invoice-header table td strong {
+    color: var(--invoice-text);
+    font-weight: bold;
+}
+
+.invoice-header img {
+    display: inline-block;
+    max-width: 150px;
+    max-height: 90px;
+}
+
+/* --------------------------------------------------
+   Seller, buyer and shipping information
+-------------------------------------------------- */
+
+.invoice-parties {
+    width: 100%;
+    margin-bottom: var(--invoice-spacing-3xl);
+    border-collapse: collapse;
+}
+
+.invoice-parties td {
+    padding: 0 var(--invoice-spacing-lg) 0 0;
+    color: var(--invoice-text-muted);
+    font-size: var(--invoice-font-sm);
+    line-height: var(--invoice-line-height);
+    vertical-align: top;
+}
+
+.invoice-parties td:last-child {
+    padding-right: 0;
+}
+
+.invoice-party-heading {
+    display: block;
+    margin: 0 0 var(--invoice-spacing-md);
+    padding: 0 0 7px;
+    border-bottom: 1px solid var(--invoice-border);
+    color: var(--invoice-primary);
+    font-size: var(--invoice-font-xs);
+    font-weight: bold;
+    letter-spacing: var(--invoice-letter-spacing-heading);
+    text-transform: uppercase;
+}
+
+.invoice-parties strong {
+    color: var(--invoice-text);
+    font-weight: bold;
+}
+
+/* --------------------------------------------------
+   Invoice items table
+-------------------------------------------------- */
+
+.invoice-items {
+    width: 100%;
+    margin-bottom: var(--invoice-spacing-2xl);
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+.invoice-items thead {
+    display: table-header-group;
+}
+
+.invoice-items thead tr {
+    background: var(--invoice-primary-dark);
+}
+
+.invoice-items th {
+    padding: 11px 9px;
+    border: 0;
+    color: var(--invoice-text-inverse);
+    font-size: var(--invoice-font-xs);
+    font-weight: bold;
+    letter-spacing: var(--invoice-letter-spacing);
+    text-align: left;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+.invoice-items th:first-child {
+    padding-left: var(--invoice-spacing-md);
+}
+
+.invoice-items th:last-child {
+    padding-right: var(--invoice-spacing-md);
+    text-align: right;
+}
+
+/* Item rows */
+
+.invoice-item-row {
+    page-break-inside: avoid;
+}
+
+.invoice-item-row td {
+    padding: var(--invoice-spacing-md) 9px;
+    border-bottom: 1px solid var(--invoice-border);
+    color: var(--invoice-text-muted);
+    font-size: var(--invoice-font-sm);
+    vertical-align: top;
+}
+
+.invoice-item-row td:first-child {
+    padding-left: var(--invoice-spacing-md);
+}
+
+.invoice-item-row td:last-child {
+    padding-right: var(--invoice-spacing-md);
+}
+
+.invoice-item-row-even {
+    background: var(--invoice-surface);
+}
+
+.invoice-item-row td p {
+    margin: 0;
+}
+
+.invoice-item-row td p strong {
+    color: var(--invoice-text);
+    font-size: var(--invoice-font-sm);
+    font-weight: bold;
+}
+
+.invoice-item-row td p + p {
+    padding-top: 5px;
+    color: var(--invoice-text-muted);
+    font-size: var(--invoice-font-xs);
+    line-height: var(--invoice-line-height);
+}
+
+/* --------------------------------------------------
+   Subtotal, discounts and taxes
+-------------------------------------------------- */
+
+.invoice-summary-row {
+    page-break-inside: avoid;
+}
+
+.invoice-summary-row td {
+    padding: 9px;
+    color: var(--invoice-text);
+    font-size: var(--invoice-font-base);
+    vertical-align: middle;
+}
+
+.invoice-summary-row td:first-child {
+    padding-left: var(--invoice-spacing-md);
+}
+
+/* .invoice-summary-row td:nth-child(2) {
+    color: var(--invoice-text-muted);
+} */
+
+.invoice-summary-row td:last-child {
+    padding-right: var(--invoice-spacing-md);
+    color: var(--invoice-text);
+    font-weight: bold;
+    text-align: right;
+}
+
+.invoice-muted-row td {
+    color: var(--invoice-text-muted);
+    font-size: var(--invoice-font-base);
+}
+
+.invoice-muted-row td:last-child {
+    color: var(--invoice-text-muted);
+    font-weight: normal;
+}
+
+/* --------------------------------------------------
+   Final total
+-------------------------------------------------- */
+
+.invoice-total-row {
+    page-break-inside: avoid;
+}
+
+.invoice-total-row td {
+    padding: 15px 9px;
+    border-top: 2px solid var(--invoice-total-border);
+    border-bottom: 0;
+    /* background: var(--invoice-total-bg); */
+    color: var(--invoice-text-inverse);
+    font-size: var(--invoice-font-md);
+    font-weight: bold;
+    vertical-align: middle;
+}
+
+.invoice-total-row td:first-child {
+    border-radius: 4px 0 0 4px;
+    font-size: var(--invoice-font-lg);
+}
+
+.invoice-total-row td:last-child {
+    padding-right: var(--invoice-spacing-md);
+    border-radius: 0 4px 4px 0;
+    color: var(--invoice-primary);
+    font-size: var(--invoice-font-lg);
+    text-align: right;
+}
+
+/* --------------------------------------------------
+   Description
+-------------------------------------------------- */
+
+.invoice-description {
+    margin-top: var(--invoice-spacing-2xl);
+    color: var(--invoice-text-muted);
+    font-size: var(--invoice-font-sm);
+    line-height: var(--invoice-line-height-relaxed);
+}
+
+.invoice-description h1,
+.invoice-description h2,
+.invoice-description h3,
+.invoice-description strong {
+    color: var(--invoice-text);
+}
+
+.invoice-description h1,
+.invoice-description h2,
+.invoice-description h3 {
+    margin-bottom: var(--invoice-spacing-sm);
+    font-size: var(--invoice-font-md);
+}
+
+/* --------------------------------------------------
+   Payment instructions
+-------------------------------------------------- */
+
+.invoice-payment-instructions {
+    margin-top: 34px;
+    padding-top: var(--invoice-spacing-lg);
+    border-top: 1px solid var(--invoice-border);
+    page-break-inside: avoid;
+}
+
+.invoice-payment-instructions h1,
+.invoice-payment-instructions h2,
+.invoice-payment-instructions h3 {
+    margin-bottom: var(--invoice-spacing-sm);
+    color: var(--invoice-text);
+    font-size: var(--invoice-font-md);
+    font-weight: bold;
+}
+
+.invoice-payment-instructions p {
+    margin: var(--invoice-spacing-xs) 0;
+    color: var(--invoice-text-muted);
+    font-size: var(--invoice-font-sm);
+    line-height: var(--invoice-line-height);
+}
+
+.invoice-payment-instructions strong {
+    color: var(--invoice-text);
+}
+
+/* --------------------------------------------------
+   General PDF rendering improvements
+-------------------------------------------------- */
+
+.invoice-container table {
+    page-break-inside: auto;
+}
+
+.invoice-container tr {
+    page-break-inside: avoid;
+}
+
+.invoice-container img {
+    page-break-inside: avoid;
+}
+
+.invoice-container p {
+    orphans: 2;
+    widows: 2;
+}

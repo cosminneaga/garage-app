@@ -124,7 +124,7 @@ return [
             /**
              * Supported values are: 'DejaVu Sans', 'Helvetica', 'Courier', 'Times', 'Symbol', 'ZapfDingbats'.
              */
-            'defaultFont' => 'Helvetica',
+            'defaultFont' => 'DejaVu Sans',
 
             // Custom font storage: Required if using Google Fonts
             'fontDir' => storage_path('app/dompdf'),
@@ -152,13 +152,13 @@ return [
              * Note: 'Arimo' is recommended as it provides superior symbol support
              * compared to Helvetica, while maintaining a similar aesthetic.
              */
-            'font' => null,
+            'font' => 'Arimo',
 
             /**
              * List of Google Font URLs to be imported into the document.
              */
             'fonts' => [
-                // 'https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap',
+                'https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap',
             ],
         ],
 
