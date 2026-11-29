@@ -25,6 +25,7 @@ class PartFactory extends Factory
             'part_number' => fake()->ean8(),
             'serial_number' => fake()->ean13(),
             'notes' => fake()->paragraph(2),
+            'brand' => 1,
         ];
     }
 }

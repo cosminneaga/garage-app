@@ -6,7 +6,6 @@ use App\Enums\Related\RelatedModel;
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
-use App\Http\Controllers\CarInfoController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompanyScheduleController;
@@ -21,6 +20,7 @@ use App\Http\Controllers\SuperController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VehicleController;
+use App\Http\Controllers\VehicleInfoController;
 use App\Http\Controllers\WorkorderController;
 use App\Http\Controllers\WorkorderOperationController;
 use App\Http\Controllers\WorkorderOperationLabourTimeController;
@@ -149,13 +149,13 @@ Route::controller(PartController::class)
         });
     });
 
-Route::controller(CarInfoController::class)
+Route::controller(VehicleInfoController::class)
     ->middleware(['auth', 'role:super|administrator|manager|user'])
     ->group(function () {
-        Route::match(['QUERY'], '/car/makes/search', 'makeSearch')->name('car.makes.search');
-        Route::get('/car/makes', 'makes')->name('car.makes');
-        Route::get('/car/makes/{make}/models', 'models')->name('car.makes.models');
-        Route::get('/car/makes/{make}/models/{model}/data', 'data')->name('car.makes.models.data');
+        Route::match(['QUERY'], '/vehicle/info/makes/search', 'makeSearch')->name('vehicle.info.makes.search');
+        Route::get('/vehicle/info/makes', 'makes')->name('vehicle.info.makes');
+        Route::get('/vehicle/info/makes/{make}/models', 'models')->name('vehicle.info.makes.models');
+        Route::get('/vehicle/info/makes/{make}/models/{model}/data', 'data')->name('vehicle.info.makes.models.data');
     });
 
 Route::controller(SupplierController::class)

@@ -1,16 +1,16 @@
 <?php
 
-namespace Database\Factories;
+namespace Database\Factories\Vehicle;
 
-use App\Models\CarData;
-use App\Models\CarMake;
-use App\Models\CarModel;
+use App\Models\Vehicle\VehicleData;
+use App\Models\Vehicle\VehicleMake;
+use App\Models\Vehicle\VehicleModel;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<CarData>
+ * @extends Factory<VehicleData>
  */
-class CarDataFactory extends Factory
+class VehicleDataFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -38,8 +38,8 @@ class CarDataFactory extends Factory
                 'Continuously Variable (CVT)',
                 'Dual-Clutch (DCT)',
             ]),
-            'make_id' => CarMake::factory(),
-            'model_id' => CarModel::factory(),
+            'make_id' => VehicleMake::factory(),
+            'model_id' => VehicleModel::factory(),
         ];
     }
 }

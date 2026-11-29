@@ -1,14 +1,14 @@
 <?php
 
-namespace Database\Factories;
+namespace Database\Factories\Vehicle;
 
-use App\Models\CarMake;
+use App\Models\Vehicles\VehicleMake;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<CarMake>
+ * @extends Factory<VehicleMake>
  */
-class CarMakeFactory extends Factory
+class VehicleMakeFactory extends Factory
 {
     /**
      * Define the model's default state.

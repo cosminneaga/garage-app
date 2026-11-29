@@ -34,6 +34,7 @@
                     <td class="px-6 py-4">{{ $row[$column->value] }}</td>
                 @endforeach
 
+								{{-- !!! these actions should lead to vehicle edit page --}}
                 <!-- ACTION COLUMNS -->
                 @if ($edit || $delete || $restore)
                     <x-table.extension.action

@@ -1,15 +1,15 @@
 <?php
 
-namespace Database\Factories;
+namespace Database\Factories\Vehicle;
 
-use App\Models\CarMake;
-use App\Models\CarModel;
+use App\Models\Vehicle\VehicleMake;
+use App\Models\Vehicle\VehicleModel;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<CarModel>
+ * @extends Factory<VehicleModel>
  */
-class CarModelFactory extends Factory
+class VehicleModelFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -21,7 +21,7 @@ class CarModelFactory extends Factory
         return [
             'name' => fake()->randomElement(['A3', 'Corolla', 'Tiguan', 'RAV4']),
             'class' => fake()->randomElement(['Small/Mini', 'Medium', 'Executive', 'MPV']),
-            'make_id' => CarMake::factory(),
+            'make_id' => VehicleMake::factory(),
         ];
     }
 }

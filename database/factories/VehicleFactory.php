@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Enums\Type\FuelType;
 use App\Enums\Status\VehicleStatus;
+use App\Enums\Type\FuelType;
 use App\Models\Vehicle;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -26,6 +26,9 @@ class VehicleFactory extends Factory
             'registration' => fake()->numerify('BH##LOH'),
             'fuel' => fake()->randomElement(FuelType::values()),
             'status' => fake()->randomElement(VehicleStatus::values()),
+            'make_id' => 1,
+            'model_id' => 1,
+            'data_id' => 1,
         ];
     }
 }

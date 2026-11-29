@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Override;
 use App\Enums\Status\VehicleStatus;
 use App\Enums\Type\FuelType;
+use App\Models\Vehicle\VehicleData;
+use App\Models\Vehicle\VehicleMake;
+use App\Models\Vehicle\VehicleModel;
 use App\Policies\VehiclePolicy;
 use App\Traits\Blameable;
 use Database\Factories\VehicleFactory;
@@ -22,6 +24,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Laravel\Scout\Searchable;
+use Override;
 use Spatie\Activitylog\Models\Activity;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 
@@ -48,21 +51,21 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @property Carbon|null $updated_at
  * @property-read Collection<int, Activity> $activitiesAsSubject
  * @property-read int|null $activities_as_subject_count
- * @property-read Collection<int, Booking> $bookings
+ * @property-read Collection<int, \App\Models\Booking> $bookings
  * @property-read int|null $bookings_count
- * @property-read Collection<int, Company> $companies
+ * @property-read Collection<int, \App\Models\Company> $companies
  * @property-read int|null $companies_count
  * @property-read Model|\Eloquent|null $createdByActor
- * @property-read User|null $creator
- * @property-read CarData|null $data
+ * @property-read \App\Models\User|null $creator
+ * @property-read VehicleData|null $data
  * @property-read Model|\Eloquent|null $deletedByActor
- * @property-read User|null $deletor
- * @property-read CarMake|null $make
- * @property-read CarModel|null $model
+ * @property-read \App\Models\User|null $deletor
+ * @property-read VehicleMake|null $make
+ * @property-read VehicleModel|null $model
  * @property-read Model|\Eloquent|null $updatedByActor
- * @property-read User|null $updater
- * @property-read Workorder|null $workorder
- * @method static VehicleFactory factory($count = null, $state = [])
+ * @property-read \App\Models\User|null $updater
+ * @property-read \App\Models\Workorder|null $workorder
+ * @method static \Database\Factories\VehicleFactory factory($count = null, $state = [])
  * @method static Builder<static>|Vehicle newModelQuery()
  * @method static Builder<static>|Vehicle newQuery()
  * @method static Builder<static>|Vehicle onlyTrashed()
@@ -90,7 +93,6 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @method static Builder<static>|Vehicle withTrashed(bool $withTrashed = true)
  * @method static Builder<static>|Vehicle withoutTrashed()
  * @mixin \Eloquent
- * @mixin IdeHelperVehicle
  */
 #[UsePolicy(VehiclePolicy::class)]
 #[Fillable([
@@ -158,16 +160,16 @@ class Vehicle extends Model
 
     public function make(): BelongsTo
     {
-        return $this->belongsTo(CarMake::class, 'make_id');
+        return $this->belongsTo(VehicleMake::class, 'make_id');
     }
 
     public function model(): BelongsTo
     {
-        return $this->belongsTo(CarModel::class, 'model_id');
+        return $this->belongsTo(VehicleModel::class, 'model_id');
     }
 
     public function data(): BelongsTo
     {
-        return $this->belongsTo(CarData::class, 'data_id');
+        return $this->belongsTo(VehicleData::class, 'data_id');
     }
 }

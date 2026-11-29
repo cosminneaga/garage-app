@@ -17724,6 +17724,23 @@ namespace Illuminate\Support\Facades {
         }
 
         /**
+         * Gets the format associated with the structured syntax suffix of the mime type.
+         *
+         * Unlike getFormat(), registered formats take no part in the resolution: only
+         * the "+suffix" of an "application/*" mime type is considered, e.g.
+         * "application/vnd.api+json" -> "json". Use it when the underlying
+         * serialization format matters more than the registered alias.
+         *
+         * @see https://datatracker.ietf.org/doc/html/rfc6839
+         * @static
+         */
+        public static function getStructuredSuffixFormat($mimeType)
+        {
+            //Method inherited from \Symfony\Component\HttpFoundation\Request 
+            return \Illuminate\Http\Request::getStructuredSuffixFormat($mimeType);
+        }
+
+        /**
          * Associates a format with mime types.
          *
          * @param string|string[] $mimeTypes The associated mime types (the preferred one must be the first as it will be used as the content type)
@@ -17926,8 +17943,7 @@ namespace Illuminate\Support\Facades {
         }
 
         /**
-         * Gets the Etags.
-         *
+         * @return list<string>
          * @static
          */
         public static function getETags()
@@ -32343,9 +32359,6 @@ namespace  {
     class Priority extends \App\Enums\Priority {}
     class JobName extends \App\Enums\JobName {}
     class PaymentMethod extends \App\Enums\PaymentMethod {}
-    class CarMake extends \App\Models\CarMake {}
-    class CarModel extends \App\Models\CarModel {}
-    class CarData extends \App\Models\CarData {}
     class RelatedModel extends \App\Enums\Related\RelatedModel {}
     class BladeFormHelper extends \App\Helpers\BladeFormHelper {}
     class BladeModalHelper extends \App\Helpers\BladeModalHelper {}
