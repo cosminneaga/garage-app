@@ -183,91 +183,6 @@ namespace App\Models{
 /**
  * @property int $id
  * @property string $name
- * @property int $cylinders
- * @property float $displacement
- * @property string $drive
- * @property string $transmission
- * @property int $make_id
- * @property int $model_id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
- * @property-read int|null $activities_as_subject_count
- * @method static \Database\Factories\CarDataFactory factory($count = null, $state = [])
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarData newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarData newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarData query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarData whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarData whereCylinders($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarData whereDisplacement($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarData whereDrive($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarData whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarData whereMakeId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarData whereModelId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarData whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarData whereTransmission($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarData whereUpdatedAt($value)
- * @mixin \Eloquent
- */
-	#[\AllowDynamicProperties]
-	class IdeHelperCarData {}
-}
-
-namespace App\Models{
-/**
- * @property int $id
- * @property string $name
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
- * @property-read int|null $activities_as_subject_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\CarModel> $models
- * @property-read int|null $models_count
- * @method static \Database\Factories\CarMakeFactory factory($count = null, $state = [])
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarMake newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarMake newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarMake query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarMake whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarMake whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarMake whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarMake whereUpdatedAt($value)
- * @mixin \Eloquent
- */
-	#[\AllowDynamicProperties]
-	class IdeHelperCarMake {}
-}
-
-namespace App\Models{
-/**
- * @property int $id
- * @property string $name
- * @property string $class
- * @property int $make_id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
- * @property-read int|null $activities_as_subject_count
- * @property-read \App\Models\CarMake $make
- * @method static \Database\Factories\CarModelFactory factory($count = null, $state = [])
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarModel newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarModel newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarModel query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarModel whereClass($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarModel whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarModel whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarModel whereMakeId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarModel whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CarModel whereUpdatedAt($value)
- * @mixin \Eloquent
- */
-	#[\AllowDynamicProperties]
-	class IdeHelperCarModel {}
-}
-
-namespace App\Models{
-/**
- * @property int $id
- * @property string $name
  * @property string $email
  * @property bool $active
  * @property \Illuminate\Support\Carbon|null $email_verified_at
@@ -1038,11 +953,8 @@ namespace App\Models{
  * @property-read int|null $companies_count
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $createdByActor
  * @property-read \App\Models\User|null $creator
- * @property-read \App\Models\CarData|null $data
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $deletedByActor
  * @property-read \App\Models\User|null $deletor
- * @property-read \App\Models\CarMake|null $make
- * @property-read \App\Models\CarModel|null $model
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $updatedByActor
  * @property-read \App\Models\User|null $updater
  * @property-read \App\Models\Workorder|null $workorder
@@ -1077,6 +989,48 @@ namespace App\Models{
  */
 	#[\AllowDynamicProperties]
 	class IdeHelperVehicle {}
+}
+
+namespace App\Models\Vehicles{
+/**
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
+ * @property-read int|null $activities_as_subject_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleData newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleData newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleData query()
+ * @mixin \Eloquent
+ */
+	#[\AllowDynamicProperties]
+	class IdeHelperVehicleData {}
+}
+
+namespace App\Models\Vehicles{
+/**
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
+ * @property-read int|null $activities_as_subject_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Vehicles\VehicleModel> $models
+ * @property-read int|null $models_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleMake newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleMake newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleMake query()
+ * @mixin \Eloquent
+ */
+	#[\AllowDynamicProperties]
+	class IdeHelperVehicleMake {}
+}
+
+namespace App\Models\Vehicles{
+/**
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
+ * @property-read int|null $activities_as_subject_count
+ * @property-read \App\Models\Vehicles\VehicleMake|null $make
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleModel newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleModel newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleModel query()
+ * @mixin \Eloquent
+ */
+	#[\AllowDynamicProperties]
+	class IdeHelperVehicleModel {}
 }
 
 namespace App\Models{

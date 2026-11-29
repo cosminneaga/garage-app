@@ -2,12 +2,12 @@
 
 namespace Database\Seeders;
 
-use App\Models\CarData;
-use App\Models\CarMake;
-use App\Models\CarModel;
+use App\Models\Vehicle\VehicleData;
+use App\Models\Vehicle\VehicleMake;
+use App\Models\Vehicle\VehicleModel;
 use Illuminate\Database\Seeder;
 
-class CarSeeder extends Seeder
+class VehicleSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -18,8 +18,8 @@ class CarSeeder extends Seeder
         include './database/assets/json/vehicles/models.php';
         include './database/assets/json/vehicles/data.php';
 
-        CarMake::factory()->createMany($makes);
-        CarModel::factory()->createMany($models);
-        CarData::factory()->createMany($data);
+        VehicleMake::factory()->createMany($makes);
+        VehicleModel::factory()->createMany($models);
+        VehicleData::factory()->createMany($data);
     }
 }

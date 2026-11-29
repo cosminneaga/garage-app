@@ -6,9 +6,6 @@ use App\Enums\UserRole;
 use App\Enums\WeekDays;
 use App\Helpers\FileStorageHelper;
 use App\Models\Address;
-use App\Models\CarData;
-use App\Models\CarMake;
-use App\Models\CarModel;
 use App\Models\Client;
 use App\Models\Company;
 use App\Models\Contact;
@@ -16,6 +13,7 @@ use App\Models\Part;
 use App\Models\Supplier;
 use App\Models\User;
 use App\Models\Vehicle;
+use App\Models\Vehicle\VehicleMake;
 use App\Models\World\Country;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
@@ -35,6 +33,14 @@ class LocalEnv extends Seeder
             dump('World database has been seeded. Continuing.');
         } else {
             dump('World database has not been seeded. Please seed using command: composer migrate:world');
+            return;
+        }
+
+        // 2. check if vehicles database has been seeded
+        if (VehicleMake::query()->exists()) {
+            dump('Vehicle database has been seeded. Continuing.');
+        } else {
+            dump('Vehicle database has not been seeded. Please seed using command: composer migrate:vehicle');
             return;
         }
 
@@ -181,32 +187,14 @@ class LocalEnv extends Seeder
         $company->clients()->attach($client);
 
         // 8. create vehicle & attach to company
-        $vehicle = Vehicle::factory()->create();
+        $vehicle = Vehicle::factory()->create([
+            'make_id' => 1,
+            'model_id' => 1,
+            'data_id' => 1,
+        ]);
         $company->vehicles()->attach($vehicle);
 
-        // 9. create default cars
-        $carMake = CarMake::factory()->create(['name' => 'BMW']);
-        $carModel = CarModel::factory()->create([
-            'make_id' => $carMake->id,
-            'name' => 'E60 530D',
-            'class' => 'Sport',
-        ]);
-        $carData = CarData::factory()->create([
-            'make_id' => $carMake->id,
-            'model_id' => $carModel->id,
-            'name' => '7-Speed Automatic, Rear-Wheel Drive, 6 cylinders inline, 3.0L',
-            'cylinders' => 6,
-            'displacement' => 3.0,
-            'drive' => 'Rear-Wheel Drive (RWD)',
-            'transmission' => 'Automatic',
-        ]);
-        $vehicle->update([
-            'make_id' => $carMake->id,
-            'model_id' => $carModel->id,
-            'data_id' => $carData->id,
-        ]);
-
-        // 10. create parts & attach to suupplier
-        Part::factory(10)->create(['supplier_id' => $supplier->id, 'brand' => $carMake->id]);
+        // 9. create parts & attach to suupplier
+        Part::factory(10)->create(['supplier_id' => $supplier->id, 'brand' => 1]);
     }
 }

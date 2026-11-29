@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
+use App\Models\Vehicle\VehicleMake;
 use App\Traits\Blameable;
 use Database\Factories\PartFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -31,7 +32,7 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @property string|null $notes
  * @property float $item_price
  * @property float $commercial_markup
- * @property int $brand
+ * @property VehicleMake|null $brand
  * @property int $supplier_id
  * @property int|null $created_by
  * @property int|null $updated_by
@@ -42,16 +43,16 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @property-read Collection<int, Activity> $activitiesAsSubject
  * @property-read int|null $activities_as_subject_count
  * @property-read Model|\Eloquent|null $createdByActor
- * @property-read User|null $creator
+ * @property-read \App\Models\User|null $creator
  * @property-read Model|\Eloquent|null $deletedByActor
- * @property-read User|null $deletor
- * @property-read Collection<int, WorkorderOperation> $operations
+ * @property-read \App\Models\User|null $deletor
+ * @property-read Collection<int, \App\Models\WorkorderOperation> $operations
  * @property-read int|null $operations_count
  * @property-read mixed $selling_price
- * @property-read Supplier|null $supplier
+ * @property-read \App\Models\Supplier|null $supplier
  * @property-read Model|\Eloquent|null $updatedByActor
- * @property-read User|null $updater
- * @method static PartFactory factory($count = null, $state = [])
+ * @property-read \App\Models\User|null $updater
+ * @method static \Database\Factories\PartFactory factory($count = null, $state = [])
  * @method static Builder<static>|Part newModelQuery()
  * @method static Builder<static>|Part newQuery()
  * @method static Builder<static>|Part onlyTrashed()
@@ -76,7 +77,6 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @method static Builder<static>|Part withTrashed(bool $withTrashed = true)
  * @method static Builder<static>|Part withoutTrashed()
  * @mixin \Eloquent
- * @mixin IdeHelperPart
  */
 #[Fillable([
     'name',
@@ -144,5 +144,10 @@ class Part extends Model
     public function supplier(): BelongsTo
     {
         return $this->belongsTo(Supplier::class);
+    }
+
+    public function brand(): BelongsTo
+    {
+        return $this->belongsTo(VehicleMake::class, 'brand');
     }
 }

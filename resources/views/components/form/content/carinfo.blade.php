@@ -20,7 +20,7 @@
         data_id: null,
 
         async setMakes() {
-            const response = await fetch('/car/makes');
+            const response = await fetch('/vehicle/info/makes');
             this.makes = await response.json();
 
             if (response.ok && this.makes.length > 0) {
@@ -30,7 +30,7 @@
         async setModels(make_id) {
             if (!make_id) return;
 
-            const response = await fetch('/car/makes/' + make_id + '/models');
+            const response = await fetch('/vehicle/info/makes/' + make_id + '/models');
             this.models = await response.json();
 
             if (response.ok && this.models.length > 0) {
@@ -40,7 +40,7 @@
         async setData(make_id, model_id) {
             if (!make_id || !model_id) return;
 
-            const response = await fetch('/car/makes/' + make_id + '/models/' + model_id + '/data');
+            const response = await fetch('/vehicle/info/makes/' + make_id + '/models/' + model_id + '/data');
             this.data = await response.json();
 
             if (response.ok && this.data.length > 0) {

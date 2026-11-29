@@ -58,12 +58,12 @@
     },
     "scripts": {
         "migrate:world" : [
+						"@php artisan world:refresh --force",
             "@php -d memory_limit=2G artisan db:seed --class=WorldSeeder"
         ],
-        "migrate:local:vehicle": [
-            "@php artisan migrate:fresh",
-            "@php artisan db:seed --class=LocalEnv",
-            "@php -d memory_limit=2G artisan db:seed --class=CarSeeder"
+        "migrate:vehicle": [
+            "@php artisan migrate:refresh --database=vehicles --path=database/migrations/vehicles",
+            "@php -d memory_limit=2G artisan db:seed --class=VehicleSeeder"
         ],
         "migrate:local": [
             "@php artisan migrate:fresh",

@@ -1,10 +1,7 @@
 <?php
 
-use App\Enums\Type\FuelType;
 use App\Enums\Status\VehicleStatus;
-use App\Models\CarData;
-use App\Models\CarMake;
-use App\Models\CarModel;
+use App\Enums\Type\FuelType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -28,9 +25,9 @@ return new class () extends Migration {
             $table->longText('notes')->nullable();
             $table->longText('diagnostic_information')->nullable();
 
-            $table->foreignIdFor(CarMake::class, 'make_id')->nullable()->constrained();
-            $table->foreignIdFor(CarModel::class, 'model_id')->nullable()->constrained();
-            $table->foreignIdFor(CarData::class, 'data_id')->nullable()->constrained();
+            $table->unsignedBigInteger('make_id')->nullable();
+            $table->unsignedBigInteger('model_id')->nullable();
+            $table->unsignedBigInteger('data_id')->nullable();
 
             $table->auditColumns();
 
