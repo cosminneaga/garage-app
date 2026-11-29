@@ -12,7 +12,7 @@ class ResourceStringHelper
 {
     public static function address(Address $address): string
     {
-        $result = $address->street_number . ' ' . $address->street . ', ' . $address->postcode;
+        $result = $address->number . ' ' . $address->name . ', ' . $address->postcode;
 
         if ($address->building) {
             $result .= ', Building ' . $address->building;

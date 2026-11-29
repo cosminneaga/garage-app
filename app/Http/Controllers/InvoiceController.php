@@ -207,10 +207,10 @@ class InvoiceController extends Controller
         // dd($invoice->status);
         // dd(InvoiceState::tryFrom($invoice->status->value) ?? InvoiceState::Pending);
 
-        $companyAddress = $invoice->company->addresses()->first();
-        $companyContact = $invoice->company->contacts()->first();
-        $clientAddress = $invoice->client->addresses()->first();
-        $clientContact = $invoice->client->contacts()->first();
+        $companyAddress = $invoice->company->address;
+        $companyContact = $invoice->company->contact;
+        $clientAddress = $invoice->client->address;
+        $clientContact = $invoice->client->contact;
 
         $inv = PdfInvoice::make([
             'type' => InvoiceType::Invoice,
@@ -225,7 +225,7 @@ class InvoiceController extends Controller
                 'company' => $invoice->company->name,
                 'email' => $companyContact->email,
                 'address' => [
-                    'street' => $companyAddress->street_number . ' ' . $companyAddress->street,
+                    'street' => $companyAddress->number . ' ' . $companyAddress->name,
                     'postal_code' => $companyAddress->postcode,
                     'country' => $companyAddress->country->name,
                 ],
@@ -239,7 +239,7 @@ class InvoiceController extends Controller
                 'name' => $invoice->client->name,
                 'email' => $companyContact->email,
                 'address' => [
-                    'street' => $clientAddress->street_number . ' ' . $clientAddress->street,
+                    'street' => $clientAddress->number . ' ' . $clientAddress->name,
                     'postal_code' => $clientAddress->postcode,
                     'country' => $clientAddress->country->name,
                 ],
@@ -263,9 +263,16 @@ class InvoiceController extends Controller
                     'fields' => [
                         'IBAN' => 'GB12ACME12345678123456',
                         'SWIFT/BIC' => 'ACMEGB2L',
-                        'Reference' => 'INV-260001',
+                        'Reference' => $invoice->number,
                     ],
                 ],
+            ],
+            'subtotal_amount' => Money::of($invoice->subtotal, 'EUR'),
+            'discount_amount' => Money::of(5, 'EUR'),
+            'price_tax' => Money::of(20, 'EUR'),
+            // 'total_amount' => Money::of($invoice->total, 'EUR'),
+            'fields' => [
+                'Customer reference' => 'CUS-26738-00001',
             ],
         ]);
 

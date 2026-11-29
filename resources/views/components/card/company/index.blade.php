@@ -11,10 +11,8 @@
     <p class="text-sm"><b>Tax ID:</b> {{ $company->tax_id }}</p>
 
     <h4 class="font-bold">Address:</h4>
-    <p class="text-sm">{{ ResourceStringHelper::address($company->addresses[0]) }}</p>
+    <p class="text-sm">{{ ResourceStringHelper::address($company->address) }}</p>
 
-    <h4 class="font-bold">Contacts: </h4>
-    @foreach ($company->contacts as $contact)
-        <p class="text-sm">{{ ResourceStringHelper::contact($contact) }}</p>
-    @endforeach
+    <h4 class="font-bold">Contact: </h4>
+    <p class="text-sm">{{ ResourceStringHelper::contact($company->contact) }}</p>
 </x-card>

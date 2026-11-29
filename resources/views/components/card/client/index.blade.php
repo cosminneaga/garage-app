@@ -11,10 +11,8 @@
     <p class="text-sm"><b>Email:</b> {{ $client->email }} </p>
 
     <h4 class="font-bold">Address:</h4>
-    <p class="text-sm">{{ ResourceStringHelper::address($client->addresses[0]) }}</p>
+    <p class="text-sm">{{ ResourceStringHelper::address($client->address) }}</p>
 
-    <h4 class="font-bold">Contacts: </h4>
-    @foreach ($client->contacts as $contact)
-        <p class="text-sm">{{ ResourceStringHelper::contact($contact) }}</p>
-    @endforeach
+    <h4 class="font-bold">Contact: </h4>
+    <p class="text-sm">{{ ResourceStringHelper::contact($client->contact) }}</p>
 </x-card>
