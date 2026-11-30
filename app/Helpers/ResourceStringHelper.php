@@ -12,7 +12,9 @@ class ResourceStringHelper
 {
     public static function address(Address|null $address): string|null
     {
-        if (!$address) return null;
+        if (!$address instanceof Address) {
+            return null;
+        }
 
         $result = $address->number . ' ' . $address->name . ', ' . $address->postcode;
 
@@ -33,7 +35,9 @@ class ResourceStringHelper
 
     public static function contact(Contact|null $contact): string|null
     {
-        if (!$contact) return null;
+        if (!$contact instanceof Contact) {
+            return null;
+        }
 
         $result = $contact->email;
 
@@ -54,7 +58,9 @@ class ResourceStringHelper
 
     public static function part(Part|null $part): string|null
     {
-        if (!$part) return null;
+        if (!$part instanceof Part) {
+            return null;
+        }
 
         $result = $part->manufacturer . ' ' . $part->name;
 

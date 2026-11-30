@@ -51,21 +51,21 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @property Carbon|null $updated_at
  * @property-read Collection<int, Activity> $activitiesAsSubject
  * @property-read int|null $activities_as_subject_count
- * @property-read Collection<int, \App\Models\Booking> $bookings
+ * @property-read Collection<int, Booking> $bookings
  * @property-read int|null $bookings_count
- * @property-read Collection<int, \App\Models\Company> $companies
+ * @property-read Collection<int, Company> $companies
  * @property-read int|null $companies_count
  * @property-read Model|\Eloquent|null $createdByActor
- * @property-read \App\Models\User|null $creator
+ * @property-read User|null $creator
  * @property-read VehicleData|null $data
  * @property-read Model|\Eloquent|null $deletedByActor
- * @property-read \App\Models\User|null $deletor
+ * @property-read User|null $deletor
  * @property-read VehicleMake|null $make
  * @property-read VehicleModel|null $model
  * @property-read Model|\Eloquent|null $updatedByActor
- * @property-read \App\Models\User|null $updater
- * @property-read \App\Models\Workorder|null $workorder
- * @method static \Database\Factories\VehicleFactory factory($count = null, $state = [])
+ * @property-read User|null $updater
+ * @property-read Workorder|null $workorder
+ * @method static VehicleFactory factory($count = null, $state = [])
  * @method static Builder<static>|Vehicle newModelQuery()
  * @method static Builder<static>|Vehicle newQuery()
  * @method static Builder<static>|Vehicle onlyTrashed()
@@ -93,6 +93,7 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @method static Builder<static>|Vehicle withTrashed(bool $withTrashed = true)
  * @method static Builder<static>|Vehicle withoutTrashed()
  * @mixin \Eloquent
+ * @mixin IdeHelperVehicle
  */
 #[UsePolicy(VehiclePolicy::class)]
 #[Fillable([

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Models\Vehicle;
 
+use Illuminate\Support\Carbon;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Builder;
 use Database\Factories\Vehicle\VehicleMakeFactory;
 use Illuminate\Database\Eloquent\Attributes\Connection;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -16,19 +19,20 @@ use Laravel\Scout\Searchable;
 /**
  * @property int $id
  * @property string $name
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Vehicle\VehicleModel> $models
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read Collection<int, VehicleModel> $models
  * @property-read int|null $models_count
- * @method static \Database\Factories\Vehicle\VehicleMakeFactory factory($count = null, $state = [])
- * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleMake newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleMake newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleMake query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleMake whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleMake whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleMake whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleMake whereUpdatedAt($value)
+ * @method static VehicleMakeFactory factory($count = null, $state = [])
+ * @method static Builder<static>|VehicleMake newModelQuery()
+ * @method static Builder<static>|VehicleMake newQuery()
+ * @method static Builder<static>|VehicleMake query()
+ * @method static Builder<static>|VehicleMake whereCreatedAt($value)
+ * @method static Builder<static>|VehicleMake whereId($value)
+ * @method static Builder<static>|VehicleMake whereName($value)
+ * @method static Builder<static>|VehicleMake whereUpdatedAt($value)
  * @mixin \Eloquent
+ * @mixin IdeHelperVehicleMake
  */
 #[Connection('vehicles')]
 #[Fillable([

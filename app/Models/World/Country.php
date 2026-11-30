@@ -10,17 +10,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
- * @property-read Collection<int, \App\Models\World\City> $cities
+ * @property-read Collection<int, City> $cities
  * @property-read int|null $cities_count
- * @property-read \App\Models\World\City|null $currency
- * @property-read \App\Models\World\Record|null $record
- * @property-read Collection<int, \App\Models\World\State> $states
+ * @property-read City|null $currency
+ * @property-read Record|null $record
+ * @property-read Collection<int, State> $states
  * @property-read int|null $states_count
- * @property-read \App\Models\World\Timezone|null $timezone
+ * @property-read Timezone|null $timezone
  * @method static Builder<static>|Country newModelQuery()
  * @method static Builder<static>|Country newQuery()
  * @method static Builder<static>|Country query()
  * @mixin \Eloquent
+ * @mixin IdeHelperCountry
  */
 #[Connection('world')]
 class Country extends Model

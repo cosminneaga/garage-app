@@ -1,4 +1,4 @@
-<style type="text/css">
+<style>
     /* Page */
     @page {
         /* margin-bottom gives space for the footer */

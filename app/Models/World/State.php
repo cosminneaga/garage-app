@@ -12,13 +12,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * @property-read Collection<int, \App\Models\World\City> $cities
+ * @property-read Collection<int, City> $cities
  * @property-read int|null $cities_count
- * @property-read \App\Models\World\Country|null $country
+ * @property-read Country|null $country
  * @method static Builder<static>|State newModelQuery()
  * @method static Builder<static>|State newQuery()
  * @method static Builder<static>|State query()
  * @mixin \Eloquent
+ * @mixin IdeHelperState
  */
 #[Connection('world')]
 class State extends Model

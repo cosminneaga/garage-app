@@ -8,11 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property-read \App\Models\World\Country|null $country
+ * @property-read Country|null $country
  * @method static Builder<static>|Timezone newModelQuery()
  * @method static Builder<static>|Timezone newQuery()
  * @method static Builder<static>|Timezone query()
  * @mixin \Eloquent
+ * @mixin IdeHelperTimezone
  */
 #[Connection('world')]
 class Timezone extends Model

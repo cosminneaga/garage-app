@@ -142,8 +142,7 @@
                                 <img
                                     src="{{ $invoice->logo }}"
                                     alt="logo"
-                                    height="100"
-                                />
+                                    height="100">
                             </td>
                         @endif
                     </tr>

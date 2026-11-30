@@ -12,10 +12,14 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
+/**
+ * @mixin IdeHelperInvoiceElegantly
+ */
 #[Connection('invoices')]
 #[Table('invoices')]
 class InvoiceElegantly extends Invoice
 {
+    #[Override]
     protected $attributes = [
         'type' => InvoiceType::Invoice->value,
         'state' => InvoiceStatus::PENDING->value,

@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static Builder<static>|Language newQuery()
  * @method static Builder<static>|Language query()
  * @mixin \Eloquent
+ * @mixin IdeHelperLanguage
  */
 #[Connection('world')]
 class Language extends Model

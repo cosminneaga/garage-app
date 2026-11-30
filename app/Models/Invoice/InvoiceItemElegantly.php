@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
+/**
+ * @mixin IdeHelperInvoiceItemElegantly
+ */
 #[Connection('invoices')]
 #[Table('invoice_items')]
 #[Fillable([
@@ -21,7 +24,7 @@ use Override;
     'price',
     'discounts',
     'taxes',
-    'description'
+    'description',
 ])]
 class InvoiceItemElegantly extends InvoiceItem
 {

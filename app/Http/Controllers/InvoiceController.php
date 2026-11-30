@@ -29,7 +29,6 @@ use Brick\Money\Money;
 use Elegantly\Invoices\Collections\InvoiceDiscountCollection;
 use Elegantly\Invoices\Collections\InvoiceTaxCollection;
 use Elegantly\Invoices\Collections\PdfInvoiceItemCollection;
-use Elegantly\Invoices\Enums\InvoiceState;
 use Elegantly\Invoices\Enums\InvoiceType;
 use Elegantly\Invoices\InvoiceDiscount;
 use Elegantly\Invoices\InvoiceTax;
@@ -113,44 +112,44 @@ class InvoiceController extends Controller
                 ],
             ],
             'paymentInstructions' => [
-                ...self::$entity->company->paymentMethods->map(fn($method) => [
+                ...self::$entity->company->paymentMethods->map(fn ($method) => [
                     'name' => $method->type->label(),
                     'description' => $method->description,
-                    'fields' => [...$method->data]
-                ])
+                    'fields' => [...$method->data],
+                ]),
             ],
             'items' => new PdfInvoiceItemCollection([
                 ...self::$entity->workorders->flatMap(
-                    fn($workorder) => $workorder->operations->map(
-                        fn($operation) => new PdfInvoiceItem(
+                    fn ($workorder) => $workorder->operations->map(
+                        fn ($operation) => new PdfInvoiceItem(
                             label: $workorder->title->label() . ' ' . $workorder->number,
-                            description: $operation->type->label() . ': ' . ResourceStringHelper::part($operation->part),
                             unit_price: Money::of((string) ($workorder->labour_total_cost + $workorder->part_total_cost), 'EUR'),
+                            description: $operation->type->label() . ': ' . ResourceStringHelper::part($operation->part),
+                            discounts: $request->input('discount_percentage') > 0.00 ? new InvoiceDiscountCollection([
+                                new InvoiceDiscount(
+                                    code: 'DISCOUNT',
+                                    percentage: (float) $request->input('discount_percentage'),
+                                ),
+                            ]) : new InvoiceDiscountCollection(),
                             taxes: new InvoiceTaxCollection([
                                 new InvoiceTax(
                                     type: 'vat',
                                     country: self::$entity->company->address->country->iso3,
                                     state: self::$entity->company->address->state->name,
                                     percentage: $request->input('tax_percentage') ? (float) $request->input('tax_percentage') : self::$entity->company->tax_value
-                                )
-                            ]),
-                            discounts: $request->input('discount_percentage') > 0.00 ? new InvoiceDiscountCollection([
-                                new InvoiceDiscount(
-                                    code: 'DISCOUNT',
-                                    percentage: (float) $request->input('discount_percentage'),
-                                )
-                            ]) : new InvoiceDiscountCollection()
+                                ),
+                            ])
                         )
                     )
-                )
-            ])
+                ),
+            ]),
         ]);
 
         $invoice->denormalize();
         return view('pages.invoice.create', [
             'invoice' => $invoice,
             'resource' => self::$entity,
-            'request' => $request->all()
+            'request' => $request->all(),
         ]);
     }
 
@@ -345,7 +344,7 @@ class InvoiceController extends Controller
                 name: 'Bank transfer',
                 description: 'Use the invoice number as the reference.',
                 fields: ['IBAN' => 'GB12ACME12345678123456'],
-            )
+            ),
         ];
         $internal->setItems([
             new InvoiceItemElegantly([
@@ -374,77 +373,5 @@ class InvoiceController extends Controller
         // $internal->denormalize()->save();
         $internal->denormalize();
         return $internal->toPdfInvoice()->stream();
-
-        $inv = PdfInvoice::make([
-            'type' => InvoiceType::Invoice,
-            'state' => InvoiceState::tryFrom($invoice->status->value) ?? InvoiceState::Pending,
-            'serial_number' => $invoice->number,
-            'created_at' => $invoice->created_at,
-            'due_at' => Carbon::createFromFormat('d-m-Y H:i', $invoice->due_date),
-            'paid_at' => $invoice->paid_at ? Carbon::createFromFormat('d-m-Y H:i', $invoice->paid_at) : null,
-            'description' => 'Thank you for your business. This invoice has been created using Garage Application.',
-            'logo' => public_path('logo-4x3.webp'),
-            'seller' => [
-                'company' => $invoice->company->name,
-                'email' => $companyContact->email,
-                'address' => [
-                    'street' => $companyAddress->number . ' ' . $companyAddress->name,
-                    'city' => $companyAddress->city->name,
-                    'country' => $companyAddress->country->name,
-                    'postal_code' => $companyAddress->postcode,
-                ],
-                'fields' => [
-                    'Mobile:' => $companyContact->mobile,
-                    'Landline:' => $companyContact->landline,
-                    'Website:' => $companyContact->url,
-                ],
-            ],
-            'buyer' => [
-                'name' => $invoice->client->name,
-                'email' => $companyContact->email,
-                'address' => [
-                    'street' => $clientAddress->number . ' ' . $clientAddress->name,
-                    'postal_code' => $clientAddress->postcode,
-                    'country' => $clientAddress->country->name,
-                ],
-                'fields' => [
-                    'Mobile:' => $clientContact->mobile,
-                    'Landline:' => $clientContact->landline,
-                    'Website:' => $clientContact->url,
-                ],
-            ],
-            'items' => [
-                ...$invoice->items->flatMap(fn($item) => $item->lineItems->map(fn($lineItem) => new PdfInvoiceItem(
-                    label: $item->job_name->label() . ' ' . $lineItem->type->label(),
-                    description: $item->workorder_number,
-                    unit_price: Money::of($lineItem->total_cost, 'EUR'),
-                    taxes: new InvoiceTaxCollection([
-                        new InvoiceTax(type: 'vat', percentage: 20)
-                    ]),
-                    discounts: new InvoiceDiscountCollection([
-                        new InvoiceDiscount(label: 'Manual Discount', percentage: 10)
-                    ])
-                ))),
-            ],
-            'paymentInstructions' => [
-                [
-                    'name' => 'Bank Transfer',
-                    'description' => 'Use the invoice number as the payment reference.',
-                    'fields' => [
-                        'IBAN' => 'GB12ACME12345678123456',
-                        'SWIFT/BIC' => 'ACMEGB2L',
-                        'Reference' => $invoice->number,
-                    ],
-                ],
-            ],
-            'fields' => [
-                'Customer reference' => 'CUS-26738-00001',
-            ]
-        ]);
-
-
-        $inv->denormalize(force: true);
-
-        return $inv->stream();
     }
 }

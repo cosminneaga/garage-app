@@ -12,8 +12,7 @@ use function Elegantly\Money\sumMoney;
 /**
  * Invoice items now introduce denormalized amounts
  */
-return new class extends Migration
-{
+return new class () extends Migration {
     /**
      * Run the migrations.
      */

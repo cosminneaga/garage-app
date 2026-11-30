@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
+/**
+ * @mixin IdeHelperCompanyPaymentMethod
+ */
 #[Fillable([
     'type',
     'description',
@@ -18,6 +21,7 @@ use Override;
 ])]
 class CompanyPaymentMethod extends Model
 {
+    #[Override]
     protected $attributes = [
         'type' => PaymentMethod::OTHER,
     ];

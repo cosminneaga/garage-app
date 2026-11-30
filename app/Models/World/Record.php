@@ -9,11 +9,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property-read \App\Models\World\Country|null $country
+ * @property-read Country|null $country
  * @method static Builder<static>|Record newModelQuery()
  * @method static Builder<static>|Record newQuery()
  * @method static Builder<static>|Record query()
  * @mixin \Eloquent
+ * @mixin IdeHelperRecord
  */
 #[Connection('world')]
 #[Table(name: 'world_data_records')]

@@ -280,6 +280,8 @@ namespace App\Models{
  * @property-read int|null $invoices_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\User> $managers
  * @property-read int|null $managers_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\CompanyPaymentMethod> $paymentMethods
+ * @property-read int|null $payment_methods_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\CompanySchedule> $schedules
  * @property-read int|null $schedules_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Supplier> $suppliers
@@ -319,6 +321,38 @@ namespace App\Models{
  */
 	#[\AllowDynamicProperties]
 	class IdeHelperCompany {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property \App\Enums\PaymentMethod $type
+ * @property string $description
+ * @property \Illuminate\Database\Eloquent\Casts\ArrayObject<array-key, mixed>|null $data
+ * @property string|null $url
+ * @property string|null $token
+ * @property int $company_id
+ * @property string|null $deleted_at
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property-read \App\Models\Company|null $company
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyPaymentMethod newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyPaymentMethod newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyPaymentMethod query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyPaymentMethod whereCompanyId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyPaymentMethod whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyPaymentMethod whereData($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyPaymentMethod whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyPaymentMethod whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyPaymentMethod whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyPaymentMethod whereToken($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyPaymentMethod whereType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyPaymentMethod whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyPaymentMethod whereUrl($value)
+ * @mixin \Eloquent
+ */
+	#[\AllowDynamicProperties]
+	class IdeHelperCompanyPaymentMethod {}
 }
 
 namespace App\Models{
@@ -698,6 +732,155 @@ namespace App\Models{
 	class IdeHelperInvoiceTransaction {}
 }
 
+namespace App\Models\Invoice{
+/**
+ * @property int $id
+ * @property string $serial_number
+ * @property string|null $description
+ * @property string|null $tax_type
+ * @property string|null $tax_exempt
+ * @property string|null $logo
+ * @property \App\Enums\InvoiceElegantly\InvoiceElegantlyState $state
+ * @property \Illuminate\Support\Carbon|null $state_set_at
+ * @property \Illuminate\Support\Carbon|null $due_at
+ * @property \Elegantly\Invoices\Support\Party|null $buyer_information
+ * @property \Elegantly\Invoices\Support\Party|null $seller_information
+ * @property string|null $invoiceable_type
+ * @property int|null $invoiceable_id
+ * @property string|null $buyer_type
+ * @property int|null $buyer_id
+ * @property string|null $seller_type
+ * @property int|null $seller_id
+ * @property array<array-key, mixed>|null $metadata
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Elegantly\Invoices\Enums\InvoiceType $type
+ * @property int|null $parent_id
+ * @property \Brick\Money\Money|null $subtotal_amount
+ * @property \Brick\Money\Money|null $discount_amount
+ * @property \Brick\Money\Money|null $tax_amount
+ * @property \Brick\Money\Money|null $total_amount
+ * @property string|null $currency
+ * @property string $serial_number_format
+ * @property string|null $serial_number_prefix
+ * @property int|null $serial_number_serie
+ * @property int|null $serial_number_year
+ * @property int|null $serial_number_month
+ * @property int $serial_number_count
+ * @property \Illuminate\Support\Collection<int, \Elegantly\Invoices\Support\PaymentInstruction>|null $payment_instructions
+ * @property array<array-key, mixed>|null $fields
+ * @property-read \Illuminate\Database\Eloquent\Model|null $buyer
+ * @property-read \Elegantly\Invoices\Collections\Eloquent\InvoiceCollection<int, InvoiceElegantly> $children
+ * @property-read int|null $children_count
+ * @property-read \Elegantly\Invoices\Collections\Eloquent\InvoiceCollection<int, InvoiceElegantly> $credits
+ * @property-read int|null $credits_count
+ * @property-read \Illuminate\Database\Eloquent\Model|null $invoiceable
+ * @property-read \Elegantly\Invoices\Collections\Eloquent\InvoiceItemCollection<int, \App\Models\Invoice\InvoiceItemElegantly> $items
+ * @property-read int|null $items_count
+ * @property-read InvoiceElegantly|null $parent
+ * @property-read InvoiceElegantly|null $quote
+ * @property-read \Illuminate\Database\Eloquent\Model|null $seller
+ * @method static \Elegantly\Invoices\Collections\Eloquent\InvoiceCollection<int, static> all($columns = ['*'])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly credit()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly draft()
+ * @method static \Elegantly\Invoices\Collections\Eloquent\InvoiceCollection<int, static> get($columns = ['*'])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly invoice()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly paid()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly pending()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly quote()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly refunded()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereBuyerId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereBuyerInformation($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereBuyerType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereCurrency($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereDiscountAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereDueAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereFields($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereInvoiceableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereInvoiceableType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereLogo($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereMetadata($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereParentId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly wherePaymentInstructions($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereSellerId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereSellerInformation($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereSellerType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereSerialNumber($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereSerialNumberCount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereSerialNumberFormat($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereSerialNumberMonth($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereSerialNumberPrefix($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereSerialNumberSerie($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereSerialNumberYear($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereState($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereStateSetAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereSubtotalAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereTaxAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereTaxExempt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereTaxType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereTotalAmount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereUpdatedAt($value)
+ * @mixin \Eloquent
+ */
+	#[\AllowDynamicProperties]
+	class IdeHelperInvoiceElegantly {}
+}
+
+namespace App\Models\Invoice{
+/**
+ * @property int $id
+ * @property int $quantity
+ * @property string|null $quantity_unit
+ * @property \Brick\Money\Money|null $unit_price
+ * @property string|null $currency
+ * @property string|null $label
+ * @property string|null $description
+ * @property int $invoice_id
+ * @property array<array-key, mixed>|null $metadata
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Brick\Money\Money|null $price_subtotal
+ * @property \Brick\Money\Money|null $price_discount
+ * @property \Brick\Money\Money|null $price_tax
+ * @property \Brick\Money\Money|null $price
+ * @property \Elegantly\Invoices\Collections\InvoiceDiscountCollection<int, \Elegantly\Invoices\InvoiceDiscount>|null $discounts
+ * @property \Elegantly\Invoices\Collections\InvoiceTaxCollection<int, \Elegantly\Invoices\InvoiceTax>|null $taxes
+ * @property-read \App\Models\Invoice\InvoiceElegantly|null $invoice
+ * @method static \Elegantly\Invoices\Collections\Eloquent\InvoiceItemCollection<int, static> all($columns = ['*'])
+ * @method static \Elegantly\Invoices\Collections\Eloquent\InvoiceItemCollection<int, static> get($columns = ['*'])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly whereCurrency($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly whereDiscounts($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly whereInvoiceId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly whereLabel($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly whereMetadata($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly wherePrice($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly wherePriceDiscount($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly wherePriceSubtotal($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly wherePriceTax($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly whereQuantity($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly whereQuantityUnit($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly whereTaxes($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly whereUnitPrice($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceItemElegantly whereUpdatedAt($value)
+ * @mixin \Eloquent
+ */
+	#[\AllowDynamicProperties]
+	class IdeHelperInvoiceItemElegantly {}
+}
+
 namespace App\Models{
 /**
  * @property int $id
@@ -709,7 +892,7 @@ namespace App\Models{
  * @property string|null $notes
  * @property float $item_price
  * @property float $commercial_markup
- * @property int $brand
+ * @property \App\Models\Vehicle\VehicleMake|null $brand
  * @property int $supplier_id
  * @property int|null $created_by
  * @property int|null $updated_by
@@ -953,8 +1136,11 @@ namespace App\Models{
  * @property-read int|null $companies_count
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $createdByActor
  * @property-read \App\Models\User|null $creator
+ * @property-read \App\Models\Vehicle\VehicleData|null $data
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $deletedByActor
  * @property-read \App\Models\User|null $deletor
+ * @property-read \App\Models\Vehicle\VehicleMake|null $make
+ * @property-read \App\Models\Vehicle\VehicleModel|null $model
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $updatedByActor
  * @property-read \App\Models\User|null $updater
  * @property-read \App\Models\Workorder|null $workorder
@@ -991,42 +1177,79 @@ namespace App\Models{
 	class IdeHelperVehicle {}
 }
 
-namespace App\Models\Vehicles{
+namespace App\Models\Vehicle{
 /**
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
- * @property-read int|null $activities_as_subject_count
+ * @property int $id
+ * @property string $name
+ * @property int $cylinders
+ * @property float $displacement
+ * @property string $drive
+ * @property string $transmission
+ * @property int $make_id
+ * @property int $model_id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @method static \Database\Factories\Vehicle\VehicleDataFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleData newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleData newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleData query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleData whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleData whereCylinders($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleData whereDisplacement($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleData whereDrive($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleData whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleData whereMakeId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleData whereModelId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleData whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleData whereTransmission($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleData whereUpdatedAt($value)
  * @mixin \Eloquent
  */
 	#[\AllowDynamicProperties]
 	class IdeHelperVehicleData {}
 }
 
-namespace App\Models\Vehicles{
+namespace App\Models\Vehicle{
 /**
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
- * @property-read int|null $activities_as_subject_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Vehicles\VehicleModel> $models
+ * @property int $id
+ * @property string $name
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Vehicle\VehicleModel> $models
  * @property-read int|null $models_count
+ * @method static \Database\Factories\Vehicle\VehicleMakeFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleMake newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleMake newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleMake query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleMake whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleMake whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleMake whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleMake whereUpdatedAt($value)
  * @mixin \Eloquent
  */
 	#[\AllowDynamicProperties]
 	class IdeHelperVehicleMake {}
 }
 
-namespace App\Models\Vehicles{
+namespace App\Models\Vehicle{
 /**
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
- * @property-read int|null $activities_as_subject_count
- * @property-read \App\Models\Vehicles\VehicleMake|null $make
+ * @property int $id
+ * @property string $name
+ * @property string $class
+ * @property int $make_id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property-read \App\Models\Vehicle\VehicleMake $make
+ * @method static \Database\Factories\Vehicle\VehicleModelFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleModel newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleModel newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleModel query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleModel whereClass($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleModel whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleModel whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleModel whereMakeId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleModel whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|VehicleModel whereUpdatedAt($value)
  * @mixin \Eloquent
  */
 	#[\AllowDynamicProperties]

@@ -33,7 +33,7 @@
                 </td>
                 @if ($paymentInstruction->qrcode)
                     <td class="min-w-28 align-top">
-                        <img src="{{ $paymentInstruction->qrcode }}" class="w-28 bg-white" />
+                        <img src="{{ $paymentInstruction->qrcode }}" class="w-28 bg-white">
                     </td>
                 @endif
             </tr>
