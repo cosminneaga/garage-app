@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\PaymentMethod;
 use App\Enums\UserRole;
 use App\Enums\WeekDays;
 use App\Helpers\FileStorageHelper;
@@ -118,6 +119,14 @@ class LocalEnv extends Seeder
             'labour_rate_hourly' => 40.00,
             'tax_value' => 20.00,
             'invoice_prefix' => 'KOEPP',
+        ]);
+        $company->paymentMethods()->create([
+            'type' => PaymentMethod::BANK_TRANSFER,
+            'description' => 'Use the invoice number as the payment reference.',
+            'data' => [
+                'IBAN' => 'GB12ACME12345678123456',
+                'SWIFT/BIC' => 'ACMEGB2L',
+            ],
         ]);
         $company->address()->associate(Address::factory()->create())->save();
         $company->contact()->associate(Contact::factory()->create())->save();

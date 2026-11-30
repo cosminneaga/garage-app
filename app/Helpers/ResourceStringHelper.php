@@ -10,8 +10,10 @@ use App\Models\Part;
 
 class ResourceStringHelper
 {
-    public static function address(Address $address): string
+    public static function address(Address|null $address): string|null
     {
+        if (!$address) return null;
+
         $result = $address->number . ' ' . $address->name . ', ' . $address->postcode;
 
         if ($address->building) {
@@ -29,8 +31,10 @@ class ResourceStringHelper
         return $result;
     }
 
-    public static function contact(Contact $contact): string
+    public static function contact(Contact|null $contact): string|null
     {
+        if (!$contact) return null;
+
         $result = $contact->email;
 
         if ($contact->mobile) {
@@ -48,8 +52,10 @@ class ResourceStringHelper
         return $result;
     }
 
-    public static function part(Part $part): string
+    public static function part(Part|null $part): string|null
     {
+        if (!$part) return null;
+
         $result = $part->manufacturer . ' ' . $part->name;
 
         if ($part->part_number) {

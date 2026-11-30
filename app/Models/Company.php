@@ -7,7 +7,6 @@ namespace App\Models;
 use App\Enums\UserRole;
 use App\Policies\CompanyPolicy;
 use App\Traits\Blameable;
-use Database\Factories\CompanyFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Builder;
@@ -205,5 +204,10 @@ class Company extends Model
     public function invoices(): HasMany
     {
         return $this->hasMany(Invoice::class);
+    }
+
+    public function paymentMethods(): HasMany
+    {
+        return $this->hasMany(CompanyPaymentMethod::class);
     }
 }
