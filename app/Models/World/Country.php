@@ -2,9 +2,9 @@
 
 namespace App\Models\World;
 
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Attributes\Connection;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -38,7 +38,7 @@ class Country extends Model
 
     public function currency(): HasOne
     {
-        return $this->hasOne(City::class, 'country_id');
+        return $this->hasOne(Currency::class, 'country_id');
     }
 
     public function timezone(): HasOne

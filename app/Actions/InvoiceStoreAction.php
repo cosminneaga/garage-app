@@ -8,11 +8,11 @@ use App\Helpers\MathPercentage;
 use App\Models\Booking;
 use App\Models\Client;
 use App\Models\Invoice;
+use App\Models\Invoice\InvoiceElegantly;
 use App\Models\InvoiceItem;
 use App\Models\InvoiceLineItem;
 use App\Models\User;
 use App\Models\Vehicle;
-use App\Models\Workorder;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Support\Collection;
 
@@ -23,7 +23,14 @@ class InvoiceStoreAction
         //
     }
 
-    public function handle(Booking|Workorder $resource, Client $client, Vehicle $vehicle, array $attributes): Invoice
+    // !!! This action must be re-written as we now apply another parent to workorders similar to bookings there is work requests: App\Models\WorkRequest
+    // !!! Also this action applies store logic on old invoice store pattern, the new pattern includes elegantly invoice migrations in a separate database: App\Models\Invoice\InvoiceElegantly
+    // !!! This will be modified in the next coding session :)
+
+    // !!! Booking/WorkRequest - should have column invoice_id
+    // !!! Thus, given the fact that invoices are not directly connected, parent should be left out of this action
+    // !!! The only logic should be happening here is storing the invoice in DB along with its items
+    public function handle(InvoiceElegantly $invoice, Client $client, Vehicle $vehicle, array $attributes): Invoice
     {
         $invoice = new Invoice();
         $workorders = Collection::make([]);

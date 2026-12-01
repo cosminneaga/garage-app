@@ -1550,7 +1550,7 @@ namespace App\Models\World{
  * @property string $subregion
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\World\City> $cities
  * @property-read int|null $cities_count
- * @property-read \App\Models\World\City|null $currency
+ * @property-read \App\Models\World\Currency|null $currency
  * @property-read \App\Models\World\Record|null $record
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\World\State> $states
  * @property-read int|null $states_count

@@ -85,20 +85,6 @@
                         type="number"
                         step="0.01"
                     />
-                    <x-form.field.text
-                        name="labour_total_cost"
-                        label="Labour Total Cost"
-                        :value="old('labour_total_cost')"
-                        type="number"
-                        step="0.01"
-                    />
-                    <x-form.field.text
-                        name="part_total_cost"
-                        label="Part Total Cost"
-                        :value="old('part_total_cost')"
-                        type="number"
-                        step="0.01"
-                    />
                 </section>
 
                 <section>

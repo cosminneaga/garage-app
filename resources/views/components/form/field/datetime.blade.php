@@ -53,6 +53,9 @@
             @js($name) + '"')
         .addEventListener('click', function(event) {
             input.value = dateinput.value + ' ' + timeinput.value;
+
+            // this event is required for value change to be detected by AlpineJS
+            input.dispatchEvent(new Event('input', {bubbles: true}));
         });
 </script>
 

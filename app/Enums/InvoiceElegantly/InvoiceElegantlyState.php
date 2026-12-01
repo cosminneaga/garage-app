@@ -4,10 +4,14 @@ declare(strict_types=1);
 
 namespace App\Enums\InvoiceElegantly;
 
+use App\Traits\HasEnumOptions;
 use Elegantly\Invoices\Contracts\HasLabel;
+use Override;
 
 enum InvoiceElegantlyState: string implements HasLabel
 {
+    use HasEnumOptions;
+
     case DRAFT = 'draft';                               # auto set on create without due_date
     case PENDING = 'pending';                           # auto set on create with due_date
     case ISSUED = 'issued';                             # due_date set
@@ -22,6 +26,7 @@ enum InvoiceElegantlyState: string implements HasLabel
     case WRITTEN_OFF = 'written_off';                   # manual set
     case ARCHIVED = 'archived';                         # manual set
 
+    #[Override]
     public function getLabel(): string
     {
         return match ($this) {

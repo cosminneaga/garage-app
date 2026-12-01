@@ -10,7 +10,7 @@ use App\Actions\InvoiceUpdatePaymentValueAction;
 use App\Actions\InvoiceUpdateRefundValueAction;
 use App\Enums\InvoiceElegantly\InvoiceElegantlyState;
 use App\Helpers\ResourceStringHelper;
-use App\Http\Requests\StoreInvoiceRequest;
+use App\Http\Requests\CreateInvoiceRequest;
 use App\Http\Requests\UpdateInvoiceDiscountRequest;
 use App\Http\Requests\UpdateInvoiceDueDateRequest;
 use App\Http\Requests\UpdateInvoiceNotesRequest;
@@ -42,6 +42,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Session;
 
 class InvoiceController extends Controller
 {
@@ -61,24 +62,27 @@ class InvoiceController extends Controller
         ]);
     }
 
-    public function modelCreate(Request $request, string|int $model_id)
+    public function modelCreate(CreateInvoiceRequest $request, string|int $model_id)
     {
         self::guard('update', $request, $model_id);
         $this->authorize('store', Invoice::class);
-
-        // dd($request->input('type'));
 
         $companyAddress = self::$entity->company->address;
         $companyContact = self::$entity->company->contact;
         $clientAddress = self::$entity->client->address;
         $clientContact = self::$entity->client->contact;
+        $currency = self::$entity->company->address->country->currency;
+
+
+        # route parameters
+        $param = $request->safe()->all();
 
         $invoice = PdfInvoice::make([
-            'type' => $request->input('type') ?? InvoiceType::Invoice,
-            'state' => $request->input('state') ? InvoiceElegantlyState::tryFrom($request->input('state')) : InvoiceElegantlyState::DRAFT,
+            'type' => $param['type'] ?? InvoiceType::Invoice,
+            'state' => $param['state'] ? InvoiceElegantlyState::tryFrom($param['state']) : InvoiceElegantlyState::DRAFT,
             'serial_number' => self::$entity->number,
             'created_at' => self::$entity->created_at,
-            'due_at' => $request->input('due_at') ? Carbon::createFromFormat('d-m-Y H:i', $request->input('due_at')) : null,
+            'due_at' => $param['due_at'] ? Carbon::parse($param['due_at']) : null,
             'paid_at' => null,
             'description' => 'Thank you for your business. This invoice has been created using Garage Application.',
             'logo' => asset('logo-4x3.webp'),
@@ -123,12 +127,12 @@ class InvoiceController extends Controller
                     fn ($workorder) => $workorder->operations->map(
                         fn ($operation) => new PdfInvoiceItem(
                             label: $workorder->title->label() . ' ' . $workorder->number,
-                            unit_price: Money::of((string) round($operation->labour_cost + $operation->part?->sellingPrice ?? 0.00), 'EUR'),
+                            unit_price: Money::of((string) round($operation->labour_cost + $operation->part?->sellingPrice ?? 0.00), $currency->code),
                             description: $operation->type->label() . ': ' . ResourceStringHelper::part($operation->part),
-                            discounts: $request->input('discount_percentage') > 0.00 ? new InvoiceDiscountCollection([
+                            discounts: $param['discount_percentage'] > 0.00 ? new InvoiceDiscountCollection([
                                 new InvoiceDiscount(
                                     code: 'DISCOUNT',
-                                    percentage: (float) $request->input('discount_percentage'),
+                                    percentage: (float) $param['discount_percentage'],
                                 ),
                             ]) : new InvoiceDiscountCollection(),
                             taxes: new InvoiceTaxCollection([
@@ -136,7 +140,7 @@ class InvoiceController extends Controller
                                     type: 'vat',
                                     country: self::$entity->company->address->country->iso3,
                                     state: self::$entity->company->address->state->name,
-                                    percentage: $request->input('tax_percentage') ? (float) $request->input('tax_percentage') : self::$entity->company->tax_value
+                                    percentage: $param['tax_percentage'] ? (float) $param['tax_percentage'] : self::$entity->company->tax_value
                                 ),
                             ])
                         )
@@ -149,28 +153,37 @@ class InvoiceController extends Controller
         return view('pages.invoice.create', [
             'invoice' => $invoice,
             'resource' => self::$entity,
-            'request' => $request->all(),
+            'request' => Session::flashInput($param),
         ]);
     }
 
+    // StoreInvoiceRequest
     public function modelStore(
-        StoreInvoiceRequest $request,
+        Request $request,
         string|int $model_id,
         Client $client,
         Vehicle $vehicle,
         InvoiceStoreAction $action
-    ) {
+    ): void {
+        dd($request->all());
         self::guard('update', $request, $model_id);
 
-        $invoice = $action->handle(self::$entity, $client, $vehicle, $request->safe()->all());
+        // !!! Well :D still parent would be captured, but relation will only be applied on one of it's columns, called invoice_id
+        // !!! invoice table will not present direct relation with parent any longer through foreign key
 
-        return redirect()
-            ->intended(route('invoices.companies.edit', [$invoice, self::$entity->company]))
-            ->with(self::flashMessage(
-                'success',
-                'Resource created',
-                'Invoice ' . $invoice->number . ' created successfully',
-            ));
+        // $invoice = $action->handle(self::$entity, $client, $vehicle, $request->safe()->all());
+
+        // !!! After the invoice has been created, connect parent with it here
+        // !!! Booking['invoice_id'] = $invoice->id;
+        // !!! WorkRequest['invoice_id'] = $invoice->id;
+
+        // return redirect()
+        //     ->intended(route('invoices.companies.edit', [$invoice, self::$entity->company]))
+        //     ->with(self::flashMessage(
+        //         'success',
+        //         'Resource created',
+        //         'Invoice ' . $invoice->number . ' created successfully',
+        //     ));
     }
 
     public function modelEdit(Request $request, Invoice $invoice, Company $company): View

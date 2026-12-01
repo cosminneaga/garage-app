@@ -5,17 +5,24 @@
     $discounts = $invoice->getDiscounts();
     $taxes = $invoice->getTaxes();
     $columns = 4 + ((int) $discounts->isNotEmpty()) + ((int) $taxes->isNotEmpty());
-
-    Session::flashInput($request);
 @endphp
-
 <x-layout::index>
     <div class="grid grid-cols-1 md:grid-cols-4">
         <div class="invoice-action-container p-3">
             <form
-                action="{{ route('invoices.bookings.create', $resource) }}"
-                method="GET"
-                id="invoicecreateform"
+                action="{{ route('invoices.bookings.store', [
+                    'booking' => $resource,
+                    'client' => $resource->client,
+                    'vehicle' => $resource->vehicle,
+                ]) }}"
+                method="POST"
+                x-data="{
+                    type: @js(old('type', $invoice->type->value)),
+                    state: @js(old('state', $invoice->state->value)),
+                    due_at: @js(old('due_at', $invoice->due_at)),
+                    tax_percentage: @js(old('tax_percentage', (float) $resource->company->tax_value)),
+                    discount_percentage: @js(old('discount_percentage', 0.00)),
+                }"
             >
                 {{-- @csrf --}}
 
@@ -26,46 +33,50 @@
                     map_value="value"
                     map_label="name"
                     :options="InvoiceType::cases()"
-                    value="{{ old('type', $invoice->type->value) }}"
+                    x-model="type"
                 />
                 <x-form.field.select
                     identifier="invoice-create-field"
                     name="state"
                     label="State"
                     map_value="value"
-                    map_label="name"
-                    :options="InvoiceState::cases()"
-                    value="{{ old('state', $invoice->state->value) }}"
+                    map_label="label"
+                    :options="InvoiceState::selectOptions()"
+                    x-model="state"
                 />
                 <x-form.field.datetime
                     identifier="invoice-create-field"
                     name="due_at"
                     label="Due at"
-                    value="{{ old('due_at', $invoice->due_at) }}"
+                    x-model="due_at"
                 />
 
                 <x-form.field.text
                     identifier="invoice-create-field"
                     name="tax_percentage"
-                    value="{{ old('tax_percentage', $resource->company->tax_value) }}"
                     label="Tax value (%)"
-                    @blur="this.form.requestSubmit()"
                     type="number"
-                    step="0.5"
+                    step="0.50"
+                    x-model="tax_percentage"
                 />
                 <x-form.field.text
                     identifier="invoice-create-field"
                     name="discount_percentage"
-                    value="{{ old('discount_percentage', 0.00) }}"
-                    label="Discount value (%)"
-                    @blur="this.form.requestSubmit()"
                     type="number"
-                    step="0.5"
+                    label="Discount value (%)"
+                    step="0.50"
+                    x-model="discount_percentage"
                 />
 
-
-                <x-button type="submit">Update</x-button>
+                <x-button
+                    type="button"
+                    @click="window.location.href =`/invoices/bookings/{{ $resource->id }}?type=${type}&state=${state}&due_at=${due_at}&tax_percentage=${tax_percentage}&discount_percentage=${discount_percentage}`"
+                >Update</x-button>
+                <x-button
+                    type="submit"
+                >Store</x-button>
             </form>
+
         </div>
         <div class="invoice-container col-span-3">
             <table class="invoice-header mb-8 w-full">
@@ -142,7 +153,8 @@
                                 <img
                                     src="{{ $invoice->logo }}"
                                     alt="logo"
-                                    height="100">
+                                    height="100"
+                                >
                             </td>
                         @endif
                     </tr>
