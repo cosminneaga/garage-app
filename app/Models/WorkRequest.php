@@ -15,10 +15,13 @@ use Laravel\Scout\Searchable;
 use Override;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 
+/**
+ * @mixin IdeHelperWorkRequest
+ */
 #[Fillable([
     'source',
     'service_type',
-    'priority'
+    'priority',
 ])]
 class WorkRequest extends Model
 {
@@ -36,6 +39,7 @@ class WorkRequest extends Model
         });
     }
 
+    #[Override]
     protected $attributes = [
         'status' => BookingStatus::PENDING->value,
         'source' => WorkRequestSource::INTERNAL->value,

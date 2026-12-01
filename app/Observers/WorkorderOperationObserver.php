@@ -6,7 +6,6 @@ namespace App\Observers;
 
 use App\Models\WorkorderOperation;
 use App\Traits\ObserverHelper;
-use Illuminate\Support\Facades\App;
 
 class WorkorderOperationObserver
 {

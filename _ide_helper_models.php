@@ -112,6 +112,8 @@ namespace App\Models{
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $updatedByActor
  * @property-read \App\Models\User|null $updater
  * @property-read \App\Models\Vehicle|null $vehicle
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\WorkRequest> $workRequests
+ * @property-read int|null $work_requests_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Workorder> $workorders
  * @property-read int|null $workorders_count
  * @method static \Database\Factories\BookingFactory factory($count = null, $state = [])
@@ -213,6 +215,8 @@ namespace App\Models{
  * @property-read int|null $notifications_count
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $updatedByActor
  * @property-read \App\Models\User|null $updater
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\WorkRequest> $workRequests
+ * @property-read int|null $work_requests_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Workorder> $workorders
  * @property-read int|null $workorders_count
  * @method static \Database\Factories\ClientFactory factory($count = null, $state = [])
@@ -292,6 +296,8 @@ namespace App\Models{
  * @property-read int|null $users_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Vehicle> $vehicles
  * @property-read int|null $vehicles_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\WorkRequest> $workRequests
+ * @property-read int|null $work_requests_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Workorder> $workorders
  * @property-read int|null $workorders_count
  * @method static \Database\Factories\CompanyFactory factory($count = null, $state = [])
@@ -1046,6 +1052,8 @@ namespace App\Models{
  * @property-read int|null $wo_assigned_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\WorkorderOperation> $woOperationAssigned
  * @property-read int|null $wo_operation_assigned_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\WorkRequest> $workRequestsAsAdvisor
+ * @property-read int|null $work_requests_as_advisor_count
  * @method static \Database\Factories\UserFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User newQuery()
@@ -1143,6 +1151,8 @@ namespace App\Models{
  * @property-read \App\Models\Vehicle\VehicleModel|null $model
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $updatedByActor
  * @property-read \App\Models\User|null $updater
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\WorkRequest> $workRequests
+ * @property-read int|null $work_requests_count
  * @property-read \App\Models\Workorder|null $workorder
  * @method static \Database\Factories\VehicleFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Vehicle newModelQuery()
@@ -1258,6 +1268,37 @@ namespace App\Models\Vehicle{
 
 namespace App\Models{
 /**
+ * @property \App\Enums\Status\BookingStatus $status
+ * @property \App\Enums\WorkRequestSource $source
+ * @property \App\Enums\Type\ServiceType $service_type
+ * @property \App\Enums\Priority $priority
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
+ * @property-read int|null $activities_as_subject_count
+ * @property-read \App\Models\User|null $advisor
+ * @property-read \App\Models\Booking|null $booking
+ * @property-read \App\Models\Client|null $client
+ * @property-read \App\Models\Company|null $company
+ * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent $createdByActor
+ * @property-read \App\Models\User|null $creator
+ * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent $deletedByActor
+ * @property-read \App\Models\User|null $deletor
+ * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent $updatedByActor
+ * @property-read \App\Models\User|null $updater
+ * @property-read \App\Models\Vehicle|null $vehicle
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest withoutTrashed()
+ * @mixin \Eloquent
+ */
+	#[\AllowDynamicProperties]
+	class IdeHelperWorkRequest {}
+}
+
+namespace App\Models{
+/**
  * @property int $id
  * @property string|null $number
  * @property \App\Enums\JobName $title
@@ -1269,8 +1310,6 @@ namespace App\Models{
  * @property string|null $notes
  * @property string|null $part_notes
  * @property numeric $labour_rate
- * @property numeric $labour_total_cost
- * @property numeric $part_total_cost
  * @property $completed_at
  * @property $cancelled_at
  * @property $in_progress_at
@@ -1325,13 +1364,11 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereInProgressAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereInitialInspectionNotes($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereLabourRate($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereLabourTotalCost($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereNotes($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereNumber($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereOdometerOnFinish($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereOdometerOnStart($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder wherePartNotes($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder wherePartTotalCost($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereStatus($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereTechnicianId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereTitle($value)
@@ -1354,6 +1391,7 @@ namespace App\Models{
  * @property int|null $expected_life_km
  * @property int|null $expected_life_months
  * @property string|null $notes
+ * @property numeric $labour_cost
  * @property int $workorder_id
  * @property int|null $part_id
  * @property int $performed_by
@@ -1390,6 +1428,7 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkorderOperation whereExpectedLifeKm($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkorderOperation whereExpectedLifeMonths($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkorderOperation whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkorderOperation whereLabourCost($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkorderOperation whereNotes($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkorderOperation wherePartId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkorderOperation wherePartInstalledOdometer($value)

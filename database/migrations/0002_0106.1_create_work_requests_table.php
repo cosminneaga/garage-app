@@ -13,32 +13,31 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class () extends Migration {
     /**
      * Run the migrations.
      *
      * work_requests
-    ├── id
-    ├── company_id
-    ├── booking_id (nullable)
-    ├── client_id (nullable)
-    ├── vehicle_id (nullable)
-    ├── reference
-    ├── source
-    ├── status
-    ├── title (nullable)
-    ├── description (nullable)
-    ├── requested_at (nullable)
-    ├── received_at (nullable)
-    ├── due_at (nullable)
-    ├── internal_notes (nullable)
-    ├── created_by (nullable)
-    ├── assigned_to (nullable)
-    ├── accepted_at (nullable)
-    ├── closed_at (nullable)
-    ├── created_at
-    └── updated_at
+     * ├── id
+     * ├── company_id
+     * ├── booking_id (nullable)
+     * ├── client_id (nullable)
+     * ├── vehicle_id (nullable)
+     * ├── reference
+     * ├── source
+     * ├── status
+     * ├── title (nullable)
+     * ├── description (nullable)
+     * ├── requested_at (nullable)
+     * ├── received_at (nullable)
+     * ├── due_at (nullable)
+     * ├── internal_notes (nullable)
+     * ├── created_by (nullable)
+     * ├── assigned_to (nullable)
+     * ├── accepted_at (nullable)
+     * ├── closed_at (nullable)
+     * ├── created_at
+     * └── updated_at
      */
     public function up(): void
     {
