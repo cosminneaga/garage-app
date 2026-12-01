@@ -53,7 +53,7 @@ class WorkorderObserver
                 'description' => 'Status was trigger by inserting value into "odometer_on_finish" ' . $workorder->odometer_on_finish . ' ,also "completed_at" has been populated with ' . $workorder->completed_at,
             ]);
 
-            App::make(WorkorderService::class, ['model' => $workorder])->refreshCosts();
+            // App::make(WorkorderService::class, ['model' => $workorder])->refreshCosts();
 
             if ($workorder->booking) {
                 $workorder->booking->in_review_at = $workorder->completed_at;

@@ -126,8 +126,6 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
     'notes',
     'part_notes',
     'labour_rate',
-    'part_total_cost',
-    'labour_total_cost',
     'cancelled_at',
     'in_progress_at',
     'in_pause_at',

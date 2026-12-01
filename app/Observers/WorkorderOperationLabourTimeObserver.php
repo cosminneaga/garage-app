@@ -6,6 +6,7 @@ namespace App\Observers;
 
 use App\Enums\Status\WorkorderStatus;
 use App\Models\WorkorderOperationLabourTime;
+use App\Services\WorkorderOperationService;
 use App\Services\WorkorderService;
 use App\Traits\ObserverHelper;
 use Illuminate\Support\Carbon;
@@ -29,13 +30,15 @@ class WorkorderOperationLabourTimeObserver
             App::make(WorkorderService::class, ['model' => $wo])->updateInProgressAtWithStatus(Carbon::now());
         }
 
-        App::make(WorkorderService::class, [ 'model' => $wo ])->refreshCosts();
+        // App::make(WorkorderService::class, [ 'model' => $wo ])->refreshCosts();
+        App::make(WorkorderOperationService::class, ['model' => $time->operation])->refreshCosts();
     }
 
     public function updated(WorkorderOperationLabourTime $time): void
     {
         $wo = $time->operation->workorder;
-        App::make(WorkorderService::class, [ 'model' => $wo ])->refreshCosts();
+        // App::make(WorkorderService::class, [ 'model' => $wo ])->refreshCosts();
+        App::make(WorkorderOperationService::class, ['model' => $time->operation])->refreshCosts();
 
         # END
         if ($this->columnInsertCheck($time, 'end')) {

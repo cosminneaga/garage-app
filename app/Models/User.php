@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Override;
 use App\Enums\UserRole;
 use App\Policies\UserPolicy;
 use App\Traits\Blameable;
@@ -28,6 +27,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Laravel\Scout\Searchable;
+use Override;
 use Spatie\Activitylog\Models\Activity;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Permission\Models\Permission;
@@ -301,5 +301,10 @@ class User extends Authenticatable
     public function settings(): HasOne
     {
         return $this->hasOne(UserSetting::class);
+    }
+
+    public function workRequestsAsAdvisor(): HasMany
+    {
+        return $this->hasMany(WorkRequest::class, 'advisor_id', 'id');
     }
 }

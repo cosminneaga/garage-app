@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Database\Factories\CompanyFactory;
 use App\Enums\UserRole;
 use App\Policies\CompanyPolicy;
 use App\Traits\Blameable;
+use Database\Factories\CompanyFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Builder;
@@ -211,5 +211,10 @@ class Company extends Model
     public function paymentMethods(): HasMany
     {
         return $this->hasMany(CompanyPaymentMethod::class);
+    }
+
+    public function workRequests(): HasMany
+    {
+        return $this->hasMany(WorkRequest::class);
     }
 }

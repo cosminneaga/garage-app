@@ -173,4 +173,9 @@ class Vehicle extends Model
     {
         return $this->belongsTo(VehicleData::class, 'data_id');
     }
+
+    public function workRequests(): HasMany
+    {
+        return $this->hasMany(WorkRequest::class);
+    }
 }

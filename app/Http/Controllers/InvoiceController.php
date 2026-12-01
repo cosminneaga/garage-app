@@ -75,7 +75,7 @@ class InvoiceController extends Controller
 
         $invoice = PdfInvoice::make([
             'type' => $request->input('type') ?? InvoiceType::Invoice,
-            'state' => $request->input('state') ? InvoiceElegantlyState::tryFrom($request->input('state')) : InvoiceElegantlyState::PENDING,
+            'state' => $request->input('state') ? InvoiceElegantlyState::tryFrom($request->input('state')) : InvoiceElegantlyState::DRAFT,
             'serial_number' => self::$entity->number,
             'created_at' => self::$entity->created_at,
             'due_at' => $request->input('due_at') ? Carbon::createFromFormat('d-m-Y H:i', $request->input('due_at')) : null,
@@ -123,7 +123,7 @@ class InvoiceController extends Controller
                     fn ($workorder) => $workorder->operations->map(
                         fn ($operation) => new PdfInvoiceItem(
                             label: $workorder->title->label() . ' ' . $workorder->number,
-                            unit_price: Money::of((string) ($workorder->labour_total_cost + $workorder->part_total_cost), 'EUR'),
+                            unit_price: Money::of((string) round($operation->labour_cost + $operation->part?->sellingPrice ?? 0.00), 'EUR'),
                             description: $operation->type->label() . ': ' . ResourceStringHelper::part($operation->part),
                             discounts: $request->input('discount_percentage') > 0.00 ? new InvoiceDiscountCollection([
                                 new InvoiceDiscount(

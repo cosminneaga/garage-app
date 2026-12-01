@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Override;
 use App\Observers\ClientObserver;
 use App\Policies\ClientPolicy;
 use App\Traits\Blameable;
@@ -27,6 +26,7 @@ use Illuminate\Notifications\DatabaseNotificationCollection;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 use Laravel\Scout\Searchable;
+use Override;
 use Spatie\Activitylog\Models\Activity;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 
@@ -176,5 +176,10 @@ class Client extends Authenticatable
     public function workorders(): HasMany
     {
         return $this->hasMany(Workorder::class);
+    }
+
+    public function workRequests(): HasMany
+    {
+        return $this->hasMany(WorkRequest::class);
     }
 }

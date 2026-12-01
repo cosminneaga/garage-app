@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Override;
 use App\Enums\Type\WorkorderOperationType;
 use App\Enums\UserRole;
 use App\Observers\WorkorderOperationObserver;
@@ -23,6 +22,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Override;
 use Spatie\Activitylog\Models\Activity;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 
@@ -92,6 +92,7 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
     'notes',
     'part_id',
     'performed_by',
+    'labour_cost',
 ])]
 class WorkorderOperation extends Model
 {

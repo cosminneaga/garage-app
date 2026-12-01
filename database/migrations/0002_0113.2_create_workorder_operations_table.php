@@ -23,6 +23,9 @@ return new class () extends Migration {
             $table->integer('expected_life_months')->nullable();
             $table->longText('notes')->nullable();
 
+            # costs
+            $table->decimal('labour_cost', 10, 2)->default(0.00);
+
             $table->foreignIdFor(Workorder::class)->constrained()->cascadeOnDelete();
             $table->foreignIdFor(Part::class)->nullable()->constrained()->cascadeOnUpdate();
             $table->foreignIdFor(User::class, 'performed_by')->constrained()->cascadeOnDelete();

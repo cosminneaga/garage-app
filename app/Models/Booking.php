@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Database\Factories\BookingFactory;
 use App\Casts\FormattedDateTime;
 use App\Enums\Priority;
 use App\Enums\Status\BookingStatus;
@@ -13,6 +12,7 @@ use App\Enums\UserRole;
 use App\Observers\BookingObserver;
 use App\Policies\BookingPolicy;
 use App\Traits\Blameable;
+use Database\Factories\BookingFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
@@ -254,5 +254,10 @@ class Booking extends Model
     public function statuses(): HasMany
     {
         return $this->hasMany(BookingStatusHistory::class);
+    }
+
+    public function workRequests(): HasMany
+    {
+        return $this->hasMany(WorkRequest::class);
     }
 }

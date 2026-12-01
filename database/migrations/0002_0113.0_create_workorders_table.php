@@ -29,8 +29,8 @@ return new class () extends Migration {
             $table->longText('notes')->nullable();
             $table->longText('part_notes')->nullable();
             $table->decimal('labour_rate', 10, 2)->default(0.00);
-            $table->decimal('labour_total_cost', 10, 2)->default(0.00);
-            $table->decimal('part_total_cost', 10, 2)->default(0.00);
+            // $table->decimal('labour_total_cost', 10, 2)->default(0.00);
+            // $table->decimal('part_total_cost', 10, 2)->default(0.00);
             $table->dateTime('completed_at')->nullable();
             $table->dateTime('cancelled_at')->nullable();
             $table->dateTime('in_progress_at')->nullable();
