@@ -8,6 +8,7 @@ use Elegantly\Invoices\Contracts\HasLabel;
 use Elegantly\Invoices\Enums\InvoiceType;
 use Elegantly\Invoices\Models\Invoice;
 use Illuminate\Database\Eloquent\Attributes\Connection;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
@@ -17,6 +18,16 @@ use Override;
  */
 #[Connection('invoices')]
 #[Table('invoices')]
+#[Fillable([
+    'type',
+    'state',
+    'serial_number',
+    'seller_information',
+    'buyer_information',
+    'description',
+    'payment_instructions',
+    'logo',
+])]
 class InvoiceElegantly extends Invoice
 {
     #[Override]

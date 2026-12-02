@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Actions\InvoiceStoreAction;
 use App\Actions\InvoiceUpdateDiscountAction;
 use App\Actions\InvoiceUpdatePaymentValueAction;
 use App\Actions\InvoiceUpdateRefundValueAction;
@@ -28,19 +27,20 @@ use App\Traits\ResponseMessage;
 use Brick\Money\Money;
 use Elegantly\Invoices\Collections\InvoiceDiscountCollection;
 use Elegantly\Invoices\Collections\InvoiceTaxCollection;
-use Elegantly\Invoices\Collections\PdfInvoiceItemCollection;
 use Elegantly\Invoices\Enums\InvoiceType;
 use Elegantly\Invoices\InvoiceDiscount;
 use Elegantly\Invoices\InvoiceTax;
 use Elegantly\Invoices\Pdf\PdfInvoice;
-use Elegantly\Invoices\Pdf\PdfInvoiceItem;
 use Elegantly\Invoices\Support\Party;
 use Elegantly\Invoices\Support\PaymentInstruction;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Session;
 
@@ -76,16 +76,21 @@ class InvoiceController extends Controller
 
         # route parameters
         $param = $request->safe()->all();
+        // dd(Arr::exists($param, 'state'));
 
-        $invoice = PdfInvoice::make([
+        $internal = [
             'type' => $param['type'] ?? InvoiceType::Invoice,
-            'state' => $param['state'] ? InvoiceElegantlyState::tryFrom($param['state']) : InvoiceElegantlyState::DRAFT,
-            'serial_number' => self::$entity->number,
+            'state' => Arr::exists($param, 'state') ? InvoiceElegantlyState::tryFrom($param['state']) : InvoiceElegantlyState::DRAFT,
+            // 'serial_number' => self::$entity->number,
+            // 'serial_number' => new SerialNumberGenerator('PPPPP-YYCCCC'),
+            // 'serial_number' => new SerialNumberGenerator('PPPPP-YYCCCC')->generate(prefix: self::$entity->company->invoice_prefix, count: 1, year: 26),
+            'serial_number' => sprintf('%s-%s-%05d', self::$entity->company->invoice_prefix, Carbon::now()->format('dmY'), self::$entity->id),
             'created_at' => self::$entity->created_at,
             'due_at' => $param['due_at'] ? Carbon::parse($param['due_at']) : null,
             'paid_at' => null,
             'description' => 'Thank you for your business. This invoice has been created using Garage Application.',
             'logo' => asset('logo-4x3.webp'),
+            'currency' => $currency->code,
             'seller' => [
                 'company' => self::$entity->company->name,
                 'email' => $companyContact->email,
@@ -122,38 +127,86 @@ class InvoiceController extends Controller
                     'fields' => [...$method->data],
                 ]),
             ],
-            'items' => new PdfInvoiceItemCollection([
+            // 'items' => new PdfInvoiceItemCollection([
+            //     ...self::$entity->workorders->flatMap(
+            //         fn ($workorder) => $workorder->operations->map(
+            //             fn ($operation) => new PdfInvoiceItem(
+            //                 label: $workorder->title->label() . ' ' . $workorder->number,
+            //                 unit_price: Money::of((string) round($operation->labour_cost + $operation->part?->sellingPrice ?? 0.00), $currency->code),
+            //                 description: $operation->type->label() . ': ' . ResourceStringHelper::part($operation->part),
+            //                 discounts: Arr::exists($param, 'discount_percentage') > 0.00 ? new InvoiceDiscountCollection([
+            //                     new InvoiceDiscount(
+            //                         code: 'DISCOUNT',
+            //                         percentage: (float) $param['discount_percentage'],
+            //                     ),
+            //                 ]) : new InvoiceDiscountCollection(),
+            //                 taxes: new InvoiceTaxCollection([
+            //                     new InvoiceTax(
+            //                         type: 'vat',
+            //                         country: self::$entity->company->address->country->iso3,
+            //                         state: self::$entity->company->address->state->name,
+            //                         percentage: Arr::exists($param, 'tax_percentage') ? (float) $param['tax_percentage'] : self::$entity->company->tax_value
+            //                     ),
+            //                 ])
+            //             )
+            //         )
+            //     ),
+            // ]),
+            // 'items_old' => [
+            //     ...self::$entity->workorders->flatMap(
+            //         fn ($workorder) => $workorder->operations->map(
+            //             fn ($operation) => new PdfInvoiceItem(
+            //                 label: $workorder->title->label() . ' ' . $workorder->number,
+            //                 unit_price: Money::of((string) round($operation->labour_cost + $operation->part?->sellingPrice ?? 0.00), $currency->code),
+            //                 description: $operation->type->label() . ': ' . ResourceStringHelper::part($operation->part),
+            //                 discounts: Arr::exists($param, 'discount_percentage') > 0.00 ? new InvoiceDiscountCollection([
+            //                     new InvoiceDiscount(
+            //                         code: 'DISCOUNT',
+            //                         percentage: (float) $param['discount_percentage'],
+            //                     ),
+            //                 ]) : new InvoiceDiscountCollection(),
+            //                 taxes: new InvoiceTaxCollection([
+            //                     new InvoiceTax(
+            //                         type: 'vat',
+            //                         country: self::$entity->company->address->country->iso3,
+            //                         state: self::$entity->company->address->state->name,
+            //                         percentage: Arr::exists($param, 'tax_percentage') ? (float) $param['tax_percentage'] : self::$entity->company->tax_value
+            //                     ),
+            //                 ])
+            //             )
+            //         )
+            //     ),
+            // ],
+            'items' => [
                 ...self::$entity->workorders->flatMap(
                     fn ($workorder) => $workorder->operations->map(
-                        fn ($operation) => new PdfInvoiceItem(
-                            label: $workorder->title->label() . ' ' . $workorder->number,
-                            unit_price: Money::of((string) round($operation->labour_cost + $operation->part?->sellingPrice ?? 0.00), $currency->code),
-                            description: $operation->type->label() . ': ' . ResourceStringHelper::part($operation->part),
-                            discounts: $param['discount_percentage'] > 0.00 ? new InvoiceDiscountCollection([
-                                new InvoiceDiscount(
-                                    code: 'DISCOUNT',
-                                    percentage: (float) $param['discount_percentage'],
-                                ),
-                            ]) : new InvoiceDiscountCollection(),
-                            taxes: new InvoiceTaxCollection([
-                                new InvoiceTax(
-                                    type: 'vat',
-                                    country: self::$entity->company->address->country->iso3,
-                                    state: self::$entity->company->address->state->name,
-                                    percentage: $param['tax_percentage'] ? (float) $param['tax_percentage'] : self::$entity->company->tax_value
-                                ),
-                            ])
-                        )
+                        fn ($operation) => [
+                            'label' => $workorder->title->label() . ' ' . $workorder->number,
+                            'unit_price' => (string) round($operation->labour_cost + $operation->part?->sellingPrice ?? 0.00),
+                            'description' => $operation->type->label() . ': ' . ResourceStringHelper::part($operation->part),
+                            'discounts' => Arr::exists($param, 'discount_percentage') && $param['discount_percentage'] > 0.00 ? [[
+                                'code' => 'DISCOUNT',
+                                'percentage' => (float) $param['discount_percentage'],
+                            ]] : [],
+                            'taxes' => [
+                                [
+                                    'type' => 'vat',
+                                    'country' => self::$entity->company->address->country->iso3,
+                                    'state' => self::$entity->company->address->state->name,
+                                    'percentage' => Arr::exists($param, 'tax_percentage') ? (float) $param['tax_percentage'] : self::$entity->company->tax_value,
+                                ],
+                            ],
+                        ]
                     )
                 ),
-            ]),
-        ]);
-
-        $invoice->denormalize();
+            ],
+        ];
+        // dd($internal['items']);
         return view('pages.invoice.create', [
-            'invoice' => $invoice,
+            'invoice' => PdfInvoice::make($internal)->denormalize(),
             'resource' => self::$entity,
             'request' => Session::flashInput($param),
+            'array' => $internal,
         ]);
     }
 
@@ -162,28 +215,49 @@ class InvoiceController extends Controller
         Request $request,
         string|int $model_id,
         Client $client,
-        Vehicle $vehicle,
-        InvoiceStoreAction $action
-    ): void {
-        dd($request->all());
+        Vehicle $vehicle
+    ): RedirectResponse {
         self::guard('update', $request, $model_id);
 
-        // !!! Well :D still parent would be captured, but relation will only be applied on one of it's columns, called invoice_id
-        // !!! invoice table will not present direct relation with parent any longer through foreign key
+        $bodyInvoice = Collection::make($request->input('data'))
+            ->except(['template', 'templateData']);
 
-        // $invoice = $action->handle(self::$entity, $client, $vehicle, $request->safe()->all());
+        $bodyInvoice->put('payment_instructions', $bodyInvoice->pull('paymentInstructions'));
+        $bodyInvoice->put('buyer_information', $bodyInvoice->pull('buyer'));
+        $bodyInvoice->put('seller_information', $bodyInvoice->pull('seller'));
 
-        // !!! After the invoice has been created, connect parent with it here
-        // !!! Booking['invoice_id'] = $invoice->id;
-        // !!! WorkRequest['invoice_id'] = $invoice->id;
+        $invoice = new InvoiceElegantly($bodyInvoice->except(['items', 'currency'])->toArray());
+        $invoice->setItems(Collection::make($bodyInvoice->get('items'))->map(fn ($item) => new InvoiceItemElegantly($item)));
 
-        // return redirect()
-        //     ->intended(route('invoices.companies.edit', [$invoice, self::$entity->company]))
-        //     ->with(self::flashMessage(
-        //         'success',
-        //         'Resource created',
-        //         'Invoice ' . $invoice->number . ' created successfully',
-        //     ));
+        // because currency sits as global property
+        // we get this in DB
+        /**
+         * [
+         * {
+         * "type": "vat",
+         * "country": "AFG",
+         * "state": "Badakhshan",
+         * "taxability": null,
+         * "amount": 2900,
+         * "currency": "USD",
+         * "amount_taxable": null,
+         * "percentage": 20,
+         * "label": null
+         * }
+         * ]
+         */
+        // !!! in our circumstance the currency is 'AFN' and not 'USD', this must be set specifically on taxes and discounts using Money::of($value, 'AFN')
+
+        DB::transaction(fn () => $invoice->denormalize()->saveWithItems());
+
+        return redirect()
+            // ->intended(route('invoices.companies.edit', [$invoice, self::$entity->company]))
+            ->back()
+            ->with(self::flashMessage(
+                'success',
+                'Resource created',
+                'Invoice ' . $invoice->number . ' created successfully',
+            ));
     }
 
     public function modelEdit(Request $request, Invoice $invoice, Company $company): View

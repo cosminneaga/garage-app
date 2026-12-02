@@ -42,6 +42,7 @@ return new class () extends Migration {
             $table->foreignIdFor(Client::class)->constrained()->cascadeOnDelete();
             $table->foreignIdFor(Vehicle::class)->constrained()->cascadeOnDelete();
             $table->foreignIdFor(User::class, 'advisor_id')->constrained()->cascadeOnDelete();
+            $table->unsignedBigInteger('invoice_id')->nullable();
 
             $table->auditColumns();
 

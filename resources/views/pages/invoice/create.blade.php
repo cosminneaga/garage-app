@@ -14,6 +14,7 @@
                     'booking' => $resource,
                     'client' => $resource->client,
                     'vehicle' => $resource->vehicle,
+                    'data' => $array,
                 ]) }}"
                 method="POST"
                 x-data="{
@@ -74,7 +75,8 @@
                 >Update</x-button>
                 <x-button
                     type="submit"
-                >Store</x-button>
+                    variant="success"
+                >Save</x-button>
             </form>
 
         </div>
@@ -198,7 +200,7 @@
                                 </p>
 
                                 @if ($invoice->buyer->shipping_address)
-                                    <x-invoice.address :address="$invoice->buyer->shipping_address," />
+                                    <x-invoice.address :address="$invoice->buyer->shipping_address" />
                                 @endif
                             </td>
                         @endif

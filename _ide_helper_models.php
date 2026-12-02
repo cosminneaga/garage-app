@@ -88,6 +88,7 @@ namespace App\Models{
  * @property int $client_id
  * @property int $vehicle_id
  * @property int $advisor_id
+ * @property int|null $invoice_id
  * @property int|null $created_by
  * @property int|null $updated_by
  * @property int|null $deleted_by
@@ -140,6 +141,7 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereInProgressAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereInReviewAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereInvoiceId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereNotes($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereNumber($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking wherePriority($value)
@@ -1268,27 +1270,57 @@ namespace App\Models\Vehicle{
 
 namespace App\Models{
 /**
+ * @property int $id
+ * @property string|null $number
  * @property \App\Enums\Status\BookingStatus $status
  * @property \App\Enums\WorkRequestSource $source
  * @property \App\Enums\Type\ServiceType $service_type
  * @property \App\Enums\Priority $priority
+ * @property int $company_id
+ * @property int $client_id
+ * @property int $vehicle_id
+ * @property int $advisor_id
+ * @property int|null $booking_id
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property int|null $deleted_by
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
  * @property-read int|null $activities_as_subject_count
  * @property-read \App\Models\User|null $advisor
  * @property-read \App\Models\Booking|null $booking
  * @property-read \App\Models\Client|null $client
  * @property-read \App\Models\Company|null $company
- * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent $createdByActor
+ * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $createdByActor
  * @property-read \App\Models\User|null $creator
- * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent $deletedByActor
+ * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $deletedByActor
  * @property-read \App\Models\User|null $deletor
- * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent $updatedByActor
+ * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $updatedByActor
  * @property-read \App\Models\User|null $updater
  * @property-read \App\Models\Vehicle|null $vehicle
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest onlyTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereAdvisorId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereBookingId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereClientId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereCompanyId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereCreatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereDeletedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereNumber($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest wherePriority($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereServiceType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereSource($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereUpdatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereVehicleId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest withTrashed(bool $withTrashed = true)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest withoutTrashed()
  * @mixin \Eloquent

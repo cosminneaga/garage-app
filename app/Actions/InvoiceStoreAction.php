@@ -30,8 +30,9 @@ class InvoiceStoreAction
     // !!! Booking/WorkRequest - should have column invoice_id
     // !!! Thus, given the fact that invoices are not directly connected, parent should be left out of this action
     // !!! The only logic should be happening here is storing the invoice in DB along with its items
-    public function handle(InvoiceElegantly $invoice, Client $client, Vehicle $vehicle, array $attributes): Invoice
+    public function handle(InvoiceElegantly $invoice, Client $client, Vehicle $vehicle): Invoice
     {
+        dd($invoice);
         $invoice = new Invoice();
         $workorders = Collection::make([]);
 

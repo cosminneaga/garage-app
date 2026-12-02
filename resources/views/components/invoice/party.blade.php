@@ -8,9 +8,7 @@
 @endif
 
 @if ($party->address)
-    @include('invoices::default.includes.address', [
-        'address' => $party->address,
-    ])
+    <x-invoice.address :address="$party->address"/>
 @endif
 
 @if ($party->email)

@@ -94,7 +94,7 @@ return [
     */
 
     'rules' => [
-        // 'security-no-raw-echo' => ['error', ['allowed' => ['$post->renderedBody']]],
+        'security-no-raw-echo' => ['warning', ['allowed' => ['$post->renderedBody']]],
         // 'security-csrf-field' => ['error', ['applicationHosts' => ['admin.example']]],
         // 'best-practices-self-closing-void-elements' => 'off',
         'seo-require-open-graph' => 'off',
