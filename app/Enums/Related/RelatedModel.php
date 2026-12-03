@@ -9,9 +9,7 @@ use App\Http\Requests\StoreBookingRequest;
 use App\Http\Requests\StoreClientRequest;
 use App\Http\Requests\StoreCompanyRequest;
 use App\Http\Requests\StoreContactRequest;
-use App\Http\Requests\StoreFileRequest;
 use App\Http\Requests\StoreInvoiceItemRequest;
-use App\Http\Requests\StoreInvoiceRequest;
 use App\Http\Requests\StorePartRequest;
 use App\Http\Requests\StoreSupplierRequest;
 use App\Http\Requests\StoreUserRequest;
@@ -182,11 +180,11 @@ enum RelatedModel: string
                 'update' => UpdateClientRequest::class,
             ],
             self::FILE => [
-                'store' => StoreFileRequest::class,
+                'store' => null,
                 'update' => UpdateFileRequest::class,
             ],
             self::INVOICE => [
-                'store' => StoreInvoiceRequest::class,
+                'store' => null,
                 'update' => UpdateInvoiceRequest::class,
             ],
             self::INVOICE_ITEM => [

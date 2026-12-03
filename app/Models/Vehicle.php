@@ -12,6 +12,7 @@ use App\Models\Vehicle\VehicleModel;
 use App\Policies\VehiclePolicy;
 use App\Traits\Blameable;
 use Database\Factories\VehicleFactory;
+use Illuminate\Database\Eloquent\Attributes\Connection;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Builder;
@@ -95,6 +96,8 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @mixin \Eloquent
  * @mixin IdeHelperVehicle
  */
+
+#[Connection('mariadb')]
 #[UsePolicy(VehiclePolicy::class)]
 #[Fillable([
     'vin',

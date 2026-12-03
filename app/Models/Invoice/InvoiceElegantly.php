@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Attributes\Connection;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Override;
 
 /**
@@ -19,14 +20,23 @@ use Override;
 #[Connection('invoices')]
 #[Table('invoices')]
 #[Fillable([
+    'buyer_information',
+    'currency',
+    'created_at',
+    'description',
+    'due_at',
+    'logo',
     'type',
     'state',
+    'state_set_at',
     'serial_number',
+    'serial_number_count',
+    'serial_number_format',
+    'serial_number_prefix',
+    'serial_number_year',
     'seller_information',
-    'buyer_information',
-    'description',
+    'paid_at',
     'payment_instructions',
-    'logo',
 ])]
 class InvoiceElegantly extends Invoice
 {
@@ -64,5 +74,10 @@ class InvoiceElegantly extends Invoice
     public function items(): HasMany
     {
         return $this->hasMany(InvoiceItemElegantly::class, 'invoice_id', 'id');
+    }
+
+    public function vehicle(): MorphTo
+    {
+        return $this->morphTo();
     }
 }

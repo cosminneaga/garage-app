@@ -2,8 +2,8 @@
     use function Elegantly\Invoices\format_money;
 
     $dateFormat = config('invoices.date_format');
-    $discounts = $invoice->getDiscounts();
-    $taxes = $invoice->getTaxes();
+    $discounts = $pdf->getDiscounts();
+    $taxes = $pdf->getTaxes();
     $columns = 4 + ((int) $discounts->isNotEmpty()) + ((int) $taxes->isNotEmpty());
 @endphp
 <x-layout::index>
@@ -14,13 +14,13 @@
                     'booking' => $resource,
                     'client' => $resource->client,
                     'vehicle' => $resource->vehicle,
-                    'data' => $array,
+                    'data' => $data,
                 ]) }}"
                 method="POST"
                 x-data="{
-                    type: @js(old('type', $invoice->type->value)),
-                    state: @js(old('state', $invoice->state->value)),
-                    due_at: @js(old('due_at', $invoice->due_at)),
+                    type: @js(old('type', $pdf->type->value)),
+                    state: @js(old('state', $pdf->state->value)),
+                    due_at: @js(old('due_at', $pdf->due_at)),
                     tax_percentage: @js(old('tax_percentage', (float) $resource->company->tax_value)),
                     discount_percentage: @js(old('discount_percentage', 0.00)),
                 }"
@@ -86,10 +86,10 @@
                     <tr>
                         <td class="p-0 align-top">
                             <h1 class="mb-1 p-px text-2xl">
-                                <strong>{{ $invoice->getTypeLabel() }}</strong>
+                                <strong>{{ $pdf->getTypeLabel() }}</strong>
                             </h1>
                             <p class="mb-5 p-px text-sm">
-                                {{ $invoice->getStateLabel() }}
+                                {{ $pdf->getStateLabel() }}
                             </p>
 
                             <table class="w-full">
@@ -102,10 +102,10 @@
                                             class="whitespace-nowrap"
                                             width="100%"
                                         >
-                                            <strong>{{ $invoice->serial_number }}</strong>
+                                            <strong>{{ $pdf->serial_number }}</strong>
                                         </td>
                                     </tr>
-                                    @if ($invoice->created_at)
+                                    @if ($pdf->created_at)
                                         <tr class="text-xs">
                                             <td class="whitespace-nowrap pr-2">
                                                 {{ __('invoices::invoice.pdf.created_at') }}
@@ -114,11 +114,11 @@
                                                 class=""
                                                 width="100%"
                                             >
-                                                {{ $invoice->created_at }}
+                                                {{ $pdf->created_at }}
                                             </td>
                                         </tr>
                                     @endif
-                                    @if ($invoice->due_at)
+                                    @if ($pdf->due_at)
                                         <tr class="text-xs">
                                             <td class="whitespace-nowrap pr-2">
                                                 {{ __('invoices::invoice.pdf.due_at') }}
@@ -127,33 +127,33 @@
                                                 class=""
                                                 width="100%"
                                             >
-                                                {{ $invoice->due_at }}
+                                                {{ $pdf->due_at }}
                                             </td>
                                         </tr>
                                     @endif
-                                    @if ($invoice->paid_at)
+                                    @if ($pdf->paid_at)
                                         <tr class="text-xs">
                                             <td class="whitespace-nowrap pr-2">
                                                 {{ __('invoices::invoice.pdf.paid_at') }}
                                             </td>
                                             <td width="100%">
-                                                {{ $invoice->paid_at }}
+                                                {{ $pdf->paid_at }}
                                             </td>
                                         </tr>
                                     @endif
 
-                                    <x-invoice.fields :fields="$invoice->fields" />
+                                    <x-invoice.fields :fields="$pdf->fields" />
 
                                 </tbody>
                             </table>
                         </td>
-                        @if ($invoice->logo)
+                        @if ($pdf->logo)
                             <td
                                 class="flex w-full flex-row justify-end"
                                 width="20%"
                             >
                                 <img
-                                    src="{{ $invoice->logo }}"
+                                    src="{{ $pdf->logo }}"
                                     alt="logo"
                                     height="100"
                                 >
@@ -176,7 +176,7 @@
                                 {{ __('invoices::invoice.pdf.from') }}
                             </p>
 
-                            <x-invoice.party :party="$invoice->seller" />
+                            <x-invoice.party :party="$pdf->seller" />
                         </td>
                         <td
                             class="p-0 align-top"
@@ -186,10 +186,10 @@
                                 {{ __('invoices::invoice.pdf.to') }}
                             </p>
 
-                            <x-invoice.party :party="$invoice->buyer" />
+                            <x-invoice.party :party="$pdf->buyer" />
                         </td>
 
-                        @if ($invoice->buyer->shipping_address)
+                        @if ($pdf->buyer->shipping_address)
                             <td
                                 class="p-0 align-top"
                                 width="33%"
@@ -199,8 +199,8 @@
                                     {{ __('invoices::invoice.pdf.shipping_to') }}
                                 </p>
 
-                                @if ($invoice->buyer->shipping_address)
-                                    <x-invoice.address :address="$invoice->buyer->shipping_address" />
+                                @if ($pdf->buyer->shipping_address)
+                                    <x-invoice.address :address="$pdf->buyer->shipping_address" />
                                 @endif
                             </td>
                         @endif
@@ -241,7 +241,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($invoice->items as $item)
+                    @foreach ($pdf->items as $item)
                         <tr class="invoice-item-row">
                             <td @class([
                                 'align-top py-2 pr-2',
@@ -314,7 +314,7 @@
                             {{ __('invoices::invoice.pdf.summary.subtotal') }}
                         </td>
                         <td class="whitespace-nowrap border-b border-gray-200 py-2 pl-2 text-right text-xs">
-                            {{ format_money($invoice->subtotal_amount) }}
+                            {{ format_money($pdf->subtotal_amount) }}
                         </td>
                     </tr>
 
@@ -364,7 +364,7 @@
                                 {{ __('invoices::invoice.pdf.summary.discounted') }}
                             </td>
                             <td class="whitespace-nowrap border-b border-gray-200 py-2 pl-2 text-right text-xs">
-                                {{ format_money($invoice->subtotal_amount->minus($invoice->discount_amount)) }}
+                                {{ format_money($pdf->subtotal_amount->minus($pdf->discount_amount)) }}
                             </td>
                         </tr>
                     @endif
@@ -424,7 +424,7 @@
                         </td>
                         <td class="whitespace-nowrap py-2 pl-2 text-right">
                             <strong>
-                                {{ format_money($invoice->total_amount) }}
+                                {{ format_money($pdf->total_amount) }}
                             </strong>
                         </td>
                     </tr>
@@ -432,12 +432,12 @@
             </table>
 
             <div class="invoice-description">
-                <x-invoice.description :invoice="$invoice" />
+                <x-invoice.description :invoice="$pdf" />
             </div>
 
-            @if ($invoice->paymentInstructions)
+            @if ($pdf->paymentInstructions)
                 <div class="invoice-payment-instructions">
-                    @foreach ($invoice->paymentInstructions as $paymentInstruction)
+                    @foreach ($pdf->paymentInstructions as $paymentInstruction)
                         <x-invoice.payment-instructions
                             :first="$loop->first"
                             :last="$loop->last"

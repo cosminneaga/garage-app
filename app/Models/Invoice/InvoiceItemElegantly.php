@@ -15,6 +15,7 @@ use Override;
 #[Connection('invoices')]
 #[Table('invoice_items')]
 #[Fillable([
+    'currency',
     'label',
     'quantity',
     'unit_price',
