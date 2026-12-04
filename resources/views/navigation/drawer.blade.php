@@ -120,7 +120,7 @@
         ]"
     />
 
-    <x-navigation.group
+    {{-- <x-navigation.group
         title="Finances"
         :permission="[UserPermission::INVOICE, 'show']"
         :items="[
@@ -139,7 +139,7 @@
                 ],
             ],
         ]"
-    />
+    /> --}}
 
     <x-navigation.group
         title="Company: {{ Auth::user()->settings->defaultCompany->name }}"

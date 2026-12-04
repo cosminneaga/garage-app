@@ -13,6 +13,7 @@ use App\Traits\RelatedModelGuard;
 use App\Traits\ResponseMessage;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
@@ -65,7 +66,7 @@ class FileController extends Controller
             ));
     }
 
-    public function modelIndex(request $request, string|int $model_id): JsonResponse
+    public function modelIndex(Request $request, string|int $model_id): JsonResponse
     {
         self::guard('show', $request, $model_id);
 

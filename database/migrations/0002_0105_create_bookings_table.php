@@ -1,12 +1,6 @@
 <?php
 
-use App\Enums\Priority;
-use App\Enums\Status\BookingStatus;
-use App\Enums\Type\ServiceType;
-use App\Models\Client;
 use App\Models\Company;
-use App\Models\User;
-use App\Models\Vehicle;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -19,15 +13,6 @@ return new class () extends Migration {
     {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
-            $table->string('number')->nullable();
-            $table->string('status')->default(BookingStatus::PENDING->value);
-            $table->string('service_type')->default(ServiceType::SERVICE->value);
-            $table->string('priority')->default(Priority::LOW->value);
-            $table->text('current_status_info')->nullable();
-            $table->longText('complaint')->nullable();
-            $table->longText('notes')->nullable();
-            $table->decimal('estimated_cost', 10, 2)->nullable();
-            $table->integer('estimated_duration_hours')->nullable();
             $table->dateTime('confirmed_at')->nullable();
             $table->dateTime('reminder_sent_at')->nullable();
             $table->dateTime('checked_in_at')->nullable();
@@ -35,25 +20,20 @@ return new class () extends Migration {
             $table->dateTime('completed_at')->nullable();
             $table->dateTime('in_review_at')->nullable();
             $table->dateTime('in_progress_at')->nullable();
-
+            $table->longText('notes')->nullable();
             $table->longText('client_notes')->nullable();
+            $table->longText('client_complaint')->nullable();
 
             $table->foreignIdFor(Company::class)->constrained()->cascadeOnDelete();
-            $table->foreignIdFor(Client::class)->constrained()->cascadeOnDelete();
-            $table->foreignIdFor(Vehicle::class)->constrained()->cascadeOnDelete();
-            $table->foreignIdFor(User::class, 'advisor_id')->constrained()->cascadeOnDelete();
-            $table->unsignedBigInteger('invoice_id')->nullable();
-
             $table->auditColumns();
 
-            $table->index('number', 'bk_number_idx');
-            $table->index('status', 'bk_status_idx');
-            $table->index('service_type', 'bk_servicetype_idx');
-            $table->index('priority', 'bk_priority_idx');
             $table->index('confirmed_at', 'bk_confirmedat_idx');
+            $table->index('reminder_sent_at', 'bk_remindersentat_idx');
             $table->index('checked_in_at', 'bk_checkedinat_idx');
-            $table->index('completed_at', 'bk_completedat_idx');
             $table->index('cancelled_at', 'bk_cancelledat_idx');
+            $table->index('completed_at', 'bk_completedat_idx');
+            $table->index('in_review_at', 'bk_inreviewat_idx');
+            $table->index('in_progress_at', 'bk_inprogressat_idx');
         });
     }
 
@@ -63,14 +43,13 @@ return new class () extends Migration {
     public function down(): void
     {
         Schema::table('bookings', function (Blueprint $table) {
-            $table->dropIndex('bk_number_idx');
-            $table->dropIndex('bk_status_idx');
-            $table->dropIndex('bk_servicetype_idx');
-            $table->dropIndex('bk_priority_idx');
             $table->dropIndex('bk_confirmedat_idx');
+            $table->dropIndex('bk_remindersentat_idx');
             $table->dropIndex('bk_checkedinat_idx');
-            $table->dropIndex('bk_completedat_idx');
             $table->dropIndex('bk_cancelledat_idx');
+            $table->dropIndex('bk_completedat_idx');
+            $table->dropIndex('bk_inreviewat_idx');
+            $table->dropIndex('bk_inprogressat_idx');
         });
 
         Schema::dropIfExists('bookings');

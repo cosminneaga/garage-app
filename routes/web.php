@@ -181,16 +181,21 @@ Route::controller(InvoiceController::class)
         Route::post('/invoices/{invoice}/remainder', 'modelSendARemainder')->name('invoices.remainder.action');
         Route::get('/invoices/{invoice}/pdf', 'modelConvertPdf')->name('invoices.pdf.action');
 
-        # bookings
-        Route::group(['model' => RelatedModel::BOOKING], function () {
-            Route::get('/invoices/bookings/{booking}', 'modelCreate')->name('invoices.bookings.create');
-            Route::post('/invoices/bookings/{booking}/clients/{client}/vehicles/{vehicle}', 'modelStore')->name('invoices.bookings.store');
-        });
+        // # bookings
+        // Route::group(['model' => RelatedModel::BOOKING], function () {
+        //     Route::get('/invoices/bookings/{booking}', 'modelCreate')->name('invoices.bookings.create');
+        //     Route::post('/invoices/bookings/{booking}/clients/{client}/vehicles/{vehicle}', 'modelStore')->name('invoices.bookings.store');
+        // });
 
-        # companies
-        Route::group(['model' => RelatedModel::COMPANY], function () {
-            Route::get('/invoices/companies/{company}', 'modelIndex')->name('invoices.companies.index');
-            Route::get('/invoices/{invoice}/companies/{company}', 'modelEdit')->name('invoices.companies.edit');
+        // # companies
+        // Route::group(['model' => RelatedModel::COMPANY], function () {
+        //     Route::get('/invoices/companies/{company}', 'modelIndex')->name('invoices.companies.index');
+        //     Route::get('/invoices/{invoice}/companies/{company}', 'modelEdit')->name('invoices.companies.edit');
+        // });
+
+        Route::group(['model' => RelatedModel::WORK_REQUEST], function () {
+            Route::get('/invoices/work_requests/{work_request}', 'create')->name('invoices.work_requests.create');
+            Route::post('/invoices/work_requests/{work_request}', 'store')->name('invoices.work_requets.store');
         });
     });
 

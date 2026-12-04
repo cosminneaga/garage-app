@@ -67,15 +67,6 @@ namespace App\Models{
 namespace App\Models{
 /**
  * @property int $id
- * @property string|null $number
- * @property \App\Enums\Status\BookingStatus $status
- * @property \App\Enums\Type\ServiceType $service_type
- * @property \App\Enums\Priority $priority
- * @property string|null $current_status_info
- * @property string|null $complaint
- * @property string|null $notes
- * @property float|null $estimated_cost
- * @property int|null $estimated_duration_hours
  * @property $confirmed_at
  * @property $reminder_sent_at
  * @property $checked_in_at
@@ -83,12 +74,10 @@ namespace App\Models{
  * @property $completed_at
  * @property $in_review_at
  * @property $in_progress_at
+ * @property string|null $notes
  * @property string|null $client_notes
+ * @property string|null $client_complaint
  * @property int $company_id
- * @property int $client_id
- * @property int $vehicle_id
- * @property int $advisor_id
- * @property int|null $invoice_id
  * @property int|null $created_by
  * @property int|null $updated_by
  * @property int|null $deleted_by
@@ -122,35 +111,24 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking onlyTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereAdvisorId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereCancelledAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereCheckedInAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereClientId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereClientComplaint($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereClientNotes($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereCompanyId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereComplaint($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereCompletedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereConfirmedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereCreatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereCreatedBy($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereCurrentStatusInfo($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereDeletedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereDeletedBy($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereEstimatedCost($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereEstimatedDurationHours($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereInProgressAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereInReviewAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereInvoiceId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereNotes($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereNumber($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking wherePriority($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereReminderSentAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereServiceType($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereStatus($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereUpdatedBy($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereVehicleId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking withTrashed(bool $withTrashed = true)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking withoutTrashed()
  * @mixin \Eloquent
@@ -777,6 +755,8 @@ namespace App\Models\Invoice{
  * @property int $serial_number_count
  * @property \Illuminate\Support\Collection<int, \Elegantly\Invoices\Support\PaymentInstruction>|null $payment_instructions
  * @property array<array-key, mixed>|null $fields
+ * @property string|null $vehicle_type
+ * @property int|null $vehicle_id
  * @property-read \Illuminate\Database\Eloquent\Model|null $buyer
  * @property-read \Elegantly\Invoices\Collections\Eloquent\InvoiceCollection<int, InvoiceElegantly> $children
  * @property-read int|null $children_count
@@ -788,6 +768,7 @@ namespace App\Models\Invoice{
  * @property-read InvoiceElegantly|null $parent
  * @property-read InvoiceElegantly|null $quote
  * @property-read \Illuminate\Database\Eloquent\Model|null $seller
+ * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $vehicle
  * @method static \Elegantly\Invoices\Collections\Eloquent\InvoiceCollection<int, static> all($columns = ['*'])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly credit()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly draft()
@@ -835,6 +816,8 @@ namespace App\Models\Invoice{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereTotalAmount($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereType($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereVehicleId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereVehicleType($value)
  * @mixin \Eloquent
  */
 	#[\AllowDynamicProperties]
@@ -1297,6 +1280,8 @@ namespace App\Models{
  * @property-read \App\Models\User|null $creator
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $deletedByActor
  * @property-read \App\Models\User|null $deletor
+ * @property-read \Elegantly\Invoices\Collections\Eloquent\InvoiceCollection<int, \App\Models\Invoice\InvoiceElegantly> $invoices
+ * @property-read int|null $invoices_count
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $updatedByActor
  * @property-read \App\Models\User|null $updater
  * @property-read \App\Models\Vehicle|null $vehicle

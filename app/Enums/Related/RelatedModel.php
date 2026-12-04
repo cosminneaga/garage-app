@@ -40,6 +40,7 @@ use App\Models\User;
 use App\Models\Workorder;
 use App\Models\WorkorderOperation;
 use App\Models\WorkorderOperationLabourTime;
+use App\Models\WorkRequest;
 use App\Policies\AddressPolicy;
 use App\Policies\BookingPolicy;
 use App\Policies\ClientPolicy;
@@ -66,6 +67,7 @@ enum RelatedModel: string
     case SUPPLIER = 'supplier';
     case PART = 'part';
     case USER = 'user';
+    case WORK_REQUEST = 'work_request';
     case WORKORDER = 'workorder';
     case WORKORDER_OPERATION = 'workorder_operation';
     case WORKORDER_OPERATION_LABOUR_TIME = 'workorder_operation_labour_time';
@@ -84,6 +86,7 @@ enum RelatedModel: string
             self::SUPPLIER => Supplier::withTrashed()->findOrFail($id),
             self::PART => Part::withTrashed()->findOrFail($id),
             self::USER => User::withTrashed()->findOrFail($id),
+            self::WORK_REQUEST => WorkRequest::withTrashed()->findOrFail($id),
             self::WORKORDER => Workorder::withTrashed()->findOrFail($id),
             self::WORKORDER_OPERATION => WorkorderOperation::withTrashed()->findOrFail($id),
             self::WORKORDER_OPERATION_LABOUR_TIME => WorkorderOperationLabourTime::withTrashed()->findOrFail($id),
@@ -104,6 +107,7 @@ enum RelatedModel: string
             self::SUPPLIER => 'suppliers',
             self::PART => 'parts',
             self::USER => 'users',
+            self::WORK_REQUEST => 'work_requests',
             self::WORKORDER => 'workorders',
             self::WORKORDER_OPERATION => 'workorder_operations',
             self::WORKORDER_OPERATION_LABOUR_TIME => 'workorder_operation_labour_times',
@@ -124,6 +128,7 @@ enum RelatedModel: string
             self::SUPPLIER => Supplier::class,
             self::PART => Part::class,
             self::USER => User::class,
+            self::WORK_REQUEST => WorkRequest::class,
             self::WORKORDER => Workorder::class,
             self::WORKORDER_OPERATION => WorkorderOperation::class,
             self::WORKORDER_OPERATION_LABOUR_TIME => WorkorderOperationLabourTime::class,
@@ -147,6 +152,7 @@ enum RelatedModel: string
             self::SUPPLIER => SupplierPolicy::class,
             self::PART => PartPolicy::class,
             self::USER => UserPolicy::class,
+            self::WORK_REQUEST => null,
             self::WORKORDER => WorkorderPolicy::class,
             self::WORKORDER_OPERATION => WorkorderOperationPolicy::class,
             self::WORKORDER_OPERATION_LABOUR_TIME => WorkorderOperationLabourTimePolicy::class,
@@ -202,6 +208,10 @@ enum RelatedModel: string
             self::USER => [
                 'store' => StoreUserRequest::class,
                 'update' => UpdateUserRequest::class,
+            ],
+            self::WORK_REQUEST => [
+                'store' => null,
+                'update' => null,
             ],
             self::WORKORDER => [
                 'store' => StoreWorkorderRequest::class,

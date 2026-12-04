@@ -8,6 +8,7 @@ use App\Observers\ClientObserver;
 use App\Policies\ClientPolicy;
 use App\Traits\Blameable;
 use Database\Factories\ClientFactory;
+use Illuminate\Database\Eloquent\Attributes\Connection;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
@@ -91,6 +92,7 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @mixin \Eloquent
  * @mixin IdeHelperClient
  */
+#[Connection('mariadb')]
 #[UsePolicy(ClientPolicy::class)]
 #[ObservedBy(ClientObserver::class)]
 #[Fillable([

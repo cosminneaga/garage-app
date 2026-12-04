@@ -21,6 +21,7 @@ use App\Models\Invoice;
 use App\Models\Invoice\InvoiceElegantly;
 use App\Models\Invoice\InvoiceItemElegantly;
 use App\Models\Vehicle;
+use App\Models\WorkRequest;
 use App\Notifications\InvoiceSendClientRemainderNotification;
 use App\Traits\RelatedModelGuard;
 use App\Traits\ResponseMessage;
@@ -62,10 +63,12 @@ class InvoiceController extends Controller
         ]);
     }
 
-    public function modelCreate(CreateInvoiceRequest $request, string|int $model_id)
+    public function create(CreateInvoiceRequest $request, WorkRequest $workRequest)
     {
-        self::guard('update', $request, $model_id);
+        self::guard('update', $request, $workRequest->id);
         $this->authorize('store', Invoice::class);
+
+        dd($workRequest);
 
         $companyAddress = self::$entity->company->address;
         $companyContact = self::$entity->company->contact;
@@ -86,11 +89,10 @@ class InvoiceController extends Controller
             'paid_at' => null,
             'description' => 'Thank you for your business. This invoice has been created using Garage Application.',
             'payment_instructions' => [
-                ...self::$entity->company->paymentMethods->map(fn($method) => new PaymentInstruction(
+                ...self::$entity->company->paymentMethods->map(fn ($method) => new PaymentInstruction(
                     name: $method->type->label(),
                     description: $method->description,
                     fields: [...$method->data],
-                    qrcode: null,
                 )),
             ],
             'seller_information' => [
@@ -135,8 +137,8 @@ class InvoiceController extends Controller
 
         $invoice->setItems([
             ...self::$entity->workorders->flatMap(
-                fn($workorder) => $workorder->operations->map(
-                    fn($operation) => new InvoiceItemElegantly([
+                fn ($workorder) => $workorder->operations->map(
+                    fn ($operation) => new InvoiceItemElegantly([
                         'label' => $workorder->title->label() . ' ' . $workorder->number,
                         'unit_price' => Money::of((string) round($operation->labour_cost + $operation->part?->sellingPrice ?? 0.00), $currency->code),
                         'description' => $operation->type->label() . ': ' . ResourceStringHelper::part($operation->part),
@@ -178,25 +180,28 @@ class InvoiceController extends Controller
         $invoice = new InvoiceElegantly($request_data->except('items')->toArray());
         $invoice->setItems([
             ...Collection::make($request_data->get('items'))
-                ->map(fn ($item) => new InvoiceItemElegantly($item))
+                ->map(fn ($item) => new InvoiceItemElegantly($item)),
         ]);
-        DB::transaction(function () use ($invoice, $client, $vehicle, $request) {
+        DB::transaction(function () use ($invoice, $client, $vehicle, $request): InvoiceElegantly {
             $invoice->denormalize()->saveWithItems();
 
             $invoice->buyer_id = $client->id;
             $invoice->buyer_type = Client::class;
 
-            $invoice->seller_id = self::$entity->company->id;
-            $invoice->seller_type = Company::class;
-
-            $invoice->vehicle_id = $vehicle->id;
-            $invoice->vehicle_type = Vehicle::class;
+            $invoice->buyer()->associate($client);
+            $invoice->seller()->associate(self::$entity->company);
+            $invoice->vehicle()->associate($vehicle);
 
             $invoice->invoiceable_id = self::$entity->id;
             $invoice->invoiceable_type = $request->route()->getAction('model')->instance();
 
+
+
             $invoice->save();
+            return $invoice;
         });
+
+        dd([...self::$entity->invoices->map(fn ($i) => $i->id)]);
 
         return redirect()
             // ->intended(route('invoices.companies.edit', [$invoice, self::$entity->company]))

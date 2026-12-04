@@ -16,28 +16,6 @@ use Illuminate\Support\Facades\Schema;
 return new class () extends Migration {
     /**
      * Run the migrations.
-     *
-     * work_requests
-     * ├── id
-     * ├── company_id
-     * ├── booking_id (nullable)
-     * ├── client_id (nullable)
-     * ├── vehicle_id (nullable)
-     * ├── reference
-     * ├── source
-     * ├── status
-     * ├── title (nullable)
-     * ├── description (nullable)
-     * ├── requested_at (nullable)
-     * ├── received_at (nullable)
-     * ├── due_at (nullable)
-     * ├── internal_notes (nullable)
-     * ├── created_by (nullable)
-     * ├── assigned_to (nullable)
-     * ├── accepted_at (nullable)
-     * ├── closed_at (nullable)
-     * ├── created_at
-     * └── updated_at
      */
     public function up(): void
     {
@@ -59,6 +37,7 @@ return new class () extends Migration {
 
             $table->index('number', 'wr_number_idx');
             $table->index('status', 'wr_status_idx');
+            $table->index('source', 'wr_source_idx');
             $table->index('service_type', 'wr_servicetype_idx');
             $table->index('priority', 'wr_priority_idx');
         });
@@ -69,6 +48,14 @@ return new class () extends Migration {
      */
     public function down(): void
     {
+        Schema::table('work_requests', function (Blueprint $table) {
+            $table->dropIndex('wr_number_idx');
+            $table->dropIndex('wr_status_idx');
+            $table->dropIndex('wr_source_idx');
+            $table->dropIndex('wr_servicetype_idx');
+            $table->dropIndex('wr_priority_idx');
+        });
+
         Schema::dropIfExists('work_requests');
     }
 };

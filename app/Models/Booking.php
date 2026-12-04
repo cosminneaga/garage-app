@@ -9,12 +9,11 @@ use App\Enums\Priority;
 use App\Enums\Status\BookingStatus;
 use App\Enums\Type\ServiceType;
 use App\Enums\UserRole;
-use App\Observers\BookingObserver;
 use App\Policies\BookingPolicy;
 use App\Traits\Blameable;
 use Database\Factories\BookingFactory;
+use Illuminate\Database\Eloquent\Attributes\Connection;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -119,25 +118,17 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @mixin \Eloquent
  * @mixin IdeHelperBooking
  */
+#[Connection('mariadb')]
 #[UsePolicy(BookingPolicy::class)]
-#[ObservedBy(BookingObserver::class)]
+// #[ObservedBy(BookingObserver::class)]
 #[Fillable([
-    'service_type',
-    'priority',
-    'estimated_duration_hours',
-    'current_status_info',
-    'complaint',
+    'client_complaint',
     'notes',
     'client_notes',
-    'estimated_cost',
     'confirmed_at',
     'checked_in_at',
     'cancelled_at',
     'completed_at',
-    'advisor_id',
-    'company_id',
-    'client_id',
-    'vehicle_id',
 ])]
 class Booking extends Model
 {
@@ -179,21 +170,19 @@ class Booking extends Model
             'cancelled_at' => FormattedDateTime::class,
             'in_review_at' => FormattedDateTime::class,
             'in_progress_at' => FormattedDateTime::class,
-            'estimated_cost' => 'float',
-            'status' => BookingStatus::class,
-            'service_type' => ServiceType::class,
-            'priority' => Priority::class,
         ];
     }
 
     public function toSearchableArray(): array
     {
         return [
-            'number' => $this->number,
-            'status' => $this->status,
-            'service_type' => $this->service_type,
-            'priority' => $this->priority,
             'confirmed_at' => $this->confirmed_at,
+            'reminder_sent_at' => $this->reminder_sent_at,
+            'checked_in_at' => $this->checked_in_at,
+            'cancelled_at' => $this->cancelled_at,
+            'completed_at' => $this->completed_at,
+            'in_review_at' => $this->in_review_at,
+            'in_progress_at' => $this->in_progress_at,
         ];
     }
 

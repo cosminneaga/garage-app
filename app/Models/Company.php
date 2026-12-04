@@ -8,6 +8,7 @@ use App\Enums\UserRole;
 use App\Policies\CompanyPolicy;
 use App\Traits\Blameable;
 use Database\Factories\CompanyFactory;
+use Illuminate\Database\Eloquent\Attributes\Connection;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Builder;
@@ -96,6 +97,7 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @mixin \Eloquent
  * @mixin IdeHelperCompany
  */
+#[Connection('mariadb')]
 #[UsePolicy(CompanyPolicy::class)]
 #[Fillable([
     'name',

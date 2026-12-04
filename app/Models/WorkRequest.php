@@ -6,10 +6,12 @@ use App\Enums\Priority;
 use App\Enums\Status\BookingStatus;
 use App\Enums\Type\ServiceType;
 use App\Enums\WorkRequestSource;
+use App\Models\Invoice\InvoiceElegantly;
 use App\Traits\Blameable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Laravel\Scout\Searchable;
 use Override;
@@ -91,5 +93,10 @@ class WorkRequest extends Model
     public function booking(): BelongsTo
     {
         return $this->belongsTo(Booking::class);
+    }
+
+    public function invoices(): MorphMany
+    {
+        return $this->morphMany(InvoiceElegantly::class, 'invoiceable');
     }
 }
