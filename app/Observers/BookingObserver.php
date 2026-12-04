@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Observers;
 
-use App\Enums\Status\BookingStatus;
+use App\Enums\Status\WorkRequestStatus;
 use App\Models\Booking;
 use App\Models\User;
 use App\Notifications\BookingClientNotification;
@@ -26,7 +26,7 @@ class BookingObserver
 
         # CHECKED_IN
         if ($booking->checked_in_at !== null) {
-            $booking->status = BookingStatus::CHECKED_IN;
+            $booking->status = WorkRequestStatus::CHECKED_IN;
             $booking->save();
             $booking->statuses()->create([
                 'status' => $booking->status,
@@ -36,7 +36,7 @@ class BookingObserver
 
         # CONFIRMED
         if ($booking->start !== null) {
-            $booking->status = BookingStatus::CONFIRMED;
+            $booking->status = WorkRequestStatus::CONFIRMED;
             $booking->save();
             $booking->statuses()->create([
                 'status' => $booking->status,
@@ -58,7 +58,7 @@ class BookingObserver
 
         # CHECKED_IN
         if ($this->columnInsertCheck($booking, 'checked_in_at')) {
-            $booking->status = BookingStatus::CHECKED_IN;
+            $booking->status = WorkRequestStatus::CHECKED_IN;
             $booking->save();
             $booking->statuses()->create([
                 'status' => $booking->status,
@@ -84,7 +84,7 @@ class BookingObserver
 
         # CONFIRMED
         if ($this->columnInsertCheck($booking, 'confirmed_at')) {
-            $booking->status = BookingStatus::CONFIRMED;
+            $booking->status = WorkRequestStatus::CONFIRMED;
             $booking->save();
             $booking->statuses()->create([
                 'status' => $booking->status,
@@ -103,7 +103,7 @@ class BookingObserver
 
         # IN_REVIEW
         if ($this->columnInsertCheck($booking, 'in_review_at')) {
-            $booking->status = BookingStatus::IN_REVIEW;
+            $booking->status = WorkRequestStatus::IN_REVIEW;
             $booking->save();
             $booking->statuses()->create([
                 'status' => $booking->status,
@@ -115,7 +115,7 @@ class BookingObserver
 
         # IN_PROGRESS
         if ($this->columnInsertCheck($booking, 'in_progress_at')) {
-            $booking->status = BookingStatus::IN_PROGRESS;
+            $booking->status = WorkRequestStatus::IN_PROGRESS;
             $booking->save();
             $booking->statuses()->create([
                 'status' => $booking->status,
@@ -134,7 +134,7 @@ class BookingObserver
 
         # CANCELLED
         if ($this->columnInsertCheck($booking, 'cancelled_at')) {
-            $booking->status = BookingStatus::CANCELLED;
+            $booking->status = WorkRequestStatus::CANCELLED;
             $booking->save();
             $booking->statuses()->create([
                 'status' => $booking->status,
@@ -153,7 +153,7 @@ class BookingObserver
 
         # COMPLETED
         if ($this->columnInsertCheck($booking, 'completed_at')) {
-            $booking->status = BookingStatus::COMPLETED;
+            $booking->status = WorkRequestStatus::COMPLETED;
             $booking->save();
             $booking->statuses()->create([
                 'status' => $booking->status,

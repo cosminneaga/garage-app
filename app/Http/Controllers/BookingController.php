@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Actions\FileGroupUpload;
+use App\Actions\StoreBookingAndWorkRequestAction;
 use App\Enums\Columns\BookingColumns;
-use App\Enums\Columns\WorkorderColumns;
 use App\Enums\Type\FileType;
 use App\Http\Requests\StoreBookingClientDataRequest;
 use App\Http\Requests\StoreBookingRequest;
@@ -14,7 +14,6 @@ use App\Http\Requests\UpdateBookingRequest;
 use App\Models\Booking;
 use App\Models\Company;
 use App\Traits\RelatedModelGuard;
-use Exception;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -48,29 +47,15 @@ class BookingController extends Controller
         return view('pages.booking.create', [
             'company' => $company,
             'available_companies' => Auth::user()->companies()->orderBy('id')->get(),
-            'countries' => [],
         ]);
     }
 
     public function modelStore(
-        StoreBookingRequest $request
+        StoreBookingRequest $request,
+        StoreBookingAndWorkRequestAction $action
     ): RedirectResponse {
         $this->authorize('store', Booking::class);
-
-        try {
-            $booking = Booking::create([
-                ...$request->safe()->all(),
-                'advisor_id' => Auth::user()->id,
-            ]);
-        } catch (Exception $e) {
-            return back()
-                ->withInput()
-                ->with(self::flashMessage(
-                    'error',
-                    'Resource not created',
-                    $e->getMessage(),
-                ));
-        }
+        $booking = $action->handle($request->safe()->all());
 
         return redirect()->intended(route('bookings.companies.edit', [$booking, $booking->company]))
             ->with(self::flashMessage(
@@ -88,7 +73,7 @@ class BookingController extends Controller
 
         return view('pages.booking.edit.index', [
             'booking' => $booking,
-            'workorders' => $booking->workorders()->get(WorkorderColumns::values()->toArray()),
+            'work_request' => $booking->bookable,
         ]);
     }
 
@@ -133,7 +118,6 @@ class BookingController extends Controller
                 'service_type',
                 'complaint',
                 'client_notes',
-                'advisor_id',
                 'company_id',
                 'clientFiles',
             ]),

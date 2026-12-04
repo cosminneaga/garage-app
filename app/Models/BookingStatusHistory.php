@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Override;
-use App\Enums\Status\BookingStatus;
+use App\Enums\Status\WorkRequestStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
+use Override;
 
 /**
  * @property int $id
- * @property BookingStatus $status
+ * @property WorkRequestStatus $status
  * @property string|null $description
  * @property int $booking_id
  * @property Carbon|null $created_at
@@ -40,13 +40,13 @@ class BookingStatusHistory extends Model
 {
     #[Override]
     protected $attributes = [
-        'status' => BookingStatus::PENDING->value,
+        'status' => WorkRequestStatus::PENDING->value,
     ];
 
     protected function casts(): array
     {
         return [
-            'status' => BookingStatus::class,
+            'status' => WorkRequestStatus::class,
         ];
     }
 

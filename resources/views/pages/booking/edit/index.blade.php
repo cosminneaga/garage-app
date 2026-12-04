@@ -1,16 +1,28 @@
 @php
-    Session::flashInput($booking->toArray());
+    Session::flashInput([
+        ...$booking->toArray(),
+        ...$work_request->toArray(),
+    ]);
 @endphp
-{{-- @dump($booking->toArray()) --}}
-<x-layout::index title="{{ $booking->number }}">
+
+<x-layout::index title="Booking">
     <x-card>
-        <x-card.booking :booking="$booking" />
+        <div class="grid gap-2 grid-cols-1 md:grid-cols-2">
+            <x-card.booking :booking="$booking" />
+            <x-card
+                description="Details"
+            >
+                <p class="text-sm"><b>Company:</b> {{ $work_request->company->name }}</p>
+                <p class="text-sm"><b>Client:</b> {{ $work_request->client->name }}</p>
+                <p class="text-sm"><b>Vehicle:</b> {{ $work_request->vehicle->registration }}</p>
+            </x-card>
+        </div>
 
         @if (count($booking->clientFiles))
             <x-gallery.files :files="$booking->clientFiles" />
         @endif
 
-        @if (count($workorders))
+        {{-- @if (count($workorders))
             <br>
             <h4 class="mb-1 text-xl font-bold">Workorders</h4>
             <x-table.related.workorders
@@ -19,7 +31,7 @@
                 :edit="Permission::can(UserPermission::WORKORDER, 'update')"
             />
             <br>
-        @endif
+        @endif --}}
 
         <form
             method="POST"
@@ -31,11 +43,23 @@
 
             <div class="grid grid-cols-1 gap-2 md:grid-cols-2">
                 <section>
-                    <x-form.field.text
-                        name="current_status_info"
-                        value="{{ old('current_status_info', '') }}"
-                        label="Current Status info"
+                    <x-form.field.datetime
+                        name="confirmed_at"
+                        value="{{ old('confirmed_at', '') }}"
+                        label="Confirmed At"
                     />
+                    <x-form.field.datetime
+                        name="checked_in_at"
+                        value="{{ old('checked_in_at', '') }}"
+                        label="Checked In At"
+                    />
+                    <x-form.field.datetime
+                        name="cancelled_at"
+                        value="{{ old('cancelled_at', '') }}"
+                        label="Cancelled At"
+                    />
+                </section>
+                <section>
                     <x-form.field.select
                         name="service_type"
                         value="{{ old('service_type') }}"
@@ -52,70 +76,44 @@
                         map_label="label"
                         :options="Priority::selectOptions()"
                     />
-                    <x-form.field.datetime
-                        name="confirmed_at"
-                        value="{{ old('confirmed_at', '') }}"
-                        label="Confirmed At"
-                    />
-                    <x-form.field.datetime
-                        name="checked_in_at"
-                        value="{{ old('checked_in_at', '') }}"
-                        label="Checked In At"
-                    />
-                    <x-form.field.datetime
-                        name="cancelled_at"
-                        value="{{ old('cancelled_at', '') }}"
-                        label="Cancelled At"
-                    />
-                    <div class="grid grid-cols-2 gap-2">
-                        <x-form.field.text
-                            name="estimated_duration_hours"
-                            type="number"
-                            value="{{ old('estimated_duration_hours', '') }}"
-                            label="Estimated duration (hours)"
-                        />
-                        <x-form.field.text
-                            name="estimated_cost"
-                            value="{{ old('estimated_cost', '') }}"
-                            label="Estimated cost"
-                        />
-                    </div>
                 </section>
-                <section>
-                    <x-form.field.textarea
-                        name="notes"
-                        value="{{ old('notes', '') }}"
-                        label="General notes"
-                        rows="5"
-                    />
-                    <x-form.field.textarea
-                        name="client_notes"
-                        value="{{ old('client_notes', '') }}"
-                        label="Client Notes"
-                        rows="5"
-                    />
-                    <x-form.field.textarea
-                        name="complaint"
-                        value="{{ old('complaint', '') }}"
-                        label="Complaint"
-                        rows="5"
-                    />
-                </section>
+            </div>
+            <div class="grid grid-cols-1 gap-2 md:grid-cols-3">
+                <x-form.field.textarea
+                    name="notes"
+                    value="{{ old('notes', '') }}"
+                    label="General notes"
+                    rows="5"
+                />
+                <x-form.field.textarea
+                    name="client_notes"
+                    value="{{ old('client_notes', '') }}"
+                    label="Client Notes"
+                    rows="5"
+                    disabled
+                />
+                <x-form.field.textarea
+                    name="complaint"
+                    value="{{ old('complaint', '') }}"
+                    label="Complaint"
+                    rows="5"
+                    disabled
+                />
             </div>
 
             @permitted(UserPermission::BOOKING, 'update')
                 <div class="mt-4 flex gap-2">
                     <x-button type="submit">Update Booking</x-button>
 
-                    @if (!count($workorders) && $booking->checked_in_at !== null && $booking->cancelled_at === null)
+                    {{-- @if (!count($workorders) && $booking->checked_in_at !== null && $booking->cancelled_at === null)
                         <x-button
                             id="booking_create_workorder_button"
                             link="{{ route('workorders.bookings.create', $booking) }}"
                             variant="info"
                         >Create Workorder</x-button>
-                    @endif
+                    @endif --}}
 
-                    @if ($booking->status === BookingStatus::IN_REVIEW)
+                    {{-- @if ($booking->status === WorkRequestStatus::IN_REVIEW)
                         <x-button
                             id="booking_approve_button"
                             variant="success"
@@ -123,15 +121,15 @@
                             data-modal-target="booking_approve-modal"
                             data-modal-toggle="booking_approve-modal"
                         >Approve</x-button>
-                    @endif
+                    @endif --}}
 
-                    @if ($booking->status === BookingStatus::COMPLETED)
+                    {{-- @if ($booking->status === WorkRequestStatus::COMPLETED)
                         <x-button
                             id="booking_create_invoice_button"
                             variant="success"
                             link="{{ route('invoices.bookings.create', $booking) }}"
                         >Invoice It</x-button>
-                    @endif
+                    @endif --}}
                 </div>
             @endpermitted
         </form>
@@ -140,8 +138,8 @@
 
 <x-modal.confirm
     id="booking_approve"
+    type="success"
     method="POST"
     action="{{ route('bookings.companies.approve', [$booking, $booking->company]) }}"
     message="Confirm that you want to Approve this booking"
-    type="success"
 />

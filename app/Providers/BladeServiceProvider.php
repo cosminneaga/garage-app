@@ -24,9 +24,9 @@ use App\Enums\JobName;
 use App\Enums\PaymentMethod;
 use App\Enums\Priority;
 use App\Enums\Related\RelatedModel;
-use App\Enums\Status\BookingStatus;
 use App\Enums\Status\InvoiceStatus;
 use App\Enums\Status\VehicleStatus;
+use App\Enums\Status\WorkRequestStatus;
 use App\Enums\Tabs\ClientTabs;
 use App\Enums\Tabs\CompanyTabs;
 use App\Enums\Tabs\NotificationTabs;
@@ -93,7 +93,7 @@ class BladeServiceProvider extends ServiceProvider
         $loader->alias('UserRole', UserRole::class);
 
         # status
-        $loader->alias('BookingStatus', BookingStatus::class);
+        $loader->alias('WorkRequestStatus', WorkRequestStatus::class);
         $loader->alias('VehicleStatus', VehicleStatus::class);
         $loader->alias('InvoiceStatus', InvoiceStatus::class);
 

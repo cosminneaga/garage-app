@@ -285,7 +285,7 @@ class User extends Authenticatable
     // !!! watch these for errors when called
     public function bookingsAdvised(): HasMany
     {
-        return $this->hasMany(Booking::class, 'advisor_id', 'id');
+        return $this->hasMany(Booking::class, 'created_by', 'id');
     }
 
     public function woAssigned(): HasMany
@@ -305,6 +305,6 @@ class User extends Authenticatable
 
     public function workRequestsAsAdvisor(): HasMany
     {
-        return $this->hasMany(WorkRequest::class, 'advisor_id', 'id');
+        return $this->hasMany(WorkRequest::class, 'created_by', 'id');
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-use App\Enums\Status\BookingStatus;
+use App\Enums\Status\WorkRequestStatus;
 use App\Models\Booking;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -14,7 +14,7 @@ return new class () extends Migration {
     {
         Schema::create('booking_status_histories', function (Blueprint $table) {
             $table->id();
-            $table->string('status')->default(BookingStatus::PENDING->value);
+            $table->string('status')->default(WorkRequestStatus::PENDING->value);
             $table->string('description')->nullable();
 
             $table->foreignIdFor(Booking::class)->constrained()->cascadeOnUpdate();

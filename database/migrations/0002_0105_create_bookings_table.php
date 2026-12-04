@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Client;
 use App\Models\Company;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -25,6 +26,8 @@ return new class () extends Migration {
             $table->longText('client_complaint')->nullable();
 
             $table->foreignIdFor(Company::class)->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(Client::class)->constrained()->cascadeOnDelete();
+            $table->nullableMorphs('bookable');
             $table->auditColumns();
 
             $table->index('confirmed_at', 'bk_confirmedat_idx');

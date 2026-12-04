@@ -2,7 +2,7 @@
     <x-card title="Booking create for company {{ $company->name }}">
 
         <form
-            class="grid grid-rows-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+            class="grid grid-rows-1 gap-4 md:grid-cols-2"
             method="POST"
             action="{{ route('bookings.companies.store', $company) }}"
             x-data="{ company_id: {{ $company->id }} }"
@@ -84,23 +84,6 @@
                     :options="Priority::selectOptions()"
                 />
                 <x-form.field.textarea
-                    name="current_status_info"
-                    value="The booking was created recently"
-                    label="Status info"
-                />
-            </section>
-
-            <section>
-                <x-form.field.text
-                    name="estimated_cost"
-                    label="Estimated cost"
-                />
-                <x-form.field.text
-                    name="estimated_duration_hours"
-                    type="number"
-                    label="Estimated duration (hours)"
-                />
-                <x-form.field.textarea
                     name="notes"
                     label="General notes"
                 />
@@ -117,7 +100,6 @@
         <!-- MODALS -->
         <x-modal.client.create
             id="client_create"
-            :countries="$countries"
             action="{{ route('clients.companies.store', $company) }}"
         />
         <x-modal.vehicle.create

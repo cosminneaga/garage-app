@@ -3,11 +3,12 @@
 namespace App\Models;
 
 use App\Enums\Priority;
-use App\Enums\Status\BookingStatus;
+use App\Enums\Status\WorkRequestStatus;
 use App\Enums\Type\ServiceType;
 use App\Enums\WorkRequestSource;
 use App\Models\Invoice\InvoiceElegantly;
 use App\Traits\Blameable;
+use Illuminate\Database\Eloquent\Attributes\Connection;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -20,10 +21,15 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
 /**
  * @mixin IdeHelperWorkRequest
  */
+#[Connection('mariadb')]
 #[Fillable([
     'source',
     'service_type',
     'priority',
+    'company_id',
+    'client_id',
+    'vehicle_id',
+    'booking_id',
 ])]
 class WorkRequest extends Model
 {
@@ -36,14 +42,14 @@ class WorkRequest extends Model
     protected static function booted(): void
     {
         static::created(function ($model) {
-            $model->number = sprintf('BK-%s-%d', now()->timestamp, $model->id);
+            $model->number = sprintf('WR-%s-%d', now()->timestamp, $model->id);
             $model->saveQuietly();
         });
     }
 
     #[Override]
     protected $attributes = [
-        'status' => BookingStatus::PENDING->value,
+        'status' => WorkRequestStatus::PENDING->value,
         'source' => WorkRequestSource::INTERNAL->value,
         'service_type' => ServiceType::SERVICE->value,
         'priority' => Priority::LOW->value,
@@ -53,7 +59,7 @@ class WorkRequest extends Model
     protected function casts(): array
     {
         return [
-            'status' => BookingStatus::class,
+            'status' => WorkRequestStatus::class,
             'source' => WorkRequestSource::class,
             'service_type' => ServiceType::class,
             'priority' => Priority::class,
@@ -83,11 +89,6 @@ class WorkRequest extends Model
     public function vehicle(): BelongsTo
     {
         return $this->belongsTo(Vehicle::class);
-    }
-
-    public function advisor(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'advisor_id');
     }
 
     public function booking(): BelongsTo

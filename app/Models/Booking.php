@@ -6,7 +6,7 @@ namespace App\Models;
 
 use App\Casts\FormattedDateTime;
 use App\Enums\Priority;
-use App\Enums\Status\BookingStatus;
+use App\Enums\Status\WorkRequestStatus;
 use App\Enums\Type\ServiceType;
 use App\Enums\UserRole;
 use App\Policies\BookingPolicy;
@@ -21,8 +21,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Laravel\Scout\Searchable;
@@ -34,7 +33,7 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
 /**
  * @property int $id
  * @property string|null $number
- * @property BookingStatus $status
+ * @property WorkRequestStatus $status
  * @property ServiceType $service_type
  * @property Priority $priority
  * @property string|null $current_status_info
@@ -129,6 +128,8 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
     'checked_in_at',
     'cancelled_at',
     'completed_at',
+    'company_id',
+    'client_id',
 ])]
 class Booking extends Model
 {
@@ -141,24 +142,12 @@ class Booking extends Model
     #[Override]
     protected static function booted(): void
     {
-        static::created(function ($model) {
-            $model->number = sprintf('BK-%s-%d', now()->timestamp, $model->id);
-            $model->saveQuietly();
-        });
-
         static::updating(function ($model) {
             if ($model->isDirty('completed_at') && $model->getOriginal('completed_at') !== null) {
                 throw new LogicException('completed_at can only be set once');
             }
         });
     }
-
-    #[Override]
-    protected $attributes = [
-        'status' => BookingStatus::PENDING->value,
-        'service_type' => ServiceType::SERVICE->value,
-        'priority' => Priority::LOW->value,
-    ];
 
     protected function casts(): array
     {
@@ -197,7 +186,7 @@ class Booking extends Model
             return $this->isPartOfMyCompany($user);
         }
 
-        return $this->advisor_id === $user->id;
+        return $this->created_by === $user->id;
     }
 
     public function availableTechnicians(): BelongsToMany
@@ -215,11 +204,6 @@ class Booking extends Model
         return $this->belongsTo(Client::class);
     }
 
-    public function vehicle(): BelongsTo
-    {
-        return $this->belongsTo(Vehicle::class);
-    }
-
     public function advisor(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -230,23 +214,8 @@ class Booking extends Model
         return $this->belongsToMany(File::class, 'booking_client_file');
     }
 
-    public function workorders(): HasMany
+    public function bookable(): MorphTo
     {
-        return $this->hasMany(Workorder::class);
-    }
-
-    public function operations(): HasManyThrough
-    {
-        return $this->hasManyThrough(WorkorderOperation::class, Workorder::class);
-    }
-
-    public function statuses(): HasMany
-    {
-        return $this->hasMany(BookingStatusHistory::class);
-    }
-
-    public function workRequests(): HasMany
-    {
-        return $this->hasMany(WorkRequest::class);
+        return $this->morphTo();
     }
 }

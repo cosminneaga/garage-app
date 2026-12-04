@@ -1,13 +1,12 @@
 <?php
 
 use App\Enums\Priority;
-use App\Enums\Status\BookingStatus;
+use App\Enums\Status\WorkRequestStatus;
 use App\Enums\Type\ServiceType;
 use App\Enums\WorkRequestSource;
 use App\Models\Booking;
 use App\Models\Client;
 use App\Models\Company;
-use App\Models\User;
 use App\Models\Vehicle;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -22,7 +21,7 @@ return new class () extends Migration {
         Schema::create('work_requests', function (Blueprint $table) {
             $table->id();
             $table->string('number')->nullable();
-            $table->string('status')->default(BookingStatus::PENDING->value);
+            $table->string('status')->default(WorkRequestStatus::PENDING->value);
             $table->string('source')->default(WorkRequestSource::INTERNAL->value);
             $table->string('service_type')->default(ServiceType::SERVICE->value);
             $table->string('priority')->default(Priority::LOW->value);
@@ -30,7 +29,6 @@ return new class () extends Migration {
             $table->foreignIdFor(Company::class)->constrained()->cascadeOnDelete();
             $table->foreignIdFor(Client::class)->constrained()->cascadeOnDelete();
             $table->foreignIdFor(Vehicle::class)->constrained()->cascadeOnDelete();
-            $table->foreignIdFor(User::class, 'advisor_id')->constrained()->cascadeOnDelete();
             $table->foreignIdFor(Booking::class)->nullable()->constrained()->cascadeOnDelete();
 
             $table->auditColumns();

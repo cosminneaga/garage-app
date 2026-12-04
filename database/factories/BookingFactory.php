@@ -25,7 +25,7 @@ class BookingFactory extends Factory
             'client_id' => Client::factory()->create(),
             'vehicle_id' => Vehicle::factory()->create(),
             'company_id' => null,
-            'advisor_id' => Auth::user() ?? User::factory()->create(),
+            'created_by' => Auth::user() ?? User::factory()->create(),
         ];
     }
 }

@@ -78,6 +78,9 @@ namespace App\Models{
  * @property string|null $client_notes
  * @property string|null $client_complaint
  * @property int $company_id
+ * @property int $client_id
+ * @property string|null $bookable_type
+ * @property int|null $bookable_id
  * @property int|null $created_by
  * @property int|null $updated_by
  * @property int|null $deleted_by
@@ -87,6 +90,7 @@ namespace App\Models{
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
  * @property-read int|null $activities_as_subject_count
  * @property-read \App\Models\User|null $advisor
+ * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $bookable
  * @property-read \App\Models\Client|null $client
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\File> $clientFiles
  * @property-read int|null $client_files_count
@@ -95,25 +99,19 @@ namespace App\Models{
  * @property-read \App\Models\User|null $creator
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $deletedByActor
  * @property-read \App\Models\User|null $deletor
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\WorkorderOperation> $operations
- * @property-read int|null $operations_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\BookingStatusHistory> $statuses
- * @property-read int|null $statuses_count
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $updatedByActor
  * @property-read \App\Models\User|null $updater
- * @property-read \App\Models\Vehicle|null $vehicle
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\WorkRequest> $workRequests
- * @property-read int|null $work_requests_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Workorder> $workorders
- * @property-read int|null $workorders_count
  * @method static \Database\Factories\BookingFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking onlyTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereBookableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereBookableType($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereCancelledAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereCheckedInAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereClientComplaint($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereClientId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereClientNotes($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereCompanyId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereCompletedAt($value)
@@ -140,7 +138,7 @@ namespace App\Models{
 namespace App\Models{
 /**
  * @property int $id
- * @property \App\Enums\Status\BookingStatus $status
+ * @property \App\Enums\Status\WorkRequestStatus $status
  * @property string|null $description
  * @property int $booking_id
  * @property \Illuminate\Support\Carbon|null $created_at
@@ -1255,14 +1253,13 @@ namespace App\Models{
 /**
  * @property int $id
  * @property string|null $number
- * @property \App\Enums\Status\BookingStatus $status
+ * @property \App\Enums\Status\WorkRequestStatus $status
  * @property \App\Enums\WorkRequestSource $source
  * @property \App\Enums\Type\ServiceType $service_type
  * @property \App\Enums\Priority $priority
  * @property int $company_id
  * @property int $client_id
  * @property int $vehicle_id
- * @property int $advisor_id
  * @property int|null $booking_id
  * @property int|null $created_by
  * @property int|null $updated_by
@@ -1272,7 +1269,6 @@ namespace App\Models{
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
  * @property-read int|null $activities_as_subject_count
- * @property-read \App\Models\User|null $advisor
  * @property-read \App\Models\Booking|null $booking
  * @property-read \App\Models\Client|null $client
  * @property-read \App\Models\Company|null $company
@@ -1289,7 +1285,6 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest onlyTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereAdvisorId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereBookingId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereClientId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest whereCompanyId($value)

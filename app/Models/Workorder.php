@@ -190,7 +190,7 @@ class Workorder extends Model
             return $this->isPartOfMyCompany($user);
         }
 
-        return $this->booking->advisor_id === $user->id;
+        return $this->booking->created_by === $user->id;
     }
 
     public function isMine(User $user): bool

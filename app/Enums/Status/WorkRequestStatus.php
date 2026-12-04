@@ -6,7 +6,7 @@ namespace App\Enums\Status;
 
 use App\Traits\HasEnumOptions;
 
-enum BookingStatus: string
+enum WorkRequestStatus: string
 {
     use HasEnumOptions;
 

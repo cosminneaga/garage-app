@@ -1,4 +1,4 @@
-@props(['id', 'action' => '#', 'trigger' => false, 'countries' => []])
+@props(['id', 'action' => '#', 'trigger' => false])
 
 @php
     $ids = BladeModalHelper::ids($id);
