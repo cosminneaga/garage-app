@@ -108,7 +108,7 @@ class WorkorderController extends Controller
             ));
     }
 
-    public function store(Request $request, WorkRequest $workRequest)
+    public function store(Request $request, WorkRequest $workRequest): void
     {
         dd($request->all(), $workRequest);
     }

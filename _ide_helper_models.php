@@ -67,6 +67,7 @@ namespace App\Models{
 namespace App\Models{
 /**
  * @property int $id
+ * @property string|null $number
  * @property $confirmed_at
  * @property $reminder_sent_at
  * @property $checked_in_at
@@ -124,6 +125,7 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereInProgressAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereInReviewAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereNotes($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereNumber($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereReminderSentAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Booking whereUpdatedBy($value)
@@ -1281,6 +1283,8 @@ namespace App\Models{
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $updatedByActor
  * @property-read \App\Models\User|null $updater
  * @property-read \App\Models\Vehicle|null $vehicle
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Workorder> $workorders
+ * @property-read int|null $workorders_count
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkRequest onlyTrashed()
@@ -1326,11 +1330,8 @@ namespace App\Models{
  * @property $cancelled_at
  * @property $in_progress_at
  * @property $in_pause_at
- * @property int|null $booking_id
- * @property int|null $company_id
  * @property int $technician_id
- * @property int|null $client_id
- * @property int|null $vehicle_id
+ * @property int $work_request_id
  * @property int|null $created_by
  * @property int|null $updated_by
  * @property int|null $deleted_by
@@ -1339,9 +1340,6 @@ namespace App\Models{
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
  * @property-read int|null $activities_as_subject_count
- * @property-read \App\Models\Booking|null $booking
- * @property-read \App\Models\Client|null $client
- * @property-read \App\Models\Company|null $company
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $createdByActor
  * @property-read \App\Models\User|null $creator
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $deletedByActor
@@ -1355,16 +1353,13 @@ namespace App\Models{
  * @property-read \App\Models\User|null $technician
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $updatedByActor
  * @property-read \App\Models\User|null $updater
- * @property-read \App\Models\Vehicle|null $vehicle
+ * @property-read \App\Models\WorkRequest|null $workrequest
  * @method static \Database\Factories\WorkorderFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder onlyTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereBookingId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereCancelledAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereClientId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereCompanyId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereComplaint($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereCompletedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereCreatedAt($value)
@@ -1386,7 +1381,7 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereTitle($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereUpdatedBy($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereVehicleId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder whereWorkRequestId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder withTrashed(bool $withTrashed = true)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Workorder withoutTrashed()
  * @mixin \Eloquent
