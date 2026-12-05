@@ -194,10 +194,12 @@ Route::controller(BookingController::class)
         Route::group(['model' => RelatedModel::COMPANY], function () {
             Route::get('/bookings', 'index')->name('bookings.index');
 
-            Route::get('/bookings/companies/{company}/create', 'modelCreate')->name('bookings.companies.create');
             Route::post('/bookings/companies/{company}', 'modelStore')->name('bookings.companies.store');
+            Route::get('/bookings/companies/{company}/create', 'modelCreate')->name('bookings.companies.create');
             Route::get('/bookings/{booking}/companies/{company}', 'modelEdit')->name('bookings.companies.edit');
-            Route::put('/bookings/{booking}/companies/{company}', 'modelUpdate')->name('bookings.companies.update');
+            Route::put('/bookings/{booking}', 'modelUpdate')->name('bookings.companies.update');
+            Route::post('/bookings/{booking}', 'cancel')->name('bookings.cancel');
+
             Route::post('/bookings/{booking}/companies/{company}', 'approve')->name('bookings.companies.approve');
             // Route::delete('/bookings/{booking}/companies/{company}', 'modelDestroy')->name('bookings.companies.destroy');
         });
@@ -231,6 +233,8 @@ Route::controller(WorkorderController::class)
             Route::get('/workorders/{workorder}/bookings/{booking}', 'modelEdit')->name('workorders.bookings.edit');
             Route::put('/workorders/{workorder}/bookings/{booking}', 'modelUpdate')->name('workorders.bookings.update');
         });
+
+        Route::post('/workorders/workrequests/{workrequest}', 'store')->name('workorders.create');
     });
 
 Route::controller(WorkorderOperationController::class)

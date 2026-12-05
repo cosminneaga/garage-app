@@ -31,13 +31,11 @@ class UpdateBookingRequest extends FormRequest
         return [
             'service_type' =>                   [new Enum(ServiceType::class)],
             'priority' =>                       [new Enum(Priority::class)],
+
             'confirmed_at' =>                   ['required', 'date_format:d-m-Y H:i'],
             'checked_in_at' =>                  ['sometimes', 'nullable', 'date_format:d-m-Y H:i', 'after_or_equal:confirmed_at', 'prohibited_if:confirmed_at,null'],
             'cancelled_at' =>                   ['sometimes', 'nullable', 'date_format:d-m-Y H:i', 'after_or_equal:confirmed_at', 'prohibited_if:confirmed_at,null'],
-            'estimated_duration_hours' =>       ['sometimes', 'nullable', 'integer'],
-            'current_status_info' =>            ['sometimes', 'nullable', 'string', 'max:255'],
             'notes' =>                          ['sometimes', 'nullable', 'string'],
-            'estimated_cost' =>                 ['sometimes', 'nullable', 'decimal:2'],
         ];
     }
 

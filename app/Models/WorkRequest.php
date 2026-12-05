@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Attributes\Connection;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Laravel\Scout\Searchable;
@@ -24,6 +25,7 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
 #[Connection('mariadb')]
 #[Fillable([
     'source',
+    'status',
     'service_type',
     'priority',
     'company_id',
@@ -99,5 +101,10 @@ class WorkRequest extends Model
     public function invoices(): MorphMany
     {
         return $this->morphMany(InvoiceElegantly::class, 'invoiceable');
+    }
+
+    public function workorders(): HasMany
+    {
+        return $this->hasMany(Workorder::class);
     }
 }

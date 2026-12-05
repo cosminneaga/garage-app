@@ -9,6 +9,7 @@ use App\Http\Requests\UpdateWorkorderRequest;
 use App\Models\Booking;
 use App\Models\Company;
 use App\Models\Workorder;
+use App\Models\WorkRequest;
 use App\Traits\RelatedModelGuard;
 use App\Traits\ResponseMessage;
 use Illuminate\Contracts\View\View;
@@ -105,5 +106,10 @@ class WorkorderController extends Controller
                 'Resource updated',
                 'Workorder updated successfully'
             ));
+    }
+
+    public function store(Request $request, WorkRequest $workRequest)
+    {
+        dd($request->all(), $workRequest);
     }
 }

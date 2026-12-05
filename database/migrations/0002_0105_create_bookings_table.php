@@ -14,6 +14,7 @@ return new class () extends Migration {
     {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
+            $table->string('number')->nullable();
             $table->dateTime('confirmed_at')->nullable();
             $table->dateTime('reminder_sent_at')->nullable();
             $table->dateTime('checked_in_at')->nullable();

@@ -202,29 +202,14 @@ class Workorder extends Model
         return $this->technician_id === $user->id;
     }
 
-    public function booking(): BelongsTo
+    public function workrequest(): BelongsTo
     {
-        return $this->belongsTo(Booking::class);
-    }
-
-    public function company(): BelongsTo
-    {
-        return $this->belongsTo(Company::class);
+        return $this->belongsTo(WorkRequest::class);
     }
 
     public function technician(): BelongsTo
     {
         return $this->belongsTo(User::class);
-    }
-
-    public function client(): BelongsTo
-    {
-        return $this->belongsTo(Client::class);
-    }
-
-    public function vehicle(): BelongsTo
-    {
-        return $this->belongsTo(Vehicle::class);
     }
 
     public function operations(): HasMany

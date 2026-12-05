@@ -1,28 +1,19 @@
 @php
-    Session::flashInput([
-        ...$booking->toArray(),
-        ...$work_request->toArray(),
-    ]);
+    Session::flashInput([...$booking->toArray(), ...$workrequest->toArray()]);
 @endphp
 
 <x-layout::index title="Booking">
     <x-card>
-        <div class="grid gap-2 grid-cols-1 md:grid-cols-2">
+        <div class="grid grid-cols-1 gap-2 md:grid-cols-2">
             <x-card.booking :booking="$booking" />
-            <x-card
-                description="Details"
-            >
-                <p class="text-sm"><b>Company:</b> {{ $work_request->company->name }}</p>
-                <p class="text-sm"><b>Client:</b> {{ $work_request->client->name }}</p>
-                <p class="text-sm"><b>Vehicle:</b> {{ $work_request->vehicle->registration }}</p>
-            </x-card>
+            <x-card.workrequest :workrequest="$workrequest" />
         </div>
 
         @if (count($booking->clientFiles))
             <x-gallery.files :files="$booking->clientFiles" />
         @endif
 
-        {{-- @if (count($workorders))
+        @if (count($workorders))
             <br>
             <h4 class="mb-1 text-xl font-bold">Workorders</h4>
             <x-table.related.workorders
@@ -31,7 +22,7 @@
                 :edit="Permission::can(UserPermission::WORKORDER, 'update')"
             />
             <br>
-        @endif --}}
+        @endif
 
         <form
             method="POST"
@@ -52,11 +43,6 @@
                         name="checked_in_at"
                         value="{{ old('checked_in_at', '') }}"
                         label="Checked In At"
-                    />
-                    <x-form.field.datetime
-                        name="cancelled_at"
-                        value="{{ old('cancelled_at', '') }}"
-                        label="Cancelled At"
                     />
                 </section>
                 <section>
@@ -103,7 +89,27 @@
 
             @permitted(UserPermission::BOOKING, 'update')
                 <div class="mt-4 flex gap-2">
-                    <x-button type="submit">Update Booking</x-button>
+                    @if (!$booking->cancelled_at)
+                        <x-button type="submit">Update Booking</x-button>
+
+                        <x-button
+                            id="booking-edit-create-workorder-button"
+                            data-modal-target="booking-create-workorder_modal"
+                            data-modal-toggle="booking-create-workorder_modal"
+                            type="button"
+                            variant="secondary"
+                        >
+                            Workorder
+                        </x-button>
+
+                        <x-button
+                            id="booking-edit-cancel-button"
+                            data-modal-target="booking-cancel-modal"
+                            data-modal-toggle="booking-cancel-modal"
+                            type="button"
+                            variant="danger"
+                        >Cancel</x-button>
+                    @endif
 
                     {{-- @if (!count($workorders) && $booking->checked_in_at !== null && $booking->cancelled_at === null)
                         <x-button
@@ -137,9 +143,24 @@
 </x-layout::index>
 
 <x-modal.confirm
+    id="booking-cancel"
+    type="delete"
+    method="POST"
+    message="Confirm that you want to cancel this booking!"
+    action="{{ route('bookings.cancel', $booking) }}"
+/>
+
+<x-modal.confirm
     id="booking_approve"
     type="success"
     method="POST"
     action="{{ route('bookings.companies.approve', [$booking, $booking->company]) }}"
     message="Confirm that you want to Approve this booking"
+/>
+
+<x-modal.workorder.create
+    id="booking-create-workorder"
+    action="{{ route('workorders.create', $booking->bookable) }}"
+    :labour_rate_hourly="$rate"
+    :technicians="$technicians"
 />

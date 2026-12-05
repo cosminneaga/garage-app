@@ -17,7 +17,7 @@ class StoreBookingAndWorkRequestAction
         //
     }
 
-    public function handle(array $attributes)
+    public function handle(array $attributes): Booking
     {
         return DB::transaction(function () use ($attributes) {
             # create booking

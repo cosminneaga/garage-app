@@ -4,6 +4,7 @@
     'message' => 'Please confirm this action!',
     'trigger' => false,
     'type' => 'delete',
+    'method' => 'GET',
 ])
 
 @php
@@ -77,9 +78,7 @@
             id="{{ $ids['form'] }}"
         >
             @csrf
-            @if ($type === 'delete')
-                @method ('DELETE')
-            @endif
+            @method($method)
 
             <x-button
                 id="{{ $ids['confirm'] }}"

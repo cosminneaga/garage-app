@@ -142,6 +142,11 @@ class Booking extends Model
     #[Override]
     protected static function booted(): void
     {
+        static::created(function ($model) {
+            $model->number = sprintf('BK-%s-%d', now()->timestamp, $model->id);
+            $model->saveQuietly();
+        });
+
         static::updating(function ($model) {
             if ($model->isDirty('completed_at') && $model->getOriginal('completed_at') !== null) {
                 throw new LogicException('completed_at can only be set once');

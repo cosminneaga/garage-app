@@ -6,7 +6,9 @@ namespace App\Http\Controllers;
 
 use App\Actions\FileGroupUpload;
 use App\Actions\StoreBookingAndWorkRequestAction;
+use App\Actions\UpdateBookingAndWorkRequestAction;
 use App\Enums\Columns\BookingColumns;
+use App\Enums\Status\WorkRequestStatus;
 use App\Enums\Type\FileType;
 use App\Http\Requests\StoreBookingClientDataRequest;
 use App\Http\Requests\StoreBookingRequest;
@@ -19,6 +21,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class BookingController extends Controller
 {
@@ -31,7 +34,7 @@ class BookingController extends Controller
 
         $bookings = Booking::search($search)
             ->whereIn('company_id', Auth::user()->companies()->select('companies.id'))
-            ->query(fn ($query) => $query->select([...BookingColumns::values(), 'company_id']))
+            ->query(fn($query) => $query->select([...BookingColumns::values(), 'company_id']))
             ->get();
 
         return view('pages.booking.index', [
@@ -41,7 +44,6 @@ class BookingController extends Controller
 
     public function modelCreate(Request $request, Company $company): View
     {
-        self::guard('update', $request, $company->id);
         $this->authorize('store', Booking::class);
 
         return view('pages.booking.create', [
@@ -50,10 +52,27 @@ class BookingController extends Controller
         ]);
     }
 
+    public function modelEdit(
+        Request $request,
+        Booking $booking
+    ): View {
+        $this->authorize('show', $booking);
+
+        return view('pages.booking.edit.index', [
+            'booking' => $booking,
+            'workrequest' => $booking->bookable,
+            'workorders' => $booking->bookable->workorders,
+            'technicians' => $booking->availableTechnicians()->get(),
+            'rate' => $booking->company->labour_rate_hourly,
+        ]);
+    }
+
     public function modelStore(
         StoreBookingRequest $request,
+        Company $company,
         StoreBookingAndWorkRequestAction $action
     ): RedirectResponse {
+        self::guard('update', $request, $company->id);
         $this->authorize('store', Booking::class);
         $booking = $action->handle($request->safe()->all());
 
@@ -65,24 +84,15 @@ class BookingController extends Controller
             ));
     }
 
-    public function modelEdit(
-        Request $request,
-        Booking $booking
-    ): View {
-        $this->authorize('show', $booking);
-
-        return view('pages.booking.edit.index', [
-            'booking' => $booking,
-            'work_request' => $booking->bookable,
-        ]);
-    }
-
     public function modelUpdate(
         UpdateBookingRequest $request,
-        Booking $booking
+        Booking $booking,
+        UpdateBookingAndWorkRequestAction $action
     ): RedirectResponse {
         $this->authorize('update', $booking);
-        $booking->update([...$request->safe()->all()]);
+        // $booking->update([...$request->safe()->all()]);
+        // dd($request->safe()->all());
+        $action->handle($booking, $request->safe()->all());
 
         return back()
             ->with(self::flashMessage(
@@ -167,6 +177,27 @@ class BookingController extends Controller
                 'success',
                 'Resource updated',
                 'Booking status updated successfully'
+            ));
+    }
+
+    public function cancel(Request $request, Booking $booking)
+    {
+        $this->authorize('update', $booking);
+
+        DB::transaction(function () use ($booking) {
+            $booking->cancelled_at = Carbon::now()->format('d-m-Y H:i');
+            $booking->save();
+
+            $booking->bookable->update([
+                'status' => WorkRequestStatus::CANCELLED,
+            ]);
+        });
+
+        return back()
+            ->with(self::flashMessage(
+                'success',
+                'Resource updated',
+                'Booking has been cancelled'
             ));
     }
 }
