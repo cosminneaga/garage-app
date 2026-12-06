@@ -1,6 +1,6 @@
 @props(['workrequest'])
 
-<x-card description="Work Request" class="bg-green-600! bg-opacity-80! text-black border-amber-950!">
+<x-card description="Work Request" class="bg-blue-800! text-white bg-opacity-80!">
     <p class="text-sm"><b>Company:</b> {{ $workrequest->company->name }}</p>
     <p class="text-sm"><b>Client:</b> {{ $workrequest->client->name }}</p>
     <p class="text-sm"><b>Vehicle:</b> {{ $workrequest->vehicle->registration }}</p>

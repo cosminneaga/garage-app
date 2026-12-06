@@ -32,7 +32,7 @@ class WorkorderOperationPolicy implements StandardPolicyInterface
     {
         Permission::isSuper();
 
-        return Permission::can(UserPermission::WORKORDER_OPERATION, 'update') && $workorder_operation->isMine($user);
+        return Permission::can(UserPermission::WORKORDER_OPERATION, 'update') && $workorder_operation->isMine($user) && $workorder_operation->isPartOfMyWorkorder($user);
     }
 
     public function destroy(User $user, mixed $workorder_operation): bool

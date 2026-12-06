@@ -5,13 +5,14 @@
     'edit' => false,
     'delete' => false,
     'restore' => false,
+    'edit_action' => false,
     'show_route' => null,
     'edit_route' => null,
     'delete_route' => null,
     'restore_route' => null,
 ])
 
-<td class="px-6 py-4 w-62.5">
+<td class="w-62.5 px-6 py-4">
     @if ($show_route)
         <a
             class="text-brand"
@@ -20,11 +21,20 @@
         >Show</a>
     @endif
     @if ($edit)
-        <a
-            class="text-brand"
-            data-test="{{ $name }}-{{ $data->id }}-edit-button"
-            href="{{ $edit_route }}"
-        >Show</a>
+        @if ($edit_route)
+            <a
+                class="text-brand"
+                data-test="{{ $name }}-{{ $data->id }}-edit-button"
+                href="{{ $edit_route }}"
+            >Show</a>
+        @else
+            <x-button
+                type="button"
+                data-modal-target="{{$identifier}}_{{$data->id}}_modal"
+                data-modal-toggle="{{$identifier}}_{{$data->id}}_modal"
+            >Open</x-button>
+            {{ $edit_modal }}
+        @endif
     @endif
     @if ($delete)
         <x-modal.confirm

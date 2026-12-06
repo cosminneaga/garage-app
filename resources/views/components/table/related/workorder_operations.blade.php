@@ -27,12 +27,18 @@
                 <!-- ACTION COLUMNS -->
                 @if ($edit)
                     <x-table.extension.action
-                        identifier="id"
+                        identifier="operation_edit"
                         name="workorder_operations"
                         :data="$row"
                         :edit="$edit"
-                        edit_route="{{ route('operations.workorders.edit', [$row, $resource]) }}"
-                    />
+                    >
+                        <x-slot:edit_modal>
+                            <x-modal.operation.edit
+                                id="operation_edit_{{ $row->id }}"
+                                :operation="$row"
+                            />
+                        </x-slot:edit_modal>
+                    </x-table.extension.action>
                 @endif
             </tr>
         @endforeach

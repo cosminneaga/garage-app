@@ -6,12 +6,10 @@ namespace App\Models;
 
 use App\Enums\Type\WorkorderOperationType;
 use App\Enums\UserRole;
-use App\Observers\WorkorderOperationObserver;
 use App\Policies\WorkorderOperationPolicy;
 use App\Traits\Blameable;
 use Database\Factories\WorkorderOperationFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -83,7 +81,7 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @mixin IdeHelperWorkorderOperation
  */
 #[UsePolicy(WorkorderOperationPolicy::class)]
-#[ObservedBy(WorkorderOperationObserver::class)]
+// #[ObservedBy(WorkorderOperationObserver::class)]
 #[Fillable([
     'type',
     'part_installed_odometer',
@@ -119,7 +117,7 @@ class WorkorderOperation extends Model
 
     public function isPartOfMyCompany(User $user): bool
     {
-        if ($this->workorder?->booking?->company?->users()->find($user->id)) {
+        if ($this->workorder?->workrequest?->company?->users()->find($user->id)) {
             return true;
         }
         return (bool) $this->workorder?->company?->users()->find($user->id);
@@ -169,7 +167,7 @@ class WorkorderOperation extends Model
 
     public function performedBy(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'performed_by');
     }
 
     public function times(): HasMany

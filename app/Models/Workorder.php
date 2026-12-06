@@ -8,12 +8,10 @@ use App\Casts\FormattedDateTime;
 use App\Enums\JobName;
 use App\Enums\Status\WorkorderStatus;
 use App\Enums\UserRole;
-use App\Observers\WorkorderObserver;
 use App\Policies\WorkorderPolicy;
 use App\Traits\Blameable;
 use Database\Factories\WorkorderFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -115,7 +113,7 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @mixin IdeHelperWorkorder
  */
 #[UsePolicy(WorkorderPolicy::class)]
-#[ObservedBy(WorkorderObserver::class)]
+// #[ObservedBy(WorkorderObserver::class)]
 #[Fillable([
     'title',
     'status',
@@ -204,7 +202,7 @@ class Workorder extends Model
 
     public function workrequest(): BelongsTo
     {
-        return $this->belongsTo(WorkRequest::class);
+        return $this->belongsTo(WorkRequest::class, 'work_request_id');
     }
 
     public function technician(): BelongsTo

@@ -48,7 +48,7 @@
 
     $class =
         $class .
-        ' shadow-xs rounded-base box-border border border-transparent px-4 py-2.5 text-sm font-medium leading-5 hover:cursor-pointer focus:outline-none focus:ring-4';
+        ' shadow-xs rounded-base box-border border border-transparent px-4 py-2.5 text-sm font-medium leading-5 hover:cursor-pointer focus:outline-none focus:ring-4 disabled:bg-neutral-secondary-medium disabled:hover:bg-neutral-secondary-medium disabled:cursor-not-allowed';
 @endphp
 
 @if ($link)

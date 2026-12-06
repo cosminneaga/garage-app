@@ -8,8 +8,6 @@ use App\Models\WorkorderOperation;
 use App\Models\WorkorderOperationLabourTime;
 use App\Traits\RelatedModelGuard;
 use App\Traits\ResponseMessage;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 
 class WorkorderOperationLabourTimeController extends Controller
@@ -17,12 +15,8 @@ class WorkorderOperationLabourTimeController extends Controller
     use RelatedModelGuard;
     use ResponseMessage;
 
-    # start a time window
-    public function modelStore(
-        Request $request,
-        WorkorderOperation $operation
-    ): RedirectResponse {
-        self::guard('update', $request, $operation->id);
+    public function store(WorkorderOperation $operation)
+    {
         $this->authorize('store', WorkorderOperationLabourTime::class);
         $operation->times()->create([
             'start' => Carbon::now()->format('d-m-Y H:i'),
@@ -36,15 +30,10 @@ class WorkorderOperationLabourTimeController extends Controller
             ));
     }
 
-    # end a time window
-    public function modelUpdate(
-        Request $request,
-        WorkorderOperationLabourTime $time,
-        WorkorderOperation $operation,
-    ): RedirectResponse {
-        self::guard('update', $request, $operation->id);
-        $this->authorize('update', $time);
-        $time->update([
+    public function destroy(WorkorderOperation $operation)
+    {
+        $this->authorize('update', $operation->times->last());
+        $operation->times->last()->update([
             'end' => Carbon::now()->format('d-m-Y H:i'),
         ]);
 

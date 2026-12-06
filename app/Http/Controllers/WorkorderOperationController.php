@@ -99,4 +99,10 @@ class WorkorderOperationController extends Controller
                 'Workorder Operation has been successfully updated'
             ));
     }
+
+    public function update(Request $request, WorkorderOperation $operation): void
+    {
+        $this->authorize('update', $operation);
+        dd($request->all(), $operation, $operation->workorder);
+    }
 }

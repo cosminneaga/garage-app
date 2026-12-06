@@ -46,6 +46,7 @@ use App\Helpers\BladeFormHelper;
 use App\Helpers\BladeModalHelper;
 use App\Helpers\Permission;
 use App\Helpers\ResourceStringHelper;
+use App\Models\WorkorderOperation;
 use Elegantly\Invoices\Enums\InvoiceType;
 use Illuminate\Foundation\AliasLoader;
 use Illuminate\Support\Carbon;
@@ -156,5 +157,10 @@ class BladeServiceProvider extends ServiceProvider
         Blade::if('manager', fn () => Auth::check() && Auth::user()->hasRole(UserRole::MANAGER));
         Blade::if('user', fn () => Auth::check() && Auth::user()->hasRole(UserRole::USER));
         Blade::if('permitted', fn (UserPermission $permission, string $action) => Auth::check() && Auth::user()->can(UserPermission::name($permission, $action)));
+
+        # model methods
+        # Operation
+        Blade::if('operationactive', fn (WorkorderOperation $operation) => $operation->hasActiveTime());
+        Blade::if('operationinactive', fn (WorkorderOperation $operation) => !$operation->hasActiveTime());
     }
 }

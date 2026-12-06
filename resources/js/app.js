@@ -27,6 +27,13 @@ window.setInputValue = (inputId) => {
     input.value = moment().format('DD-MM-Y H:mm');
 };
 
+document.querySelectorAll('[modal-trigger]').forEach((element) => {
+    const value = element.getAttribute('modal-trigger');
+    element.setAttribute('data-modal-target', value);
+    element.setAttribute('data-modal-toggle', value);
+    element.classList.add('select-none', 'hover:bg-blue-800!', 'cursor-pointer!');
+});
+
 Alpine.store("notification", {
     list_show: false,
     indicator_show: false,

@@ -58,7 +58,7 @@ class BookingController extends Controller
     ): View {
         $this->authorize('show', $booking);
 
-        return view('pages.booking.edit.index', [
+        return view('pages.booking.edit', [
             'booking' => $booking,
             'workrequest' => $booking->bookable,
             'workorders' => $booking->bookable->workorders,

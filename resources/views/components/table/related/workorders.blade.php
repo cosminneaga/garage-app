@@ -19,7 +19,6 @@
     <x-slot name="tbody">
         @foreach ($data as $row)
             <tr class="bg-neutral-primary-soft border-default hover:bg-neutral-secondary-medium border-b">
-
                 <!-- GENERIC DATABASE COLUMNS -->
                 @foreach ($columns as $column)
                     <td class="px-6 py-4">{{ $row[$column->value] }}</td>
@@ -28,12 +27,18 @@
                 <!-- ACTION COLUMNS -->
                 @if ($edit)
                     <x-table.extension.action
-                        identifier="number"
+                        identifier="workorder_edit"
                         name="workorders"
                         :data="$row"
                         :edit="$edit"
-                        edit_route="{{ route('workorders.' . $parentname . '.edit', [$row, $resource]) }}"
-                    />
+                    >
+                        <x-slot:edit_modal>
+                            <x-modal.workorder.edit
+                                id="workorder_edit_{{ $row->id }}"
+                                :workorder="$row"
+                            />
+                        </x-slot:edit_modal>
+                    </x-table.extension.action>
                 @endif
             </tr>
         @endforeach

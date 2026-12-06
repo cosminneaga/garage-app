@@ -247,16 +247,15 @@ Route::controller(WorkorderOperationController::class)
             Route::get('/operations/{operation}/workorders/{workorder}', 'modelEdit')->name('operations.workorders.edit');
             Route::put('/operations/{operation}/workorders/{workorder}', 'modelUpdate')->name('operations.workorders.update');
         });
+
+        Route::put('/operations/{operation}', 'update')->name('operations.update');
     });
 
 Route::controller(WorkorderOperationLabourTimeController::class)
     ->middleware(['auth', 'role:super|administrator|manager|user'])
     ->group(function () {
-        # workorder_operations
-        Route::group(['model' => RelatedModel::WORKORDER_OPERATION], function () {
-            Route::post('/workorder_operation_labour_times/workorder_operations/{operation}', 'modelStore')->name('times.operations.store');
-            Route::put('/workorder_operation_labour_times/{time}/workorder_operations/{operation}', 'modelUpdate')->name('times.operations.update');
-        });
+        Route::post('/times/operations/{operation}', 'store')->name('times.operations.start');
+        Route::delete('/times/operations/{operation}', 'destroy')->name('times.operations.end');
     });
 
 Route::controller(FileController::class)
