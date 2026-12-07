@@ -1,13 +1,13 @@
 @props([
-    'data' => null,
     'limit' => 10,
     'edit' => false,
-    'resource',
+    'parent',
+    'technicians' => [],
 ])
 
 @php
-    $parentname = $resource->getTable();
     $columns = WorkorderColumns::tableColumns();
+    $data = $parent->workorders()->get();
 @endphp
 
 <x-table.wrapper :data="$data">
@@ -35,7 +35,9 @@
                         <x-slot:edit_modal>
                             <x-modal.workorder.edit
                                 id="workorder_edit_{{ $row->id }}"
+                                action="{{ route('workorders.update', $row) }}"
                                 :workorder="$row"
+                                :technicians="$technicians"
                             />
                         </x-slot:edit_modal>
                     </x-table.extension.action>

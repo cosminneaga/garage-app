@@ -2,7 +2,6 @@
 
 use App\Enums\Type\WorkorderOperationType;
 use App\Models\Part;
-use App\Models\User;
 use App\Models\Workorder;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -28,7 +27,6 @@ return new class () extends Migration {
 
             $table->foreignIdFor(Workorder::class)->constrained()->cascadeOnDelete();
             $table->foreignIdFor(Part::class)->nullable()->constrained()->cascadeOnUpdate();
-            $table->foreignIdFor(User::class, 'performed_by')->constrained()->cascadeOnDelete();
 
             $table->auditColumns();
         });

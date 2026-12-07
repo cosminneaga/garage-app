@@ -1,4 +1,4 @@
-@props(['workorder', 'id' => 'workorder_edit'])
+@props(['workorder', 'id' => 'workorder_edit', 'action' => '#', 'technicians' => []])
 
 @php
     $ids = BladeModalHelper::ids($id);
@@ -10,12 +10,12 @@
     size="7xl"
 >
     @if (count($workorder->operations))
-        <div class="flex flex-row gap-2">
+        <div class="grid auto-cols-max grid-flow-col gap-1">
             @foreach ($workorder->operations as $operation)
                 <x-card
-                    class="max-w-[320px] text-white"
+                    class="max-w-[320px]"
                     description="Operation: {{ $operation->id }}"
-                    modal-trigger="operation_edit_{{$operation->id}}_modal"
+                    modal-trigger="operation_edit_{{ $operation->id }}_modal"
                 >
                     <p class="text-md font-bold">Type: {{ $operation->type->label() }}</p>
                     <p class="text-sm">Performed by: {{ $operation->performedBy->name }}</p>
@@ -26,7 +26,6 @@
                     @endif
                 </x-card>
 
-                {{-- <x-modal.wrapper id="hero_{{$operation->id}}_modal">hallo</x-modal.wrapper> --}}
                 <x-modal.operation.edit
                     id="operation_edit_{{ $operation->id }}"
                     :operation="$operation"
@@ -36,22 +35,24 @@
     @endif
 
     <form
-        action="#"
+        id="{{ $ids->get('form') }}"
+        action="{{ $action }}"
         method="POST"
     >
         @csrf
         @method('PUT')
 
         <div class="grid grid-cols-1 gap-2 md:grid-cols-2">
-            <section>
+            @hasanyrole([UserRole::SUPER, UserRole::ADMINISTRATOR, UserRole::MANAGER])
                 <x-form.field.select
-                    identifier="workorder"
+                    identifier="workorder-update"
                     name="title"
+                    value="{{ $workorder->title }}"
                     label="Title"
                     :options="JobName::selectOptions()"
                 />
                 <x-form.field.text
-                    identifier="workorder"
+                    identifier="workorder-update"
                     name="number"
                     value="{{ $workorder->number }}"
                     label="Number"
@@ -59,62 +60,102 @@
                     readonly
                 />
                 <x-form.field.select
-                    identifier="workorder"
+                    identifier="workorder-update"
                     name="status"
+                    value="{{ $workorder->status }}"
                     label="Status"
                     :options="WorkRequestStatus::selectOptions()"
                 />
-            </section>
-            <section>
-                <x-form.field.text
-                    identifier="workorder"
-                    name="odometer_on_start"
-                    type="number"
-                    value="{{ $workorder->odometer_on_start }}"
-                    label="Start odometer"
+                <x-form.field.select
+                    identifier="workorder-create"
+                    name="technician_id"
+                    value="{{ $workorder->technician_id }}"
+                    label="Assign technician"
+                    :options="$technicians"
+                    map_value="id"
+                    :map_label="['name', 'email']"
                 />
                 <x-form.field.text
-                    identifier="workorder"
-                    name="odometer_on_finish"
-                    type="number"
-                    value="{{ $workorder->odometer_on_finish }}"
-                    label="Finish odometer"
-                />
-                <x-form.field.text
+                    identifier="workorder-update"
                     name="labour_rate"
                     type="number"
                     value="{{ $workorder->labour_rate }}"
                     label="Labour Rate (hourly)"
                     step="0.01"
                 />
-            </section>
+            @endhasanyrole
+            <x-form.field.text
+                identifier="workorder-update"
+                name="odometer_on_start"
+                type="number"
+                value="{{ $workorder->odometer_on_start }}"
+                label="Start odometer"
+            />
+            <x-form.field.text
+                identifier="workorder-update"
+                name="odometer_on_finish"
+                type="number"
+                value="{{ $workorder->odometer_on_finish }}"
+                label="Finish odometer"
+            />
         </div>
 
         <div class="grid grid-cols-1 gap-2 md:grid-cols-2">
             <x-form.field.textarea
+                identifier="workorder-update"
                 name="notes"
+                value="{{ $workorder->notes }}"
                 label="General notes"
-                :value="old('notes')"
                 :rows="5"
             />
             <x-form.field.textarea
+                identifier="workorder-update"
                 name="initial_inspection_notes"
                 value="{{ $workorder->initial_inspection_notes }}"
                 label="Initial inspection notes"
                 :rows="5"
             />
             <x-form.field.textarea
+                identifier="workorder-update"
                 name="part_notes"
                 value="{{ $workorder->part_notes }}"
                 label="Part notes"
                 :rows="5"
             />
             <x-form.field.textarea
+                identifier="workorder-update"
                 name="complaint"
                 value="{{ $workorder->complaint }}"
                 label="Complaint"
                 :rows="5"
             />
         </div>
+
+        <div class="mt-4">
+            <x-button
+                id="{{ $ids->get('submit') }}"
+                form="{{ $ids->get('form') }}"
+                type="submit"
+            >Update</x-button>
+            <x-button
+                id="operation-create-form-trigger"
+                form="operation-create-form"
+                type="button"
+                modal-trigger="operation-create_modal"
+                variant="secondary"
+            >Operation +</x-button>
+        </div>
     </form>
 </x-modal.wrapper>
+
+
+<x-modal.operation.create
+    id="operation-create"
+    class="z-51"
+    action="{{ route('operations.store', $workorder) }}"
+/>
+
+
+{{-- <x-modal.wrapper id="operation-create" class="z-51">
+    hallo
+</x-modal.wrapper> --}}

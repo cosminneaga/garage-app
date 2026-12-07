@@ -218,23 +218,8 @@ Route::controller(WorkorderController::class)
         # assigned to the auth user
         Route::get('/workorders', 'index')->name('workorders.index');
 
-        # companies
-        Route::group(['model' => RelatedModel::COMPANY], function () {
-            Route::get('/workorders/companies/{company}/create', 'modelCreate')->name('workorders.companies.create');
-            Route::post('/workorders/companies/{company}', 'modelStore')->name('workorders.companies.store');
-            Route::get('/workorders/{workorder}/companies/{company}', 'modelEdit')->name('workorders.companies.edit');
-            Route::put('/workorders/{workorder}/companies/{company}', 'modelUpdate')->name('workorders.companies.update');
-        });
-
-        # bookings
-        Route::group(['model' => RelatedModel::BOOKING], function () {
-            Route::get('/workorders/bookings/{booking}', 'modelCreate')->name('workorders.bookings.create');
-            Route::post('/workorders/bookings/{booking}', 'modelStore')->name('workorders.bookings.store');
-            Route::get('/workorders/{workorder}/bookings/{booking}', 'modelEdit')->name('workorders.bookings.edit');
-            Route::put('/workorders/{workorder}/bookings/{booking}', 'modelUpdate')->name('workorders.bookings.update');
-        });
-
-        Route::post('/workorders/workrequests/{workrequest}', 'store')->name('workorders.create');
+        Route::post('/workorders/workrequests/{workrequest}', 'store')->name('workorders.store');
+        Route::put('/workorders/{workorder}', 'update')->name('workorders.update');
     });
 
 Route::controller(WorkorderOperationController::class)
@@ -248,6 +233,7 @@ Route::controller(WorkorderOperationController::class)
             Route::put('/operations/{operation}/workorders/{workorder}', 'modelUpdate')->name('operations.workorders.update');
         });
 
+        Route::post('operations/workorders/{workorder}', 'store')->name('operations.store');
         Route::put('/operations/{operation}', 'update')->name('operations.update');
     });
 

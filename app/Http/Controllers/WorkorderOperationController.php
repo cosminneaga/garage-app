@@ -100,6 +100,11 @@ class WorkorderOperationController extends Controller
             ));
     }
 
+    public function store(Request $request, Workorder $workorder): void
+    {
+        dd($request->all(), $workorder);
+    }
+
     public function update(Request $request, WorkorderOperation $operation): void
     {
         $this->authorize('update', $operation);

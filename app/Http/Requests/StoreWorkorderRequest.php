@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
-use App\Enums\Related\RelatedModel;
 use App\Enums\UserPermission;
 use App\Helpers\Permission;
 use Illuminate\Foundation\Http\FormRequest;
@@ -34,11 +33,11 @@ class StoreWorkorderRequest extends FormRequest
             'part_notes' =>             ['sometimes', 'nullable', 'string', 'max:450'],
         ];
 
-        $parentname = $this->route()->getAction('model');
-        if ($parentname === RelatedModel::COMPANY) {
-            $rules['vehicle_id'] = ['required', 'integer', 'exists:vehicles,id'];
-            $rules['client_id'] = ['required', 'integer', 'exists:clients,id'];
-        }
+        // $parentname = $this->route()->getAction('model');
+        // if ($parentname === RelatedModel::COMPANY) {
+        //     $rules['vehicle_id'] = ['required', 'integer', 'exists:vehicles,id'];
+        //     $rules['client_id'] = ['required', 'integer', 'exists:clients,id'];
+        // }
 
         return $rules;
     }

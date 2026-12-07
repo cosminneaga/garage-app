@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace App\Http\Requests;
 
 use App\Enums\JobName;
+use App\Enums\Status\WorkorderStatus;
 use App\Enums\UserPermission;
 use App\Enums\UserRole;
 use App\Helpers\Permission;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\Enum;
 use Override;
 
@@ -39,20 +41,24 @@ class UpdateWorkorderRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            'title' =>                      ['required', 'string', 'max:255', new Enum(JobName::class)],
-            'technician_id' =>              ['required', 'exists:users,id'],
+        $rules = [
             'odometer_on_start' =>          ['sometimes', 'nullable', 'integer', 'min:0', 'required_if:cancelled_at,null'],
             'odometer_on_finish' =>         ['sometimes', 'nullable', 'integer', 'min:0', 'prohibited_if:odometer_on_start,null', 'gte:odometer_on_start'],
-            'labour_rate' =>                ['sometimes', 'nullable', 'decimal:2'],
 
             'notes' =>                      ['sometimes', 'nullable', 'string'],
             'initial_inspection_notes' =>   ['sometimes', 'nullable', 'string'],
             'part_notes' =>                 ['sometimes', 'nullable', 'string'],
             'complaint' =>                  ['sometimes', 'nullable', 'string'],
-
-            'cancelled_at' =>               ['sometimes', 'nullable', 'date_format:d-m-Y H:i'],
         ];
+
+        if (Auth::user()->hasAnyRole([UserRole::ADMINISTRATOR, UserRole::MANAGER])) {
+            $rules['title'] = ['required', 'string', 'max:255', new Enum(JobName::class)];
+            $rules['technician_id'] = ['required', 'exists:users,id'];
+            $rules['labour_rate'] = ['sometimes', 'nullable', 'decimal:2'];
+            $rules['status'] = ['required', 'string', new Enum(WorkorderStatus::class)];
+        }
+
+        return $rules;
     }
 
     #[Override]

@@ -128,11 +128,8 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
     'in_progress_at',
     'in_pause_at',
 
-    'booking_id',
-    'company_id',
+    'work_request_id',
     'technician_id',
-    'client_id',
-    'vehicle_id',
 ])]
 class Workorder extends Model
 {

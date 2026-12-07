@@ -16,6 +16,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class WorkorderController extends Controller
 {
@@ -108,8 +109,36 @@ class WorkorderController extends Controller
             ));
     }
 
-    public function store(Request $request, WorkRequest $workRequest): void
+    public function store(StoreWorkorderRequest $request, WorkRequest $workrequest): RedirectResponse
     {
-        dd($request->all(), $workRequest);
+        // dd($request->safe()->all(), $workrequest);
+
+        DB::transaction(function () use ($request, $workrequest) {
+            Workorder::create([
+                ...$request->safe()->all(),
+                'work_request_id' => $workrequest->id,
+            ]);
+        });
+
+        return back()
+            ->with(self::flashMessage(
+                'success',
+                'Resource created',
+                'Workorder created successfully'
+            ));
+    }
+
+    public function update(UpdateWorkorderRequest $request, Workorder $workorder): RedirectResponse
+    {
+        DB::transaction(function () use ($request, $workorder) {
+            $workorder->update([...$request->safe()->all()]);
+        });
+
+        return back()
+            ->with(self::flashMessage(
+                'success',
+                'Resource updated',
+                'Workorder updated successfully'
+            ));
     }
 }

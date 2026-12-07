@@ -73,7 +73,7 @@
         ]"
     />
 
-    <x-navigation.group
+    {{-- <x-navigation.group
         title="Work"
         :permission="[UserPermission::WORKORDER, 'show']"
         :items="[
@@ -118,7 +118,7 @@
                 ],
             ],
         ]"
-    />
+    /> --}}
 
     {{-- <x-navigation.group
         title="Finances"

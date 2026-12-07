@@ -89,7 +89,6 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
     'expected_life_months',
     'notes',
     'part_id',
-    'performed_by',
     'labour_cost',
 ])]
 class WorkorderOperation extends Model
@@ -167,7 +166,7 @@ class WorkorderOperation extends Model
 
     public function performedBy(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'performed_by');
+        return $this->belongsTo(User::class, 'created_by');
     }
 
     public function times(): HasMany

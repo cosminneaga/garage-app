@@ -155,6 +155,7 @@ class BladeServiceProvider extends ServiceProvider
         Blade::if('super', fn () => Auth::check() && Auth::user()->hasRole(UserRole::SUPER));
         Blade::if('administrator', fn () => Auth::check() && Auth::user()->hasRole(UserRole::ADMINISTRATOR));
         Blade::if('manager', fn () => Auth::check() && Auth::user()->hasRole(UserRole::MANAGER));
+        Blade::if('management', fn () => Auth::check() && Auth::user()->hasAnyRole([UserRole::SUPER, UserRole::ADMINISTRATOR, UserRole::MANAGER]));
         Blade::if('user', fn () => Auth::check() && Auth::user()->hasRole(UserRole::USER));
         Blade::if('permitted', fn (UserPermission $permission, string $action) => Auth::check() && Auth::user()->can(UserPermission::name($permission, $action)));
 

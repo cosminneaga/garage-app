@@ -24,7 +24,7 @@
     ]) }}
 >
     <div
-        class="bg-neutral-primary-soft border-default rounded-base max-w-{{ $size }} absolute top-1 w-full border p-4 shadow-sm sm:top-5 md:top-10 md:p-6">
+        class="bg-neutral-primary-soft border rounded-base max-w-{{ $size }} absolute top-1 w-full border p-4 shadow-sm sm:top-5 md:top-10 md:p-6">
         @if ($title)
             <div
                 class="border-default grid grid-cols-[1fr_auto] border-b pb-4 md:pb-5">

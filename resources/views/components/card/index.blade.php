@@ -1,7 +1,13 @@
 <div
-    {{ $attributes->merge([
-        'class' =>
-            'border-2 border-white w-full p-4 bg-neutral-primary-soft rounded-base shadow-xs text-gray-600"',
+    {{ $attributes->class([
+        'border',
+        'border-white',
+        'w-full',
+        'p-4',
+        'bg-neutral-primary',
+        'rounded-base',
+        'shadow-xs',
+        'text-white'
     ]) }}>
     @isset($title)
         <h1 class="text-2xl font-bold tracking-tight mb-2">{{ $title }}</h1>
