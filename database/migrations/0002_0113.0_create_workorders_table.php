@@ -33,7 +33,7 @@ return new class () extends Migration {
             $table->dateTime('in_progress_at')->nullable();
             $table->dateTime('in_pause_at')->nullable();
 
-            $table->foreignIdFor(User::class, 'technician_id')->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(User::class, 'technician_id')->nullable()->constrained()->cascadeOnDelete();
             $table->foreignIdFor(WorkRequest::class)->constrained()->cascadeOnDelete();
 
             $table->auditColumns();

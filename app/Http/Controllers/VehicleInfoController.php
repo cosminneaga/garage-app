@@ -7,7 +7,6 @@ namespace App\Http\Controllers;
 use App\Models\Vehicle\VehicleData;
 use App\Models\Vehicle\VehicleMake;
 use App\Models\Vehicle\VehicleModel;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
@@ -31,15 +30,5 @@ class VehicleInfoController extends Controller
         return response()->json($data);
     }
 
-    public function makeSearch(Request $request): JsonResponse
-    {
-        $search = $request->string('search')->value();
-        $makes = VehicleMake::search($search)
-            ->get()
-            ->unique('name')
-            ->map(fn ($model) => $model->setVisible(['id', 'name']))
-            ->values();
 
-        return response()->json($makes->toArray());
-    }
 }

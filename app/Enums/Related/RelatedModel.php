@@ -13,6 +13,7 @@ use App\Http\Requests\StoreInvoiceItemRequest;
 use App\Http\Requests\StorePartRequest;
 use App\Http\Requests\StoreSupplierRequest;
 use App\Http\Requests\StoreUserRequest;
+use App\Http\Requests\StoreVehicleRequest;
 use App\Http\Requests\StoreWorkorderOperationRequest;
 use App\Http\Requests\StoreWorkorderRequest;
 use App\Http\Requests\UpdateBookingRequest;
@@ -24,6 +25,7 @@ use App\Http\Requests\UpdateInvoiceRequest;
 use App\Http\Requests\UpdatePartRequest;
 use App\Http\Requests\UpdateSupplierRequest;
 use App\Http\Requests\UpdateUserRequest;
+use App\Http\Requests\UpdateVehicleRequest;
 use App\Http\Requests\UpdateWorkorderOperationRequest;
 use App\Http\Requests\UpdateWorkorderRequest;
 use App\Models\Address;
@@ -37,6 +39,7 @@ use App\Models\InvoiceItem;
 use App\Models\Part;
 use App\Models\Supplier;
 use App\Models\User;
+use App\Models\Vehicle;
 use App\Models\Workorder;
 use App\Models\WorkorderOperation;
 use App\Models\WorkorderOperationLabourTime;
@@ -49,6 +52,7 @@ use App\Policies\ContactPolicy;
 use App\Policies\PartPolicy;
 use App\Policies\SupplierPolicy;
 use App\Policies\UserPolicy;
+use App\Policies\VehiclePolicy;
 use App\Policies\WorkorderOperationLabourTimePolicy;
 use App\Policies\WorkorderOperationPolicy;
 use App\Policies\WorkorderPolicy;
@@ -67,6 +71,7 @@ enum RelatedModel: string
     case SUPPLIER = 'supplier';
     case PART = 'part';
     case USER = 'user';
+    case VEHICLE = 'vehicle';
     case WORK_REQUEST = 'work_request';
     case WORKORDER = 'workorder';
     case WORKORDER_OPERATION = 'workorder_operation';
@@ -86,6 +91,7 @@ enum RelatedModel: string
             self::SUPPLIER => Supplier::withTrashed()->findOrFail($id),
             self::PART => Part::withTrashed()->findOrFail($id),
             self::USER => User::withTrashed()->findOrFail($id),
+            self::VEHICLE => Vehicle::withTrashed()->findOrFail($id),
             self::WORK_REQUEST => WorkRequest::withTrashed()->findOrFail($id),
             self::WORKORDER => Workorder::withTrashed()->findOrFail($id),
             self::WORKORDER_OPERATION => WorkorderOperation::withTrashed()->findOrFail($id),
@@ -107,6 +113,7 @@ enum RelatedModel: string
             self::SUPPLIER => 'suppliers',
             self::PART => 'parts',
             self::USER => 'users',
+            self::VEHICLE => 'vehicles',
             self::WORK_REQUEST => 'work_requests',
             self::WORKORDER => 'workorders',
             self::WORKORDER_OPERATION => 'workorder_operations',
@@ -128,6 +135,7 @@ enum RelatedModel: string
             self::SUPPLIER => Supplier::class,
             self::PART => Part::class,
             self::USER => User::class,
+            self::VEHICLE => Vehicle::class,
             self::WORK_REQUEST => WorkRequest::class,
             self::WORKORDER => Workorder::class,
             self::WORKORDER_OPERATION => WorkorderOperation::class,
@@ -152,6 +160,7 @@ enum RelatedModel: string
             self::SUPPLIER => SupplierPolicy::class,
             self::PART => PartPolicy::class,
             self::USER => UserPolicy::class,
+            self::VEHICLE => VehiclePolicy::class,
             self::WORK_REQUEST => null,
             self::WORKORDER => WorkorderPolicy::class,
             self::WORKORDER_OPERATION => WorkorderOperationPolicy::class,
@@ -208,6 +217,10 @@ enum RelatedModel: string
             self::USER => [
                 'store' => StoreUserRequest::class,
                 'update' => UpdateUserRequest::class,
+            ],
+            self::VEHICLE => [
+                'store' => StoreVehicleRequest::class,
+                'update' => UpdateVehicleRequest::class,
             ],
             self::WORK_REQUEST => [
                 'store' => null,

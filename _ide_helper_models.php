@@ -1330,7 +1330,7 @@ namespace App\Models{
  * @property $cancelled_at
  * @property $in_progress_at
  * @property $in_pause_at
- * @property int $technician_id
+ * @property int|null $technician_id
  * @property int $work_request_id
  * @property int|null $created_by
  * @property int|null $updated_by
@@ -1401,7 +1401,6 @@ namespace App\Models{
  * @property numeric $labour_cost
  * @property int $workorder_id
  * @property int|null $part_id
- * @property int $performed_by
  * @property int|null $created_by
  * @property int|null $updated_by
  * @property int|null $deleted_by
@@ -1439,7 +1438,6 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkorderOperation whereNotes($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkorderOperation wherePartId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkorderOperation wherePartInstalledOdometer($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkorderOperation wherePerformedBy($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkorderOperation whereType($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkorderOperation whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|WorkorderOperation whereUpdatedBy($value)

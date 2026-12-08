@@ -52,10 +52,10 @@ class UpdateWorkorderRequest extends FormRequest
         ];
 
         if (Auth::user()->hasAnyRole([UserRole::ADMINISTRATOR, UserRole::MANAGER])) {
-            $rules['title'] = ['required', 'string', 'max:255', new Enum(JobName::class)];
-            $rules['technician_id'] = ['required', 'exists:users,id'];
-            $rules['labour_rate'] = ['sometimes', 'nullable', 'decimal:2'];
-            $rules['status'] = ['required', 'string', new Enum(WorkorderStatus::class)];
+            $rules['status'] = 						['required', 'string', new Enum(WorkorderStatus::class)];
+            $rules['title'] = 						['required', 'string', 'max:255', new Enum(JobName::class)];
+            $rules['technician_id'] = 		['sometimes', 'nullable', 'exists:users,id'];
+            $rules['labour_rate'] = 			['sometimes', 'nullable', 'decimal:2'];
         }
 
         return $rules;

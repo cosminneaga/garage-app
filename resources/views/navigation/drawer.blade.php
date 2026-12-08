@@ -73,30 +73,30 @@
         ]"
     />
 
-    {{-- <x-navigation.group
+    <x-navigation.group
         title="Work"
         :permission="[UserPermission::WORKORDER, 'show']"
         :items="[
-            [
-                'type' => 'dropdown',
-                'title' => 'Workorders',
-                'icon' => 'icon-o-briefcase',
-                'permission' => [UserPermission::WORKORDER, 'show'],
-                'items' => [
-                    [
-                        'title' => 'Assigned',
-                        'icon' => 'icon-o-table-cells',
-                        'route' => route('workorders.index'),
-                        'permission' => [UserPermission::WORKORDER, 'show'],
-                    ],
-                    [
-                        'title' => 'Create',
-                        'icon' => 'icon-o-document-plus',
-                        'route' => Auth::user()->settings ? route('workorders.companies.create', Auth::user()->settings->default_company) : '#',
-                        'permission' => [UserPermission::BOOKING, 'store'],
-                    ],
-                ],
-            ],
+            // [
+            //     'type' => 'dropdown',
+            //     'title' => 'Workorders',
+            //     'icon' => 'icon-o-briefcase',
+            //     'permission' => [UserPermission::WORKORDER, 'show'],
+            //     'items' => [
+            //         [
+            //             'title' => 'Assigned',
+            //             'icon' => 'icon-o-table-cells',
+            //             'route' => route('workorders.index'),
+            //             'permission' => [UserPermission::WORKORDER, 'show'],
+            //         ],
+            //         [
+            //             'title' => 'Create',
+            //             'icon' => 'icon-o-document-plus',
+            //             'route' => Auth::user()->settings ? route('workorders.companies.create', Auth::user()->settings->default_company) : '#',
+            //             'permission' => [UserPermission::BOOKING, 'store'],
+            //         ],
+            //     ],
+            // ],
             [
                 'type' => 'dropdown',
                 'title' => 'Bookings',
@@ -118,7 +118,7 @@
                 ],
             ],
         ]"
-    /> --}}
+    />
 
     {{-- <x-navigation.group
         title="Finances"

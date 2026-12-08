@@ -27,8 +27,8 @@ class StoreWorkorderRequest extends FormRequest
     {
         $rules = [
             'title' =>                  ['required', 'string', 'max:255'],
-            'technician_id' =>          ['required', 'exists:users,id'],
-            'labour_rate' =>            ['sometimes', 'nullable', 'decimal:2'],
+            'labour_rate' =>            ['required', 'decimal:2'],
+            'technician_id' =>          ['sometimes', 'nullable', 'exists:users,id'],
             'notes' =>                  ['sometimes', 'nullable', 'string', 'max:450'],
             'part_notes' =>             ['sometimes', 'nullable', 'string', 'max:450'],
         ];

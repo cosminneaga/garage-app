@@ -16,6 +16,7 @@ use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\ManagerController;
 use App\Http\Controllers\PartController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SuperController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UserController;
@@ -84,7 +85,7 @@ Route::controller(ClientController::class)
 
         # companies
         Route::group(['model' => RelatedModel::COMPANY], function () {
-            Route::match(['QUERY'], '/clients/companies/{company}', 'modelSearch')->name('clients.companies.search');
+
             Route::get('/clients/companies/{company}', 'modelIndex')->name('clients.companies.index');
             Route::post('/clients/companies/{company}', 'modelStore')->name('clients.companies.store');
             Route::get('/clients/{client}/companies/{company}', 'modelEdit')->name('clients.companies.edit');
@@ -130,7 +131,7 @@ Route::controller(VehicleController::class)
     ->group(function () {
         #companies
         Route::group(['model' => RelatedModel::COMPANY], function () {
-            Route::match(['QUERY'], '/vehicles/companies/{company}', 'modelSearch')->name('vehicles.companies.search');
+
             Route::get('/vehicles/companies/{company}', 'modelIndex')->name('vehicles.companies.index');
             Route::post('/vehicles/companies/{company}', 'modelStore')->name('vehicles.companies.store');
         });
@@ -152,7 +153,7 @@ Route::controller(PartController::class)
 Route::controller(VehicleInfoController::class)
     ->middleware(['auth', 'role:super|administrator|manager|user'])
     ->group(function () {
-        Route::match(['QUERY'], '/vehicle/info/makes/search', 'makeSearch')->name('vehicle.info.makes.search');
+
         Route::get('/vehicle/info/makes', 'makes')->name('vehicle.info.makes');
         Route::get('/vehicle/info/makes/{make}/models', 'models')->name('vehicle.info.makes.models');
         Route::get('/vehicle/info/makes/{make}/models/{model}/data', 'data')->name('vehicle.info.makes.models.data');
@@ -379,4 +380,13 @@ Route::controller(AddressController::class)
             Route::put('/address/{address}/client/{client}', 'modelUpdate')->name('address.client.update');
             Route::delete('/address/{address}/client/{client}', 'modelDestroy')->name('address.client.destroy');
         });
+    });
+
+
+Route::controller(SearchController::class)
+    ->middleware(['auth', 'role:super|administrator|manager|user'])
+    ->group(function () {
+        Route::match(['QUERY'], '/companies/{company}/clients', 'companyClient')->name('companies.clients.search');
+        Route::match(['QUERY'], '/companies/{company}/vehicles', 'companyVehicle')->name('companies.vehicles.search');
+        Route::match(['QUERY'], '/vehicle/info/makes/search', 'vehicleInfo')->name('vehicle.info.makes.search');
     });

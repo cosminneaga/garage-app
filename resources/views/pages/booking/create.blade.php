@@ -26,7 +26,7 @@
                         identifier="booking"
                         name="client_id"
                         label="Client"
-                        route="{{ route('clients.companies.search', $company) }}"
+                        route="{{ route('companies.clients.search', $company) }}"
                         map_value="id"
                         :map_labels="['name', 'email']"
                     />
@@ -46,7 +46,7 @@
                         identifier="booking"
                         name="vehicle_id"
                         label="Vehicle"
-                        route="{{ route('vehicles.companies.search', $company) }}"
+                        route="{{ route('companies.vehicles.search', $company) }}"
                         map_value="id"
                         :map_labels="['registration', 'vin']"
                     />
