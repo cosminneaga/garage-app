@@ -194,11 +194,6 @@ class Booking extends Model
         return $this->created_by === $user->id;
     }
 
-    public function availableTechnicians(): BelongsToMany
-    {
-        return $this->company->users()->role([UserRole::MANAGER, UserRole::USER]);
-    }
-
     public function company(): BelongsTo
     {
         return $this->belongsTo(Company::class);

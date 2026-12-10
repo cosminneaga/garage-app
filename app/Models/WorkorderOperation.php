@@ -90,6 +90,7 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
     'notes',
     'part_id',
     'labour_cost',
+    'workorder_id',
 ])]
 class WorkorderOperation extends Model
 {

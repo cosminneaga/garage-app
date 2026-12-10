@@ -62,7 +62,7 @@
                 @hasanyrole([UserRole::ADMINISTRATOR, UserRole::MANAGER])
                     <x-form.field.select
                         name="performed_by"
-                        value="{{ $operation->performed_by }}"
+                        value="{{ $operation->performedBy }}"
                         label="Performed By (administration only)"
                         :options="[]"
                         map_value="id"

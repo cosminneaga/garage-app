@@ -67,7 +67,7 @@
                     :options="WorkRequestStatus::selectOptions()"
                 />
                 <x-form.field.select
-                    identifier="workorder-create"
+                    identifier="workorder-update"
                     name="technician_id"
                     value="{{ $workorder->technician_id }}"
                     label="Assign technician"
@@ -141,7 +141,7 @@
                 id="operation-create-form-trigger"
                 form="operation-create-form"
                 type="button"
-                modal-trigger="operation-create_modal"
+                modal-trigger="operation-create-{{ $workorder->number }}_modal"
                 variant="secondary"
             >Operation +</x-button>
         </div>
@@ -150,12 +150,7 @@
 
 
 <x-modal.operation.create
-    id="operation-create"
+    id="operation-create-{{ $workorder->number }}"
     class="z-51"
     action="{{ route('operations.store', $workorder) }}"
 />
-
-
-{{-- <x-modal.wrapper id="operation-create" class="z-51">
-    hallo
-</x-modal.wrapper> --}}

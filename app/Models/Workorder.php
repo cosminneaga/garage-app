@@ -22,6 +22,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Laravel\Scout\Searchable;
 use Override;
 use Spatie\Activitylog\Models\Activity;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
@@ -137,6 +138,7 @@ class Workorder extends Model
     use HasFactory;
     use SoftDeletes;
     use LogsActivity;
+    use Searchable;
 
     #[Override]
     protected static function booted(): void
@@ -176,7 +178,7 @@ class Workorder extends Model
 
     public function isPartOfMyCompany(User $user): bool
     {
-        return (bool) $this->company->users()->find($user->id);
+        return (bool) $this->workrequest->company->users()->find($user->id);
     }
 
     public function isPartOfMyBooking(User $user): bool

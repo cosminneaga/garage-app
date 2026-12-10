@@ -35,8 +35,7 @@
                 @permitted(UserPermission::PART, 'store')
                     <x-button.resource-create
                         id="part_create_button"
-                        data-modal-target="part_create_modal"
-                        data-modal-toggle="part_create_modal"
+                        modal-trigger="part-create_modal"
                     />
                 @endpermitted
             </x-form.field.wrapper>
@@ -69,3 +68,5 @@
         </div>
     </form>
 </x-modal.wrapper>
+
+<x-modal.part.create id="part-create"/>

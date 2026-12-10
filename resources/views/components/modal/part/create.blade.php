@@ -20,6 +20,7 @@
     id="{{ $ids->get('modal') }}"
     title="Create new part"
     size="7xl"
+    class="z-99"
 >
 
     <form

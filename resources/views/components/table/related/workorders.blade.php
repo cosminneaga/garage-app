@@ -2,12 +2,12 @@
     'limit' => 10,
     'edit' => false,
     'parent',
-    'technicians' => [],
 ])
 
 @php
     $columns = WorkorderColumns::tableColumns();
     $data = $parent->workorders()->get();
+    $technicians = $parent->company->availableTechnicians()->get();
 @endphp
 
 <x-table.wrapper :data="$data">

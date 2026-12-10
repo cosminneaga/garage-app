@@ -62,7 +62,6 @@ class BookingController extends Controller
             'booking' => $booking,
             'workrequest' => $booking->bookable,
             'workorders' => $booking->bookable->workorders,
-            'technicians' => $booking->availableTechnicians()->get(),
             'rate' => $booking->company->labour_rate_hourly,
         ]);
     }

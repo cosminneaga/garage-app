@@ -18,7 +18,6 @@
             <h4 class="mb-1 text-xl font-bold">Workorders</h4>
             <x-table.related.workorders
                 :parent="$workrequest"
-                :technicians="$technicians"
                 :edit="Permission::can(UserPermission::WORKORDER, 'update')"
             />
             <br>
@@ -162,5 +161,5 @@
     id="booking-create-workorder"
     action="{{ route('workorders.store', $booking->bookable) }}"
     :labour_rate_hourly="$rate"
-    :technicians="$technicians"
+    :technicians="$booking->company->availableTechnicians()->get()"
 />

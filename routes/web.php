@@ -25,6 +25,7 @@ use App\Http\Controllers\VehicleInfoController;
 use App\Http\Controllers\WorkorderController;
 use App\Http\Controllers\WorkorderOperationController;
 use App\Http\Controllers\WorkorderOperationLabourTimeController;
+use App\Http\Controllers\WorkRequestController;
 use App\Http\Controllers\WorldController;
 use Illuminate\Support\Facades\Route;
 
@@ -116,6 +117,7 @@ Route::controller(CompanyController::class)
         Route::get('/companies/restore', 'removed')->name('companies.removed');
         Route::post('/companies/{company}/restore', 'restore')->name('companies.restore');
         Route::get('/companies/{company}/load_relations', 'loadRelations')->name('companies.relations');
+        Route::get('/companies/{company}/available-technicians', 'availableTechnicians')->name('companies.available.technicians');
     });
 
 Route::controller(CompanyScheduleController::class)
@@ -211,6 +213,12 @@ Route::controller(BookingController::class)
     ->group(function () {
         Route::get('/client/booking/{booking}', 'editClientData')->name('clients.bookings.edit');
         Route::put('/client/booking/{booking}', 'storeClientData')->name('clients.bookings.update');
+    });
+
+Route::controller(WorkRequestController::class)
+    ->middleware(['auth', 'role:super|administrator|manager|user'])
+    ->group(function () {
+        // Route::get('/workrequests/available-technicians', 'availableTechnicians')->name('workrequests.available.technicians');
     });
 
 Route::controller(WorkorderController::class)

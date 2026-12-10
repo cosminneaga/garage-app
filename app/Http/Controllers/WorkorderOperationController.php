@@ -31,7 +31,7 @@ class WorkorderOperationController extends Controller
         self::guard('update', $request, $workorder->id);
         $this->authorize('store', WorkorderOperation::class);
 
-        $parent = $workorder->company;
+        $parent = $workorder->workrequest->company;
         if ($workorder->booking) {
             $parent = $workorder->booking;
         }
@@ -100,9 +100,21 @@ class WorkorderOperationController extends Controller
             ));
     }
 
-    public function store(Request $request, Workorder $workorder): void
+    public function store(StoreWorkorderOperationRequest $request, Workorder $workorder): RedirectResponse
     {
-        dd($request->all(), $workorder);
+        // dd($request->safe()->all(), $workorder);
+
+        WorkorderOperation::create([
+            ...$request->safe()->all(),
+            'workorder_id' => $workorder->id,
+        ]);
+
+        return back()
+            ->with(self::flashMessage(
+                'success',
+                'Resource created',
+                'Workorder Operation has been successfully created and attached to current Workorder'
+            ));
     }
 
     public function update(Request $request, WorkorderOperation $operation): void
