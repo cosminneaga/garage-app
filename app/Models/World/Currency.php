@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $symbol_first
  * @property string $decimal_mark
  * @property string $thousands_separator
- * @property-read Country|null $country
+ * @property-read \App\Models\World\Country|null $country
  * @method static Builder<static>|Currency newModelQuery()
  * @method static Builder<static>|Currency newQuery()
  * @method static Builder<static>|Currency query()
@@ -33,7 +33,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @method static Builder<static>|Currency whereSymbolNative($value)
  * @method static Builder<static>|Currency whereThousandsSeparator($value)
  * @mixin \Eloquent
- * @mixin IdeHelperCurrency
  */
 #[Connection('world')]
 class Currency extends Model

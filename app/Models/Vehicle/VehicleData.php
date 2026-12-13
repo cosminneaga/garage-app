@@ -24,7 +24,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $model_id
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
- * @method static VehicleDataFactory factory($count = null, $state = [])
+ * @method static \Database\Factories\Vehicle\VehicleDataFactory factory($count = null, $state = [])
  * @method static Builder<static>|VehicleData newModelQuery()
  * @method static Builder<static>|VehicleData newQuery()
  * @method static Builder<static>|VehicleData query()
@@ -39,7 +39,6 @@ use Illuminate\Database\Eloquent\Model;
  * @method static Builder<static>|VehicleData whereTransmission($value)
  * @method static Builder<static>|VehicleData whereUpdatedAt($value)
  * @mixin \Eloquent
- * @mixin IdeHelperVehicleData
  */
 #[Connection('vehicles')]
 #[Fillable([

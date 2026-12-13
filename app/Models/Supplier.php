@@ -40,19 +40,19 @@ use Throwable;
  * @property int|null $contact_id
  * @property-read Collection<int, Activity> $activitiesAsSubject
  * @property-read int|null $activities_as_subject_count
- * @property-read Address|null $address
- * @property-read Collection<int, Company> $companies
+ * @property-read \App\Models\Address|null $address
+ * @property-read Collection<int, \App\Models\Company> $companies
  * @property-read int|null $companies_count
- * @property-read Contact|null $contact
+ * @property-read \App\Models\Contact|null $contact
  * @property-read Model|\Eloquent|null $createdByActor
- * @property-read User|null $creator
+ * @property-read \App\Models\User|null $creator
  * @property-read Model|\Eloquent|null $deletedByActor
- * @property-read User|null $deletor
- * @property-read Collection<int, Part> $parts
+ * @property-read \App\Models\User|null $deletor
+ * @property-read Collection<int, \App\Models\Part> $parts
  * @property-read int|null $parts_count
  * @property-read Model|\Eloquent|null $updatedByActor
- * @property-read User|null $updater
- * @method static SupplierFactory factory($count = null, $state = [])
+ * @property-read \App\Models\User|null $updater
+ * @method static \Database\Factories\SupplierFactory factory($count = null, $state = [])
  * @method static Builder<static>|Supplier newModelQuery()
  * @method static Builder<static>|Supplier newQuery()
  * @method static Builder<static>|Supplier onlyTrashed()
@@ -74,7 +74,6 @@ use Throwable;
  * @method static Builder<static>|Supplier withTrashed(bool $withTrashed = true)
  * @method static Builder<static>|Supplier withoutTrashed()
  * @mixin \Eloquent
- * @mixin IdeHelperSupplier
  */
 #[Fillable([
     'name',

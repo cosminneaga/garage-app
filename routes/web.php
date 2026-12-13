@@ -26,24 +26,24 @@ use App\Http\Controllers\WorkorderOperationController;
 use App\Http\Controllers\WorkorderOperationLabourTimeController;
 use App\Http\Controllers\WorkRequestController;
 use App\Http\Controllers\WorldController;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 // Route::get('/', [HomeController::class, 'index'])->name('home');
 // Route::inertia('/', 'Home', ['name' => Auth::user()?->name ?? 'Guest']);
-Route::inertia('/login', 'Auth/Login');
-// Route::get('/about', function () {
-//     return Inertia::render('About/About');
-// });
+Route::inertia('/', 'Home')->name('home');
+Route::inertia('/login', 'Auth/Login')->name('login');
 
-Route::get('/', fn (Request $request) => inertia('Home', [
-    'name' => Auth::user()?->name ?? 'Guest',
-]));
+Route::controller(AuthController::class)
+    ->middleware('auth')
+    ->group(function () {
+        Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+    });
 
-Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-});
+Route::controller(AuthController::class)
+    ->middleware('guest')
+    ->group(function () {
+        Route::post('/login', 'authenticate')->name('login.authenticate');
+    });
 
 Route::middleware('auth:client')
     ->group(function () {

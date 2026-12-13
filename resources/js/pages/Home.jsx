@@ -1,8 +1,8 @@
-export default function Home({ name, auth }) {
+export default function Home({ auth }) {
     return (
         <>
             <div className="h-50 p-4 border-rose-400 border">
-                <h1 className="text-3xl">Hello, {name}</h1>
+                <h1 className="text-3xl">Hello, {auth?.name}</h1>
                 <p>How are you?</p>
 
                 <button className="btn btn-primary">Click Me</button>
@@ -11,7 +11,7 @@ export default function Home({ name, auth }) {
             <div data-theme="coffee">
                 <div className="p-6">
                     <button className="btn btn-secondary">
-                        Cupcake Button
+                        Coffee Button
                     </button>
                 </div>
             </div>

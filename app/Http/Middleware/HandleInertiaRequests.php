@@ -2,10 +2,11 @@
 
 namespace App\Http\Middleware;
 
-use Override;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Middleware;
+use Override;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -47,6 +48,7 @@ class HandleInertiaRequests extends Middleware
                 'name' => $user->name,
                 'email' => $user->email,
                 'active' => $user->active,
+                'avatar' => Storage::disk('local')->response($user->image_path),
                 'roles' => $user?->roles->pluck('name') ?? [],
                 'permissions' => $user?->permissions->pluck('name') ?? [],
             ] : null,

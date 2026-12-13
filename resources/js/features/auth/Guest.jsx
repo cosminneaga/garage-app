@@ -1,6 +1,6 @@
 import { usePage } from "@inertiajs/react";
 
-export default function Can({permission, children}) {
+export default function Guest({permission, children}) {
     const { auth } = usePage().props;
 
     if (auth) {

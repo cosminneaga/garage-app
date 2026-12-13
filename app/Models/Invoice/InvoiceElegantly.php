@@ -33,8 +33,8 @@ use Override;
  * @property InvoiceElegantlyState $state
  * @property Carbon|null $state_set_at
  * @property Carbon|null $due_at
- * @property Party|null $buyer_information
- * @property Party|null $seller_information
+ * @property \Elegantly\Invoices\Support\Party|null $buyer_information
+ * @property \Elegantly\Invoices\Support\Party|null $seller_information
  * @property string|null $invoiceable_type
  * @property int|null $invoiceable_id
  * @property string|null $buyer_type
@@ -46,10 +46,10 @@ use Override;
  * @property Carbon|null $updated_at
  * @property InvoiceType $type
  * @property int|null $parent_id
- * @property Money|null $subtotal_amount
- * @property Money|null $discount_amount
- * @property Money|null $tax_amount
- * @property Money|null $total_amount
+ * @property \Brick\Money\Money|null $subtotal_amount
+ * @property \Brick\Money\Money|null $discount_amount
+ * @property \Brick\Money\Money|null $tax_amount
+ * @property \Brick\Money\Money|null $total_amount
  * @property string|null $currency
  * @property string $serial_number_format
  * @property string|null $serial_number_prefix
@@ -57,21 +57,21 @@ use Override;
  * @property int|null $serial_number_year
  * @property int|null $serial_number_month
  * @property int $serial_number_count
- * @property Collection<int, PaymentInstruction>|null $payment_instructions
+ * @property \Illuminate\Support\Collection<int, PaymentInstruction>|null $payment_instructions
  * @property array<array-key, mixed>|null $fields
  * @property string|null $vehicle_type
  * @property int|null $vehicle_id
- * @property-read Model|null $buyer
+ * @property-read \Illuminate\Database\Eloquent\Model|null $buyer
  * @property-read InvoiceCollection<int, InvoiceElegantly> $children
  * @property-read int|null $children_count
  * @property-read InvoiceCollection<int, InvoiceElegantly> $credits
  * @property-read int|null $credits_count
- * @property-read Model|null $invoiceable
- * @property-read InvoiceItemCollection<int, InvoiceItemElegantly> $items
+ * @property-read \Illuminate\Database\Eloquent\Model|null $invoiceable
+ * @property-read InvoiceItemCollection<int, \App\Models\Invoice\InvoiceItemElegantly> $items
  * @property-read int|null $items_count
  * @property-read InvoiceElegantly|null $parent
  * @property-read InvoiceElegantly|null $quote
- * @property-read Model|null $seller
+ * @property-read \Illuminate\Database\Eloquent\Model|null $seller
  * @property-read Model|\Eloquent|null $vehicle
  * @method static Builder<static>|InvoiceElegantly accepted()
  * @method static InvoiceCollection<int, static> all($columns = ['*'])
@@ -129,7 +129,6 @@ use Override;
  * @method static Builder<static>|InvoiceElegantly whereVehicleId($value)
  * @method static Builder<static>|InvoiceElegantly whereVehicleType($value)
  * @mixin \Eloquent
- * @mixin IdeHelperInvoiceElegantly
  */
 #[Connection('invoices')]
 #[Table('invoices')]

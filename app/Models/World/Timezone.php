@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $id
  * @property int $country_id
  * @property string $name
- * @property-read Country|null $country
+ * @property-read \App\Models\World\Country|null $country
  * @method static Builder<static>|Timezone newModelQuery()
  * @method static Builder<static>|Timezone newQuery()
  * @method static Builder<static>|Timezone query()
@@ -19,7 +19,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @method static Builder<static>|Timezone whereId($value)
  * @method static Builder<static>|Timezone whereName($value)
  * @mixin \Eloquent
- * @mixin IdeHelperTimezone
  */
 #[Connection('world')]
 class Timezone extends Model

@@ -10,10 +10,11 @@ use App\Models\Client;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Inertia\Inertia;
 
 class ProfileController extends Controller
 {
-    public function edit(): View
+    public function edit()
     {
         $user = Auth::guard('web')->user() ?? Auth::guard('client')->user();
 
@@ -26,7 +27,7 @@ class ProfileController extends Controller
                     'countries' => [],
                 ]),
                 'settings' => view('pages.client.portal.profile.settings', ['user' => $user]),
-                default => view('pages.client.portal.profile.index', ['user' => $user]),
+                default => Inertia::render('Profile/Index'),
             };
         }
 
@@ -38,7 +39,7 @@ class ProfileController extends Controller
                 'countries' => [],
             ]),
             'settings' => view('pages.user.profile.settings', ['user' => $user]),
-            default => view('pages.user.profile.index', ['user' => $user]),
+            default => Inertia::render('Profile/Index'),
         };
     }
 
