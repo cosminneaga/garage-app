@@ -18,7 +18,10 @@
                 >
                     <p class="text-sm"><b>Start:</b> {{ $time->start }}</p>
                     <p class="text-sm"><b>End:</b> {!! $time->end ?? '<b class="text-amber-500">currently active</b>' !!}</p>
-                    <p class="text-sm"><b>Worked minutes:</b> <span class="text-amber-500">{{ $time->minutes }}</span></p>
+
+                    @if ($time->start && $time->end)
+                        <x-time.info :start="$time->start" :end="$time->end" />
+                    @endif
                 </x-card>
             @endforeach
         </div>

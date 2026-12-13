@@ -5,9 +5,6 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Casts\FormattedDateTime;
-use App\Enums\Priority;
-use App\Enums\Status\WorkRequestStatus;
-use App\Enums\Type\ServiceType;
 use App\Enums\UserRole;
 use App\Policies\BookingPolicy;
 use App\Traits\Blameable;
@@ -33,14 +30,6 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
 /**
  * @property int $id
  * @property string|null $number
- * @property WorkRequestStatus $status
- * @property ServiceType $service_type
- * @property Priority $priority
- * @property string|null $current_status_info
- * @property string|null $complaint
- * @property string|null $notes
- * @property float|null $estimated_cost
- * @property int|null $estimated_duration_hours
  * @property $confirmed_at
  * @property $reminder_sent_at
  * @property $checked_in_at
@@ -48,11 +37,13 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @property $completed_at
  * @property $in_review_at
  * @property $in_progress_at
+ * @property string|null $notes
  * @property string|null $client_notes
+ * @property string|null $client_complaint
  * @property int $company_id
  * @property int $client_id
- * @property int $vehicle_id
- * @property int $advisor_id
+ * @property string|null $bookable_type
+ * @property int|null $bookable_id
  * @property int|null $created_by
  * @property int|null $updated_by
  * @property int|null $deleted_by
@@ -62,6 +53,7 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @property-read Collection<int, Activity> $activitiesAsSubject
  * @property-read int|null $activities_as_subject_count
  * @property-read User|null $advisor
+ * @property-read Model|\Eloquent|null $bookable
  * @property-read Client|null $client
  * @property-read Collection<int, File> $clientFiles
  * @property-read int|null $client_files_count
@@ -70,48 +62,35 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @property-read User|null $creator
  * @property-read Model|\Eloquent|null $deletedByActor
  * @property-read User|null $deletor
- * @property-read Collection<int, WorkorderOperation> $operations
- * @property-read int|null $operations_count
- * @property-read Collection<int, BookingStatusHistory> $statuses
- * @property-read int|null $statuses_count
  * @property-read Model|\Eloquent|null $updatedByActor
  * @property-read User|null $updater
- * @property-read Vehicle|null $vehicle
- * @property-read Collection<int, Workorder> $workorders
- * @property-read int|null $workorders_count
  * @method static BookingFactory factory($count = null, $state = [])
  * @method static Builder<static>|Booking newModelQuery()
  * @method static Builder<static>|Booking newQuery()
  * @method static Builder<static>|Booking onlyTrashed()
  * @method static Builder<static>|Booking query()
- * @method static Builder<static>|Booking whereAdvisorId($value)
+ * @method static Builder<static>|Booking whereBookableId($value)
+ * @method static Builder<static>|Booking whereBookableType($value)
  * @method static Builder<static>|Booking whereCancelledAt($value)
  * @method static Builder<static>|Booking whereCheckedInAt($value)
+ * @method static Builder<static>|Booking whereClientComplaint($value)
  * @method static Builder<static>|Booking whereClientId($value)
  * @method static Builder<static>|Booking whereClientNotes($value)
  * @method static Builder<static>|Booking whereCompanyId($value)
- * @method static Builder<static>|Booking whereComplaint($value)
  * @method static Builder<static>|Booking whereCompletedAt($value)
  * @method static Builder<static>|Booking whereConfirmedAt($value)
  * @method static Builder<static>|Booking whereCreatedAt($value)
  * @method static Builder<static>|Booking whereCreatedBy($value)
- * @method static Builder<static>|Booking whereCurrentStatusInfo($value)
  * @method static Builder<static>|Booking whereDeletedAt($value)
  * @method static Builder<static>|Booking whereDeletedBy($value)
- * @method static Builder<static>|Booking whereEstimatedCost($value)
- * @method static Builder<static>|Booking whereEstimatedDurationHours($value)
  * @method static Builder<static>|Booking whereId($value)
  * @method static Builder<static>|Booking whereInProgressAt($value)
  * @method static Builder<static>|Booking whereInReviewAt($value)
  * @method static Builder<static>|Booking whereNotes($value)
  * @method static Builder<static>|Booking whereNumber($value)
- * @method static Builder<static>|Booking wherePriority($value)
  * @method static Builder<static>|Booking whereReminderSentAt($value)
- * @method static Builder<static>|Booking whereServiceType($value)
- * @method static Builder<static>|Booking whereStatus($value)
  * @method static Builder<static>|Booking whereUpdatedAt($value)
  * @method static Builder<static>|Booking whereUpdatedBy($value)
- * @method static Builder<static>|Booking whereVehicleId($value)
  * @method static Builder<static>|Booking withTrashed(bool $withTrashed = true)
  * @method static Builder<static>|Booking withoutTrashed()
  * @mixin \Eloquent

@@ -769,18 +769,24 @@ namespace App\Models\Invoice{
  * @property-read InvoiceElegantly|null $quote
  * @property-read \Illuminate\Database\Eloquent\Model|null $seller
  * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $vehicle
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly accepted()
  * @method static \Elegantly\Invoices\Collections\Eloquent\InvoiceCollection<int, static> all($columns = ['*'])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly canceled()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly credit()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly draft()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly expired()
  * @method static \Elegantly\Invoices\Collections\Eloquent\InvoiceCollection<int, static> get($columns = ['*'])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly invoice()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly paid()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly partiallyPaid()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly partiallyRefunded()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly pending()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly query()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly quote()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly refunded()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly rejected()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereBuyerId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereBuyerInformation($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|InvoiceElegantly whereBuyerType($value)
@@ -996,18 +1002,14 @@ namespace App\Models{
  * @property string $name
  * @property string $email
  * @property bool $active
- * @property \Illuminate\Support\Carbon|null $email_verified_at
  * @property string|null $image_path
- * @property string $password
- * @property string|null $remember_token
- * @property int|null $created_by
- * @property int|null $updated_by
- * @property int|null $deleted_by
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
  * @property int|null $address_id
  * @property int|null $contact_id
+ * @property string $password
+ * @property \Illuminate\Support\Carbon|null $email_verified_at
+ * @property string|null $remember_token
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
  * @property-read int|null $activities_as_subject_count
  * @property-read \App\Models\Address|null $address
@@ -1016,10 +1018,6 @@ namespace App\Models{
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Company> $companies
  * @property-read int|null $companies_count
  * @property-read \App\Models\Contact|null $contact
- * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $createdByActor
- * @property-read User|null $creator
- * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $deletedByActor
- * @property-read User|null $deletor
  * @property-read \Illuminate\Notifications\DatabaseNotificationCollection<int, \Illuminate\Notifications\DatabaseNotification> $notifications
  * @property-read int|null $notifications_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Permission> $permissions
@@ -1029,8 +1027,6 @@ namespace App\Models{
  * @property-read \App\Models\UserSetting|null $settings
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Permission> $teams
  * @property-read int|null $teams_count
- * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent|null $updatedByActor
- * @property-read User|null $updater
  * @property-read \Illuminate\Database\Eloquent\Collection<int, User> $users
  * @property-read int|null $users_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Workorder> $woAssigned
@@ -1042,7 +1038,6 @@ namespace App\Models{
  * @method static \Database\Factories\UserFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|User onlyTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User permission($permissions, bool $without = false)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User query()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User role($roles, ?string $guard = null, bool $without = false)
@@ -1051,9 +1046,6 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereAddressId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereContactId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereCreatedBy($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereDeletedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereDeletedBy($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereEmail($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereEmailVerifiedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereId($value)
@@ -1062,12 +1054,9 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User wherePassword($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereRememberToken($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereUpdatedBy($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|User withTrashed(bool $withTrashed = true)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User withoutPermission($permissions)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User withoutRole($roles, ?string $guard = null)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User withoutTeam($teams)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|User withoutTrashed()
  * @mixin \Eloquent
  */
 	#[\AllowDynamicProperties]
@@ -1084,7 +1073,7 @@ namespace App\Models{
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
  * @property-read int|null $activities_as_subject_count
  * @property-read \App\Models\Company|null $defaultCompany
- * @property-read \App\Models\User|null $user
+ * @property-read \App\Models\User $user
  * @method static \Illuminate\Database\Eloquent\Builder<static>|UserSetting newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|UserSetting newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|UserSetting query()

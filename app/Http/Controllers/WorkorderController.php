@@ -109,6 +109,14 @@ class WorkorderController extends Controller
             ));
     }
 
+    public function edit(Workorder $workorder): View
+    {
+        return view('pages.workorder.edit', [
+            'workorder' => $workorder,
+            'technicians' => $workorder->workrequest->company->availableTechnicians()->get(),
+        ]);
+    }
+
     public function store(StoreWorkorderRequest $request, WorkRequest $workrequest): RedirectResponse
     {
         // dd($request->safe()->all(), $workrequest);

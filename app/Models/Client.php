@@ -64,6 +64,8 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @property-read int|null $notifications_count
  * @property-read Model|\Eloquent|null $updatedByActor
  * @property-read \App\Models\User|null $updater
+ * @property-read Collection<int, WorkRequest> $workRequests
+ * @property-read int|null $work_requests_count
  * @property-read Collection<int, Workorder> $workorders
  * @property-read int|null $workorders_count
  * @method static ClientFactory factory($count = null, $state = [])

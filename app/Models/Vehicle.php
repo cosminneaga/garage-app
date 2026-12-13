@@ -65,6 +65,8 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @property-read VehicleModel|null $model
  * @property-read Model|\Eloquent|null $updatedByActor
  * @property-read User|null $updater
+ * @property-read Collection<int, WorkRequest> $workRequests
+ * @property-read int|null $work_requests_count
  * @property-read Workorder|null $workorder
  * @method static VehicleFactory factory($count = null, $state = [])
  * @method static Builder<static>|Vehicle newModelQuery()
@@ -96,7 +98,6 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @mixin \Eloquent
  * @mixin IdeHelperVehicle
  */
-
 #[Connection('mariadb')]
 #[UsePolicy(VehiclePolicy::class)]
 #[Fillable([

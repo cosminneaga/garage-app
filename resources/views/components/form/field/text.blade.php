@@ -1,10 +1,10 @@
-@props(['name', 'identifier' => '', 'label' => false, 'visible' => true])
+@props(['name', 'identifier' => '', 'label' => false, 'hidden' => false])
 
 @php
     $helper = BladeFormHelper::names($identifier, $name);
 @endphp
 
-<div @class(['text-start', 'my-2' => $visible])>
+<div @class(['text-start', 'my-2' => !$hidden])>
     @if ($label)
         <label
             class="form-label"
@@ -13,7 +13,7 @@
     @endif
 
     <input
-        @class(['form-item', 'hidden' => !$visible])
+        @class(['form-item', 'hidden' => $hidden])
         {{ $attributes->merge([
             'name' => $name,
             'id' => $name,

@@ -11,7 +11,6 @@ use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompanyScheduleController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\FileController;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\ManagerController;
 use App\Http\Controllers\PartController;
@@ -27,9 +26,20 @@ use App\Http\Controllers\WorkorderOperationController;
 use App\Http\Controllers\WorkorderOperationLabourTimeController;
 use App\Http\Controllers\WorkRequestController;
 use App\Http\Controllers\WorldController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [HomeController::class, 'index'])->name('home');
+// Route::get('/', [HomeController::class, 'index'])->name('home');
+// Route::inertia('/', 'Home', ['name' => Auth::user()?->name ?? 'Guest']);
+Route::inertia('/login', 'Auth/Login');
+// Route::get('/about', function () {
+//     return Inertia::render('About/About');
+// });
+
+Route::get('/', fn (Request $request) => inertia('Home', [
+    'name' => Auth::user()?->name ?? 'Guest',
+]));
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -40,15 +50,15 @@ Route::middleware('auth:client')
         Route::post('/client/logout', [AuthController::class, 'clientLogout'])->name('clients.logout');
     });
 
-Route::controller(AuthController::class)
-    ->middleware('guest')
-    ->group(function () {
-        Route::get('/login', 'show')->name('login');
-        Route::post('/login', 'authenticate')->name('login.authenticate');
+// Route::controller(AuthController::class)
+//     ->middleware('guest')
+//     ->group(function () {
+//         Route::get('/login', 'show')->name('login');
+//         Route::post('/login', 'authenticate')->name('login.authenticate');
 
-        Route::get('/client/login', 'clientShow')->name('clients.login');
-        Route::post('/client/login', 'clientAuthenticate')->name('clients.login.authenticate');
-    });
+//         Route::get('/client/login', 'clientShow')->name('clients.login');
+//         Route::post('/client/login', 'clientAuthenticate')->name('clients.login.authenticate');
+//     });
 
 Route::controller(ManagerController::class)
     ->middleware(['auth', 'role:super|administrator'])
@@ -229,6 +239,7 @@ Route::controller(WorkorderController::class)
 
         Route::post('/workorders/workrequests/{workrequest}', 'store')->name('workorders.store');
         Route::put('/workorders/{workorder}', 'update')->name('workorders.update');
+        Route::get('/workorders/{workorder}', 'edit')->name('workorder.edit');
     });
 
 Route::controller(WorkorderOperationController::class)

@@ -59,6 +59,8 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @property-read int|null $invoices_count
  * @property-read Collection<int, User> $managers
  * @property-read int|null $managers_count
+ * @property-read Collection<int, CompanyPaymentMethod> $paymentMethods
+ * @property-read int|null $payment_methods_count
  * @property-read Collection<int, CompanySchedule> $schedules
  * @property-read int|null $schedules_count
  * @property-read Collection<int, Supplier> $suppliers
@@ -69,6 +71,8 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @property-read int|null $users_count
  * @property-read Collection<int, Vehicle> $vehicles
  * @property-read int|null $vehicles_count
+ * @property-read Collection<int, WorkRequest> $workRequests
+ * @property-read int|null $work_requests_count
  * @property-read Collection<int, Workorder> $workorders
  * @property-read int|null $workorders_count
  * @method static CompanyFactory factory($count = null, $state = [])

@@ -12,12 +12,20 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
+ * @property int $id
+ * @property int $country_id
+ * @property string $name
+ * @property string|null $country_code
  * @property-read Collection<int, City> $cities
  * @property-read int|null $cities_count
  * @property-read Country|null $country
  * @method static Builder<static>|State newModelQuery()
  * @method static Builder<static>|State newQuery()
  * @method static Builder<static>|State query()
+ * @method static Builder<static>|State whereCountryCode($value)
+ * @method static Builder<static>|State whereCountryId($value)
+ * @method static Builder<static>|State whereId($value)
+ * @method static Builder<static>|State whereName($value)
  * @mixin \Eloquent
  * @mixin IdeHelperState
  */

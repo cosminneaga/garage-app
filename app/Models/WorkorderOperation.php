@@ -31,9 +31,9 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @property int|null $expected_life_km
  * @property int|null $expected_life_months
  * @property string|null $notes
+ * @property numeric $labour_cost
  * @property int $workorder_id
  * @property int|null $part_id
- * @property int $performed_by
  * @property int|null $created_by
  * @property int|null $updated_by
  * @property int|null $deleted_by
@@ -67,10 +67,10 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @method static Builder<static>|WorkorderOperation whereExpectedLifeKm($value)
  * @method static Builder<static>|WorkorderOperation whereExpectedLifeMonths($value)
  * @method static Builder<static>|WorkorderOperation whereId($value)
+ * @method static Builder<static>|WorkorderOperation whereLabourCost($value)
  * @method static Builder<static>|WorkorderOperation whereNotes($value)
  * @method static Builder<static>|WorkorderOperation wherePartId($value)
  * @method static Builder<static>|WorkorderOperation wherePartInstalledOdometer($value)
- * @method static Builder<static>|WorkorderOperation wherePerformedBy($value)
  * @method static Builder<static>|WorkorderOperation whereType($value)
  * @method static Builder<static>|WorkorderOperation whereUpdatedAt($value)
  * @method static Builder<static>|WorkorderOperation whereUpdatedBy($value)

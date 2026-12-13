@@ -1,81 +1,32 @@
 @import "tailwindcss";
-@import "flowbite/src/themes/mono";
 @import "../../node_modules/dropzone/src/dropzone.css";
+@import "./beacon.css";
+@import "./dropzone.css";
 
-@config "../../tailwind.config.js";
 
-@source "../../node_modules/flowbite";
-@source "../../node_modules/flowbite-datepicker";
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
-@plugin "flowbite/plugin";
+
 @plugin "@tailwindcss/typography";
 @plugin "@tailwindcss/forms";
+@plugin "daisyui" {
+    themes: corporate --default, dark ----prefersdark, dracula, coffee;
+    root: "#internal-layout";
+    logs: true;
+    /* root: ":root";
+    include: ;
+    exclude: ;
+    prefix: ;
+    logs: true; */
+};
 
 
-@import "./beacon.css";
-@import "./dropzone.css";
+@config "../../tailwind.config.js";
 
 
-@custom-variant dark (&:where(.dark, .dark *));
-
-@theme {
-    /* main text color */
-    --color-body: var(--color-stone-600);
-    --color-body-subtle: var(--color-stone-500);
-
-    /* text heading colors */
-    --color-heading: var(--color-stone-900);
-
-    /* used for custom brand colors */
-    --color-fg-brand-subtle: var(--color-stone-200);
-    --color-fg-brand: var(--color-stone-950);
-    --color-fg-brand-strong: var(--color-stone-900);
-
-    /* --font-sans: 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-body: 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-mono: 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', 'monospace'; */
-
-    --spacing-custom: 10px;
-
-    --breakpoint-xs: 30rem;
-    --breakpoint-2xl: 100rem;
-    --breakpoint-3xl: 120rem;
-}
-
-@layer components {
-  .absolute-center {
-     @apply absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2
-  }
-
-  .form-label {
-    @apply text-heading mb-1 text-sm block font-bold
-  }
-
-  .form-item {
-    @apply bg-neutral-secondary-medium border-default-medium text-heading rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body block w-full border px-3 py-2.5 text-sm
-  }
-
-  .link-item-single {
-    @apply hover:bg-neutral-tertiary hover:text-fg-brand flex gap-2 items-center m-0 outline-none
-  }
-
-  .link-button {
-    @apply w-full text-xs flex justify-start items-center gap-2 px-1.5 py-3
-  }
-
-  .dropzone {
-    @apply bg-neutral-secondary-medium border-default-medium! rounded-base! text-heading! shadow-xs block w-full border px-3 py-2.5 text-sm
-  }
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-@scope (.datetime-modal) {
-   z-index: 99!important;
+@utility btn {
+    @apply rounded-none;
 }

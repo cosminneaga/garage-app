@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Database\Factories\UserFactory;
 use App\Enums\UserRole;
 use App\Policies\UserPolicy;
-use App\Traits\Blameable;
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
@@ -19,7 +18,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Notifications\DatabaseNotificationCollection;
@@ -80,6 +78,8 @@ use Spatie\Permission\Traits\HasRoles;
  * @property-read int|null $wo_assigned_count
  * @property-read Collection<int, WorkorderOperation> $woOperationAssigned
  * @property-read int|null $wo_operation_assigned_count
+ * @property-read Collection<int, WorkRequest> $workRequestsAsAdvisor
+ * @property-read int|null $work_requests_as_advisor_count
  * @method static UserFactory factory($count = null, $state = [])
  * @method static Builder<static>|User newModelQuery()
  * @method static Builder<static>|User newQuery()
@@ -128,12 +128,10 @@ use Spatie\Permission\Traits\HasRoles;
 ])]
 class User extends Authenticatable
 {
-    use Blameable;
     use HasFactory;
     use HasRoles;
     use Notifiable;
     use Searchable;
-    use SoftDeletes;
     use LogsActivity;
 
     #[Override]

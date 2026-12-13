@@ -10,9 +10,17 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
+ * @property int $id
+ * @property string $iso2
+ * @property string $name
+ * @property int $status
+ * @property string $phone_code
+ * @property string $iso3
+ * @property string $region
+ * @property string $subregion
  * @property-read Collection<int, City> $cities
  * @property-read int|null $cities_count
- * @property-read City|null $currency
+ * @property-read Currency|null $currency
  * @property-read Record|null $record
  * @property-read Collection<int, State> $states
  * @property-read int|null $states_count
@@ -20,6 +28,14 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @method static Builder<static>|Country newModelQuery()
  * @method static Builder<static>|Country newQuery()
  * @method static Builder<static>|Country query()
+ * @method static Builder<static>|Country whereId($value)
+ * @method static Builder<static>|Country whereIso2($value)
+ * @method static Builder<static>|Country whereIso3($value)
+ * @method static Builder<static>|Country whereName($value)
+ * @method static Builder<static>|Country wherePhoneCode($value)
+ * @method static Builder<static>|Country whereRegion($value)
+ * @method static Builder<static>|Country whereStatus($value)
+ * @method static Builder<static>|Country whereSubregion($value)
  * @mixin \Eloquent
  * @mixin IdeHelperCountry
  */

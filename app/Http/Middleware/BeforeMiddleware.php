@@ -6,6 +6,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
 
 class BeforeMiddleware
@@ -17,13 +18,13 @@ class BeforeMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        dump('cosmin-beforeMiddleware');
+        Log::info('beforeMiddleware');
 
         return $next($request);
     }
 
     public function terminate(Request $request, Response $response): void
     {
-        dump('after request is sent to the browser');
+        Log::info('after request is sent to the browser');
     }
 }

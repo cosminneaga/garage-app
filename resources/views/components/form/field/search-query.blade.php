@@ -40,6 +40,7 @@
 
         async search(event) {
             this.options = await ServerRequest.query(@js($route), { search: event.target.value });
+            console.log(this.options)
         },
         actionSelect(value, label) {
             this.selected = value;
@@ -85,7 +86,7 @@
         label="{{ $label }}"
         x-ref="make_search"
         @keyup.debounce.700ms="search"
-        {{-- @click="dropdownInstance.show(); search($event);" --}}
+        @click="dropdownInstance.show(); search($event);"
         @focus="clear"
     />
 

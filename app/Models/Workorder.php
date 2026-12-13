@@ -39,17 +39,12 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @property string|null $notes
  * @property string|null $part_notes
  * @property numeric $labour_rate
- * @property numeric $labour_total_cost
- * @property numeric $part_total_cost
  * @property $completed_at
  * @property $cancelled_at
  * @property $in_progress_at
  * @property $in_pause_at
- * @property int|null $booking_id
- * @property int|null $company_id
- * @property int $technician_id
- * @property int|null $client_id
- * @property int|null $vehicle_id
+ * @property int|null $technician_id
+ * @property int $work_request_id
  * @property int|null $created_by
  * @property int|null $updated_by
  * @property int|null $deleted_by
@@ -58,9 +53,6 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @property Carbon|null $updated_at
  * @property-read Collection<int, Activity> $activitiesAsSubject
  * @property-read int|null $activities_as_subject_count
- * @property-read Booking|null $booking
- * @property-read Client|null $client
- * @property-read Company|null $company
  * @property-read Model|\Eloquent|null $createdByActor
  * @property-read User|null $creator
  * @property-read Model|\Eloquent|null $deletedByActor
@@ -74,16 +66,13 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @property-read User|null $technician
  * @property-read Model|\Eloquent|null $updatedByActor
  * @property-read User|null $updater
- * @property-read Vehicle|null $vehicle
+ * @property-read WorkRequest|null $workrequest
  * @method static WorkorderFactory factory($count = null, $state = [])
  * @method static Builder<static>|Workorder newModelQuery()
  * @method static Builder<static>|Workorder newQuery()
  * @method static Builder<static>|Workorder onlyTrashed()
  * @method static Builder<static>|Workorder query()
- * @method static Builder<static>|Workorder whereBookingId($value)
  * @method static Builder<static>|Workorder whereCancelledAt($value)
- * @method static Builder<static>|Workorder whereClientId($value)
- * @method static Builder<static>|Workorder whereCompanyId($value)
  * @method static Builder<static>|Workorder whereComplaint($value)
  * @method static Builder<static>|Workorder whereCompletedAt($value)
  * @method static Builder<static>|Workorder whereCreatedAt($value)
@@ -95,19 +84,17 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @method static Builder<static>|Workorder whereInProgressAt($value)
  * @method static Builder<static>|Workorder whereInitialInspectionNotes($value)
  * @method static Builder<static>|Workorder whereLabourRate($value)
- * @method static Builder<static>|Workorder whereLabourTotalCost($value)
  * @method static Builder<static>|Workorder whereNotes($value)
  * @method static Builder<static>|Workorder whereNumber($value)
  * @method static Builder<static>|Workorder whereOdometerOnFinish($value)
  * @method static Builder<static>|Workorder whereOdometerOnStart($value)
  * @method static Builder<static>|Workorder wherePartNotes($value)
- * @method static Builder<static>|Workorder wherePartTotalCost($value)
  * @method static Builder<static>|Workorder whereStatus($value)
  * @method static Builder<static>|Workorder whereTechnicianId($value)
  * @method static Builder<static>|Workorder whereTitle($value)
  * @method static Builder<static>|Workorder whereUpdatedAt($value)
  * @method static Builder<static>|Workorder whereUpdatedBy($value)
- * @method static Builder<static>|Workorder whereVehicleId($value)
+ * @method static Builder<static>|Workorder whereWorkRequestId($value)
  * @method static Builder<static>|Workorder withTrashed(bool $withTrashed = true)
  * @method static Builder<static>|Workorder withoutTrashed()
  * @mixin \Eloquent

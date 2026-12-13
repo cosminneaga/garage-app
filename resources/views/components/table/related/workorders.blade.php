@@ -7,7 +7,6 @@
 @php
     $columns = WorkorderColumns::tableColumns();
     $data = $parent->workorders()->get();
-    $technicians = $parent->company->availableTechnicians()->get();
 @endphp
 
 <x-table.wrapper :data="$data">
@@ -31,16 +30,17 @@
                         name="workorders"
                         :data="$row"
                         :edit="$edit"
-                    >
-                        <x-slot:edit_modal>
+                        edit_route="{{ route('workorder.edit', $row) }}"
+                    />
+                        {{-- <x-slot:edit_modal>
                             <x-modal.workorder.edit
                                 id="workorder_edit_{{ $row->id }}"
                                 action="{{ route('workorders.update', $row) }}"
                                 :workorder="$row"
                                 :technicians="$technicians"
                             />
-                        </x-slot:edit_modal>
-                    </x-table.extension.action>
+                        </x-slot:edit_modal> --}}
+                    {{-- </x-table.extension.action> --}}
                 @endif
             </tr>
         @endforeach

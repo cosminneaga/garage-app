@@ -13,6 +13,7 @@
         "barryvdh/laravel-dompdf": "^3.1",
         "blade-ui-kit/blade-heroicons": "^2.7",
         "elegantly/laravel-invoices": "^6.2",
+        "inertiajs/inertia-laravel": "^3.8",
         "itsgoingd/clockwork": "^5.3",
         "laravel/framework": "^13.0",
         "laravel/octane": "^2.20",
