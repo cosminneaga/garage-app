@@ -16,14 +16,14 @@ use Override;
  * @property int $id
  * @property PaymentMethod $type
  * @property string $description
- * @property \Illuminate\Database\Eloquent\Casts\ArrayObject<array-key, mixed>|null $data
+ * @property ArrayObject<array-key, mixed>|null $data
  * @property string|null $url
  * @property string|null $token
  * @property int $company_id
  * @property string|null $deleted_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
- * @property-read \App\Models\Company|null $company
+ * @property-read Company|null $company
  * @method static Builder<static>|CompanyPaymentMethod newModelQuery()
  * @method static Builder<static>|CompanyPaymentMethod newQuery()
  * @method static Builder<static>|CompanyPaymentMethod query()
@@ -38,6 +38,7 @@ use Override;
  * @method static Builder<static>|CompanyPaymentMethod whereUpdatedAt($value)
  * @method static Builder<static>|CompanyPaymentMethod whereUrl($value)
  * @mixin \Eloquent
+ * @mixin IdeHelperCompanyPaymentMethod
  */
 #[Fillable([
     'type',

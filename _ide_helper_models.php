@@ -20,7 +20,7 @@ namespace App\Models{
  * @property string|null $building
  * @property string|null $floor
  * @property string|null $unit
- * @property \App\Dto\Coordinates|null $coordinates
+ * @property string|null $coordinates
  * @property int|null $country_id
  * @property int|null $state_id
  * @property int|null $city_id
@@ -55,7 +55,6 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Address whereStateId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Address whereUnit($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Address whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Address withCoordinates()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Address withTrashed(bool $withTrashed = true)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Address withoutTrashed()
  * @mixin \Eloquent
@@ -177,8 +176,8 @@ namespace App\Models{
  * @property \Illuminate\Support\Carbon|null $deleted_at
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
- * @property int|null $address_id
- * @property int|null $contact_id
+ * @property int $address_id
+ * @property int $contact_id
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
  * @property-read int|null $activities_as_subject_count
  * @property-read \App\Models\Address|null $address
@@ -244,8 +243,8 @@ namespace App\Models{
  * @property \Illuminate\Support\Carbon|null $deleted_at
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
- * @property int|null $address_id
- * @property int|null $contact_id
+ * @property int $address_id
+ * @property int $contact_id
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
  * @property-read int|null $activities_as_subject_count
  * @property-read \App\Models\Address|null $address
@@ -953,8 +952,8 @@ namespace App\Models{
  * @property \Illuminate\Support\Carbon|null $deleted_at
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
- * @property int|null $address_id
- * @property int|null $contact_id
+ * @property int $address_id
+ * @property int $contact_id
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activitiesAsSubject
  * @property-read int|null $activities_as_subject_count
  * @property-read \App\Models\Address|null $address
@@ -1003,8 +1002,8 @@ namespace App\Models{
  * @property string $email
  * @property bool $active
  * @property string|null $image_path
- * @property int|null $address_id
- * @property int|null $contact_id
+ * @property int $address_id
+ * @property int $contact_id
  * @property string $password
  * @property \Illuminate\Support\Carbon|null $email_verified_at
  * @property string|null $remember_token

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Database\Factories\UserFactory;
 use App\Enums\UserRole;
 use App\Policies\UserPolicy;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -45,30 +46,30 @@ use Spatie\Permission\Traits\HasRoles;
  * @property Carbon|null $updated_at
  * @property-read Collection<int, Activity> $activitiesAsSubject
  * @property-read int|null $activities_as_subject_count
- * @property-read \App\Models\Address|null $address
- * @property-read Collection<int, \App\Models\Booking> $bookingsAdvised
+ * @property-read Address|null $address
+ * @property-read Collection<int, Booking> $bookingsAdvised
  * @property-read int|null $bookings_advised_count
- * @property-read Collection<int, \App\Models\Company> $companies
+ * @property-read Collection<int, Company> $companies
  * @property-read int|null $companies_count
- * @property-read \App\Models\Contact|null $contact
+ * @property-read Contact|null $contact
  * @property-read DatabaseNotificationCollection<int, DatabaseNotification> $notifications
  * @property-read int|null $notifications_count
  * @property-read Collection<int, Permission> $permissions
  * @property-read int|null $permissions_count
  * @property-read Collection<int, Role> $roles
  * @property-read int|null $roles_count
- * @property-read \App\Models\UserSetting|null $settings
+ * @property-read UserSetting|null $settings
  * @property-read Collection<int, Permission> $teams
  * @property-read int|null $teams_count
  * @property-read Collection<int, User> $users
  * @property-read int|null $users_count
- * @property-read Collection<int, \App\Models\Workorder> $woAssigned
+ * @property-read Collection<int, Workorder> $woAssigned
  * @property-read int|null $wo_assigned_count
- * @property-read Collection<int, \App\Models\WorkorderOperation> $woOperationAssigned
+ * @property-read Collection<int, WorkorderOperation> $woOperationAssigned
  * @property-read int|null $wo_operation_assigned_count
- * @property-read Collection<int, \App\Models\WorkRequest> $workRequestsAsAdvisor
+ * @property-read Collection<int, WorkRequest> $workRequestsAsAdvisor
  * @property-read int|null $work_requests_as_advisor_count
- * @method static \Database\Factories\UserFactory factory($count = null, $state = [])
+ * @method static UserFactory factory($count = null, $state = [])
  * @method static Builder<static>|User newModelQuery()
  * @method static Builder<static>|User newQuery()
  * @method static Builder<static>|User permission($permissions, bool $without = false)
@@ -91,6 +92,7 @@ use Spatie\Permission\Traits\HasRoles;
  * @method static Builder<static>|User withoutRole($roles, ?string $guard = null)
  * @method static Builder<static>|User withoutTeam($teams)
  * @mixin \Eloquent
+ * @mixin IdeHelperUser
  */
 #[UsePolicy(UserPolicy::class)]
 #[Fillable([

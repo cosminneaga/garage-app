@@ -21,9 +21,9 @@ use Laravel\Scout\Searchable;
  * @property string $name
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
- * @property-read Collection<int, \App\Models\Vehicle\VehicleModel> $models
+ * @property-read Collection<int, VehicleModel> $models
  * @property-read int|null $models_count
- * @method static \Database\Factories\Vehicle\VehicleMakeFactory factory($count = null, $state = [])
+ * @method static VehicleMakeFactory factory($count = null, $state = [])
  * @method static Builder<static>|VehicleMake newModelQuery()
  * @method static Builder<static>|VehicleMake newQuery()
  * @method static Builder<static>|VehicleMake query()
@@ -32,6 +32,7 @@ use Laravel\Scout\Searchable;
  * @method static Builder<static>|VehicleMake whereName($value)
  * @method static Builder<static>|VehicleMake whereUpdatedAt($value)
  * @mixin \Eloquent
+ * @mixin IdeHelperVehicleMake
  */
 #[Connection('vehicles')]
 #[Fillable([

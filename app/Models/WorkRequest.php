@@ -43,19 +43,19 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @property Carbon|null $updated_at
  * @property-read Collection<int, Activity> $activitiesAsSubject
  * @property-read int|null $activities_as_subject_count
- * @property-read \App\Models\Booking|null $booking
- * @property-read \App\Models\Client|null $client
- * @property-read \App\Models\Company|null $company
+ * @property-read Booking|null $booking
+ * @property-read Client|null $client
+ * @property-read Company|null $company
  * @property-read Model|\Eloquent|null $createdByActor
- * @property-read \App\Models\User|null $creator
+ * @property-read User|null $creator
  * @property-read Model|\Eloquent|null $deletedByActor
- * @property-read \App\Models\User|null $deletor
+ * @property-read User|null $deletor
  * @property-read InvoiceCollection<int, InvoiceElegantly> $invoices
  * @property-read int|null $invoices_count
  * @property-read Model|\Eloquent|null $updatedByActor
- * @property-read \App\Models\User|null $updater
- * @property-read \App\Models\Vehicle|null $vehicle
- * @property-read Collection<int, \App\Models\Workorder> $workorders
+ * @property-read User|null $updater
+ * @property-read Vehicle|null $vehicle
+ * @property-read Collection<int, Workorder> $workorders
  * @property-read int|null $workorders_count
  * @method static Builder<static>|WorkRequest newModelQuery()
  * @method static Builder<static>|WorkRequest newQuery()
@@ -80,6 +80,7 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  * @method static Builder<static>|WorkRequest withTrashed(bool $withTrashed = true)
  * @method static Builder<static>|WorkRequest withoutTrashed()
  * @mixin \Eloquent
+ * @mixin IdeHelperWorkRequest
  */
 #[Connection('mariadb')]
 #[Fillable([

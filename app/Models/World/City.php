@@ -13,8 +13,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $state_id
  * @property string $name
  * @property string $country_code
- * @property-read \App\Models\World\Country|null $country
- * @property-read \App\Models\World\State|null $state
+ * @property-read Country|null $country
+ * @property-read State|null $state
  * @method static Builder<static>|City newModelQuery()
  * @method static Builder<static>|City newQuery()
  * @method static Builder<static>|City query()
@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @method static Builder<static>|City whereName($value)
  * @method static Builder<static>|City whereStateId($value)
  * @mixin \Eloquent
+ * @mixin IdeHelperCity
  */
 #[Connection('world')]
 class City extends Model

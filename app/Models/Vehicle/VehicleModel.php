@@ -20,8 +20,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $make_id
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
- * @property-read \App\Models\Vehicle\VehicleMake $make
- * @method static \Database\Factories\Vehicle\VehicleModelFactory factory($count = null, $state = [])
+ * @property-read VehicleMake $make
+ * @method static VehicleModelFactory factory($count = null, $state = [])
  * @method static Builder<static>|VehicleModel newModelQuery()
  * @method static Builder<static>|VehicleModel newQuery()
  * @method static Builder<static>|VehicleModel query()
@@ -32,6 +32,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @method static Builder<static>|VehicleModel whereName($value)
  * @method static Builder<static>|VehicleModel whereUpdatedAt($value)
  * @mixin \Eloquent
+ * @mixin IdeHelperVehicleModel
  */
 #[Connection('vehicles')]
 #[Table('models')]

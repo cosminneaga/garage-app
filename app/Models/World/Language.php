@@ -23,6 +23,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static Builder<static>|Language whereName($value)
  * @method static Builder<static>|Language whereNameNative($value)
  * @mixin \Eloquent
+ * @mixin IdeHelperLanguage
  */
 #[Connection('world')]
 class Language extends Model

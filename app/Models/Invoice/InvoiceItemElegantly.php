@@ -21,7 +21,7 @@ use Override;
  * @property int $id
  * @property int $quantity
  * @property string|null $quantity_unit
- * @property \Brick\Money\Money|null $unit_price
+ * @property Money|null $unit_price
  * @property string|null $currency
  * @property string|null $label
  * @property string|null $description
@@ -29,13 +29,13 @@ use Override;
  * @property array<array-key, mixed>|null $metadata
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
- * @property \Brick\Money\Money|null $price_subtotal
- * @property \Brick\Money\Money|null $price_discount
- * @property \Brick\Money\Money|null $price_tax
- * @property \Brick\Money\Money|null $price
+ * @property Money|null $price_subtotal
+ * @property Money|null $price_discount
+ * @property Money|null $price_tax
+ * @property Money|null $price
  * @property InvoiceDiscountCollection<int, InvoiceDiscount>|null $discounts
  * @property InvoiceTaxCollection<int, InvoiceTax>|null $taxes
- * @property-read \App\Models\Invoice\InvoiceElegantly|null $invoice
+ * @property-read InvoiceElegantly|null $invoice
  * @method static InvoiceItemCollection<int, static> all($columns = ['*'])
  * @method static InvoiceItemCollection<int, static> get($columns = ['*'])
  * @method static Builder<static>|InvoiceItemElegantly newModelQuery()
@@ -59,6 +59,7 @@ use Override;
  * @method static Builder<static>|InvoiceItemElegantly whereUnitPrice($value)
  * @method static Builder<static>|InvoiceItemElegantly whereUpdatedAt($value)
  * @mixin \Eloquent
+ * @mixin IdeHelperInvoiceItemElegantly
  */
 #[Connection('invoices')]
 #[Table('invoice_items')]
