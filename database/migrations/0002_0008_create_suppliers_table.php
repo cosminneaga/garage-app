@@ -22,8 +22,8 @@ return new class () extends Migration {
 
             $table->auditColumns();
 
-            $table->foreignIdFor(Address::class)->nullable()->constrained()->cascadeOnDelete();
-            $table->foreignIdFor(Contact::class)->nullable()->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(Address::class)->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(Contact::class)->constrained()->cascadeOnDelete();
 
             $table->index('name', 'sup_name_idx');
             $table->index('code', 'sup_code_idx');

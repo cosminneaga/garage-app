@@ -10,9 +10,9 @@ use Illuminate\Support\Str;
 
 trait HasEnumOptions
 {
-    abstract public static function cases(): array;
-    abstract public static function from(int|string $value): static;
-    abstract public static function tryFrom(int|string $value): ?static;
+    // abstract public static function cases(): array;
+    // abstract public static function from(int|string $value): static;
+    // abstract public static function tryFrom(int|string $value): ?static;
 
     public static function labels(): Collection
     {

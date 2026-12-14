@@ -19,8 +19,8 @@ return new class () extends Migration {
             $table->boolean('active')->default(1);
             $table->string('image_path')->nullable();
 
-            $table->foreignIdFor(Address::class)->nullable()->constrained()->cascadeOnDelete();
-            $table->foreignIdFor(Contact::class)->nullable()->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(Address::class)->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(Contact::class)->constrained()->cascadeOnDelete();
 
             $table->string('password');
             $table->timestamp('email_verified_at')->nullable();

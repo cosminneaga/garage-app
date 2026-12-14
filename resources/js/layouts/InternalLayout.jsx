@@ -28,16 +28,28 @@ export default function InternalLayout({ children }) {
                     <div className="drawer-content">
                         {/* Navbar */}
                         <nav className="navbar w-full bg-base-300">
-                            <Auth>
-                                <label
-                                    htmlFor="my-drawer-4"
-                                    aria-label="open sidebar"
-                                    className="btn btn-square btn-ghost drawer-button"
-                                >
-                                    {/* Sidebar toggle icon */}
-                                    <Logs />
-                                </label>
-                            </Auth>
+                            <div>
+                                <Guest>
+                                    <Link href={route('home')} className="w-full flex flex-row justify-end pr-3">
+                                        <img
+                                            src={logo}
+                                            alt="logo"
+                                            height="50"
+                                            width="80"
+                                        />
+                                    </Link>
+                                </Guest>
+                                <Auth>
+                                    <label
+                                        htmlFor="my-drawer-4"
+                                        aria-label="open sidebar"
+                                        className="btn btn-square btn-ghost drawer-button"
+                                    >
+                                        {/* Sidebar toggle icon */}
+                                        <Logs />
+                                    </label>
+                                </Auth>
+                            </div>
                             <div className="flex flex-row justify-between items-center w-full">
                                 <div>
                                     <h3>Garage Application</h3>
@@ -102,9 +114,17 @@ export default function InternalLayout({ children }) {
 
                                                     <ul className="right-0">
                                                         <li>
-                                                            <Link href={route("profile.users.edit")} className="text-green-600">
-                                                                <UserRound size={18} />
-                                                                Profile & Settings
+                                                            <Link
+                                                                href={route(
+                                                                    "profile.users.edit",
+                                                                )}
+                                                                className="text-green-600"
+                                                            >
+                                                                <UserRound
+                                                                    size={18}
+                                                                />
+                                                                Profile &
+                                                                Settings
                                                             </Link>
                                                         </li>
                                                         <li>
@@ -137,7 +157,7 @@ export default function InternalLayout({ children }) {
                                         </div>
                                         <div className="border-y-2 border-transparent hover:border-white transition-all delay-100 duration-80 ease-in-out">
                                             <Link
-                                                href="/client/login"
+                                                href={route('client.login')}
                                                 className="no-underline! text-sm"
                                             >
                                                 Client Portal
@@ -167,7 +187,6 @@ export default function InternalLayout({ children }) {
                                         alt="logo"
                                         height="80"
                                         width="140"
-                                        className="border"
                                     />
                                 </div>
                                 {/* Sidebar content here */}

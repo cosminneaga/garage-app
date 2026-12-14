@@ -23,8 +23,8 @@ return new class () extends Migration {
             $table->rememberToken();
             $table->auditColumns();
 
-            $table->foreignIdFor(Address::class)->nullable()->constrained()->cascadeOnDelete();
-            $table->foreignIdFor(Contact::class)->nullable()->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(Address::class)->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(Contact::class)->constrained()->cascadeOnDelete();
 
             $table->index('name', 'cl_name_idx');
         });

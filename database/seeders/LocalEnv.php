@@ -72,6 +72,8 @@ class LocalEnv extends Seeder
                 'password' => 'password',
                 'active' => true,
                 'image_path' => FileStorageHelper::localReplace('database/assets/PeopleImages/ayoni.jpg', 'users'),
+                'contact_id' => Contact::factory()->create()->id,
+                'address_id' => Address::factory()->create()->id,
             ],
             [
                 'name' => 'Administrator User',
@@ -79,6 +81,8 @@ class LocalEnv extends Seeder
                 'password' => 'password',
                 'active' => true,
                 'image_path' => FileStorageHelper::localReplace('database/assets/PeopleImages/george.jpg', 'users'),
+                'contact_id' => Contact::factory()->create()->id,
+                'address_id' => Address::factory()->create()->id,
             ],
             [
                 'name' => 'Manager User',
@@ -86,12 +90,16 @@ class LocalEnv extends Seeder
                 'password' => 'password',
                 'active' => true,
                 'image_path' => FileStorageHelper::localReplace('database/assets/PeopleImages/paula.jpg', 'users'),
+                'contact_id' => Contact::factory()->create()->id,
+                'address_id' => Address::factory()->create()->id,
             ],
             [
                 'name' => 'User',
                 'email' => 'user@garage.com',
                 'password' => 'password',
                 'image_path' => FileStorageHelper::localReplace('database/assets/PeopleImages/joseph.jpg', 'users'),
+                'contact_id' => Contact::factory()->create()->id,
+                'address_id' => Address::factory()->create()->id,
             ],
         ]);
 
@@ -103,22 +111,14 @@ class LocalEnv extends Seeder
         $users[1]->memberAttach($users[2]);
         $users[2]->memberAttach($users[3]);
 
-        // 5. creating & attaching addresses & contacts
-        $users[0]->address()->associate(Address::factory()->create())->save();
-        $users[0]->contact()->associate(Contact::factory()->create())->save();
-        $users[1]->address()->associate(Address::factory()->create())->save();
-        $users[1]->contact()->associate(Contact::factory()->create())->save();
-        $users[2]->address()->associate(Address::factory()->create())->save();
-        $users[2]->contact()->associate(Contact::factory()->create())->save();
-        $users[3]->address()->associate(Address::factory()->create())->save();
-        $users[3]->contact()->associate(Contact::factory()->create())->save();
-
         // 6. creating & attach company to users
         $company = Company::factory()->create([
             'name' => 'Koepp PLC',
             'labour_rate_hourly' => 40.00,
             'tax_value' => 20.00,
             'invoice_prefix' => 'KOEPP',
+            'contact_id' => Contact::factory()->create()->id,
+            'address_id' => Address::factory()->create()->id,
         ]);
         $company->paymentMethods()->create([
             'type' => PaymentMethod::BANK_TRANSFER,
@@ -128,8 +128,6 @@ class LocalEnv extends Seeder
                 'SWIFT/BIC' => 'ACMEGB2L',
             ],
         ]);
-        $company->address()->associate(Address::factory()->create())->save();
-        $company->contact()->associate(Contact::factory()->create())->save();
         $company->users()->attach([$users[1], $users[2], $users[3]]);
 
         // 7. create first company default schedule
@@ -183,16 +181,18 @@ class LocalEnv extends Seeder
         ]);
 
         // 9. create supplier & attach to company
-        $supplier = Supplier::factory()->create();
-        $supplier->address()->associate(Address::factory()->create())->save();
-        $supplier->contact()->associate(Contact::factory()->create())->save();
+        $supplier = Supplier::factory()->create([
+            'contact_id' => Contact::factory()->create()->id,
+            'address_id' => Address::factory()->create()->id,
+        ]);
         $company->suppliers()->attach($supplier);
 
 
         // 7. create client with address & contact & attach to company
-        $client = Client::factory()->create();
-        $client->address()->associate(Address::factory()->create())->save();
-        $client->contact()->associate(Contact::factory()->create())->save();
+        $client = Client::factory()->create([
+            'contact_id' => Contact::factory()->create()->id,
+            'address_id' => Address::factory()->create()->id,
+        ]);
         $company->clients()->attach($client);
 
         // 8. create vehicle & attach to company

@@ -4,23 +4,18 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Database\Factories\AddressFactory;
 use App\Dto\Coordinates;
 use App\Models\World\City;
 use App\Models\World\Country;
 use App\Models\World\State;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Query\Expression;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Spatie\Activitylog\Models\Activity;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
@@ -128,43 +123,43 @@ class Address extends Model
      * $address->coordinates->longitude;
      * $address->coordinates->latitude;
      */
-    public function coordinates(): Attribute
-    {
-        return Attribute::make(
-            get: function ($value, array $attributes): Coordinates|null {
-                if (!$attributes['coordinates']) {
-                    return null;
-                }
+	// public function coordinates(): Attribute
+	// {
+	//     return Attribute::make(
+	//         get: function ($value, array $attributes): Coordinates|null {
+	//             if (!$attributes['coordinates']) {
+	//                 return null;
+	//             }
 
-                $result = $this
-                    ->whereKey($this->getKey())
-                    ->selectRaw('ST_Y(coordinates) as latitude, ST_X(coordinates) as longitude')
-                    ->first();
+	//             $result = $this
+	//                 ->whereKey($this->getKey())
+	//                 ->selectRaw('ST_Y(coordinates) as latitude, ST_X(coordinates) as longitude')
+	//                 ->first();
 
-                return new Coordinates(
-                    latitude: (float) $result->latitude,
-                    longitude: (float) $result->longitude
-                );
-            },
-            set: function (mixed $value): Expression|null {
-                $value = Coordinates::format($value);
-                if ($value instanceof Coordinates) {
-                    return DB::raw("ST_GeomFromText('POINT({$value->longitude} {$value->latitude})', 4326)");
-                }
+	//             return new Coordinates(
+	//                 latitude: (float) $result->latitude,
+	//                 longitude: (float) $result->longitude
+	//             );
+	//         },
+	//         set: function (mixed $value): Expression|null {
+	//             $value = Coordinates::format($value);
+	//             if ($value instanceof Coordinates) {
+	//                 return DB::raw("ST_GeomFromText('POINT({$value->longitude} {$value->latitude})', 4326)");
+	//             }
 
-                return null;
-            },
-        );
-    }
+	//             return null;
+	//         },
+	//     );
+	// }
 
-    #[Scope]
-    protected function withCoordinates(Builder $query): Builder
-    {
-        return $query->select('*')->addSelect([
-            'latitude' => DB::raw('ST_Y(coordinates) as latitude'),
-            'longitude' => DB::raw('ST_X(coordinates) as longitude'),
-        ]);
-    }
+	#[Scope]
+	protected function withCoordinates(Builder $query): Builder
+	{
+		return $query->select('*')->addSelect([
+			'latitude' => DB::raw('ST_Y(coordinates) as latitude'),
+			'longitude' => DB::raw('ST_X(coordinates) as longitude'),
+		]);
+	}
 
     public static function updateOrCreateByCoordinates(
         string|float $latitude,

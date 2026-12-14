@@ -13,7 +13,7 @@
 @plugin "@tailwindcss/typography";
 @plugin "@tailwindcss/forms";
 @plugin "daisyui" {
-    themes: corporate --default, dark ----prefersdark, dracula, coffee;
+    themes: dark, light, corporate, dracula, coffee;
     root: "#internal-layout";
     logs: true;
     /* root: ":root";

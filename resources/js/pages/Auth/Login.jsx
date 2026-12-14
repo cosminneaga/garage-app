@@ -4,7 +4,7 @@ export default function Login() {
     return (
         <>
             <form action={route('login.authenticate')} method="POST">
-                <div data-theme="dark" className="max-w-105 mx-auto p-6">
+                <div className="max-w-105 mx-auto p-6">
                     <div className="divider text-xl">Login</div>
 
                     <fieldset className="fieldset">
@@ -19,6 +19,7 @@ export default function Login() {
                                 id="email"
                                 placeholder="mail@site.com"
                                 required
+																className="input"
                             />
                         </label>
                         <div className="validator-hint hidden">
