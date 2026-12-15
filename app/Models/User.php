@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Database\Factories\UserFactory;
 use App\Enums\UserRole;
 use App\Policies\UserPolicy;
+use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
@@ -162,6 +162,11 @@ class User extends Authenticatable
     {
         return $this->hasRole(UserRole::USER);
     }
+
+		public function isMe(User $user): bool
+		{
+			return $this->id === $user->id;
+		}
 
     public function chart(): array
     {

@@ -3,7 +3,6 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Override;
 
 class UpdateContactRequest extends FormRequest
 {
@@ -15,11 +14,11 @@ class UpdateContactRequest extends FormRequest
         return $this->user()->can('update', $this->route('contact'));
     }
 
-    #[Override]
-    protected function prepareForValidation()
-    {
-        $this->replace($this->input('contact', ''));
-    }
+    // #[Override]
+    // protected function prepareForValidation()
+    // {
+    //     $this->replace($this->input('contact', ''));
+    // }
 
     /**
      * Get the validation rules that apply to the request.

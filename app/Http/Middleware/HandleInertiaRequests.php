@@ -53,6 +53,7 @@ class HandleInertiaRequests extends Middleware
                 'permissions' => $user?->permissions->pluck('name') ?? [],
             ] : null,
             'logo' => asset('logo-4x3.webp'),
+            'flash' => fn () => $request->session()->get('message'),
         ];
     }
 }

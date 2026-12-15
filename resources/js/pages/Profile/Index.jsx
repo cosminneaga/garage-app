@@ -1,13 +1,21 @@
 import { Link, useForm } from "@inertiajs/react";
 
 export default function Profile({ data, slug, label, tabs }) {
-    const { data: formData, setData, put, processing, errors } = useForm({
+    const {
+        data: formData,
+        setData,
+        put,
+        processing,
+        errors,
+        isDirty,
+    } = useForm({
         name: data.name,
         email: data.email,
     });
 
     const submit = (e) => {
         e.preventDefault();
+        if (!isDirty) return;
         put(route("profile.users.update", data.id));
     };
 
@@ -27,9 +35,7 @@ export default function Profile({ data, slug, label, tabs }) {
             </div>
 
             <div className="bg-base-200 p-4">
-                {JSON.stringify(formData, null, 2)}
-
-                <form method="PUT" action="#" onSubmit={submit}>
+                <form onSubmit={submit}>
                     <fieldset className="fieldset">
                         <legend className="fieldset-legend">Name</legend>
                         <input
@@ -40,7 +46,7 @@ export default function Profile({ data, slug, label, tabs }) {
                             className="input"
                             onChange={(e) => setData("name", e.target.value)}
                         />
-                        <p className="label">Your name</p>
+                        <p className="label">John Doe</p>
                     </fieldset>
                     <fieldset className="fieldset">
                         <legend className="fieldset-legend">Email</legend>
@@ -52,12 +58,18 @@ export default function Profile({ data, slug, label, tabs }) {
                             className="input"
                             onChange={(e) => setData("email", e.target.value)}
                         />
-                        <p className="label">Your Email</p>
+                        <p className="label">johndoe@garage.com</p>
                     </fieldset>
 
-										<div className="mt-4">
-											<button type="submit" className="btn" disabled={processing}>Submit</button>
-										</div>
+                    <div className="mt-4">
+                        <button
+                            type="submit"
+                            className="btn btn-primary"
+                            disabled={processing || !isDirty}
+                        >
+                            Submit
+                        </button>
+                    </div>
                 </form>
             </div>
         </>

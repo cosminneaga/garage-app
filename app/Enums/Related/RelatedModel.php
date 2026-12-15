@@ -90,7 +90,7 @@ enum RelatedModel: string
             self::INVOICE_ITEM => InvoiceItem::withTrashed()->findOrFail($id),
             self::SUPPLIER => Supplier::withTrashed()->findOrFail($id),
             self::PART => Part::withTrashed()->findOrFail($id),
-            self::USER => User::withTrashed()->findOrFail($id),
+            self::USER => User::findOrFail($id),
             self::VEHICLE => Vehicle::withTrashed()->findOrFail($id),
             self::WORK_REQUEST => WorkRequest::withTrashed()->findOrFail($id),
             self::WORKORDER => Workorder::withTrashed()->findOrFail($id),

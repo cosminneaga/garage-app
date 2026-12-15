@@ -1,6 +1,10 @@
 import { usePage, Link } from "@inertiajs/react";
+import { useEffect } from "react";
+
 import Auth from "../features/auth/Auth";
 import Guest from "../features/auth/Guest";
+
+import { ToastContainer, toast } from "react-toastify";
 
 import {
     Logs,
@@ -13,12 +17,31 @@ import {
 } from "lucide-react";
 
 export default function InternalLayout({ children }) {
-    const { logo, auth } = usePage().props;
+    const { logo, auth, flash, errors } = usePage().props;
+
+    // ! ERRORS & ALERTS from session flash
+    useEffect(() => {
+        toast(flash?.message, {
+            type: flash?.type ?? "info",
+        });
+
+        Object.values(errors).forEach((ent) => {
+            toast(ent, {
+                type: "error",
+            });
+        });
+    }, [flash, errors]);
 
     return (
         <>
-            <header>
-                {/* <img src={route('files.users.avatar', auth.id)} alt="" /> */}
+            <ToastContainer
+                stacked
+                limit={10}
+                pauseOnFocusLoss={false}
+                role="alert"
+            />
+
+            <header className="relative">
                 <div className="drawer lg:drawer-open">
                     <input
                         id="my-drawer-4"
@@ -30,7 +53,10 @@ export default function InternalLayout({ children }) {
                         <nav className="navbar w-full bg-base-300">
                             <div>
                                 <Guest>
-                                    <Link href={route('home')} className="w-full flex flex-row justify-end pr-3">
+                                    <Link
+                                        href={route("home")}
+                                        className="w-full flex flex-row justify-end pr-3"
+                                    >
                                         <img
                                             src={logo}
                                             alt="logo"
@@ -92,56 +118,28 @@ export default function InternalLayout({ children }) {
                                                 </Link>
                                             </li>
                                             <li>
-                                                <details>
-                                                    <summary>
-                                                        Profile
-                                                        <div className="avatar">
-                                                            <div className="w-5 rounded-full">
-                                                                <img
-                                                                    src={
-                                                                        auth
-                                                                            ? route(
-                                                                                  "files.users.avatar",
-                                                                                  auth.id,
-                                                                              )
-                                                                            : ""
-                                                                    }
-                                                                    alt=""
-                                                                />
-                                                            </div>
+                                                <Link
+                                                    href={route(
+                                                        "profile.users.edit",
+                                                    )}
+                                                >
+                                                    Profile
+                                                    <div className="avatar">
+                                                        <div className="w-5 rounded-full">
+                                                            <img
+                                                                src={
+                                                                    auth
+                                                                        ? route(
+                                                                              "files.users.avatar",
+                                                                              auth.id,
+                                                                          )
+                                                                        : ""
+                                                                }
+                                                                alt=""
+                                                            />
                                                         </div>
-                                                    </summary>
-
-                                                    <ul className="right-0">
-                                                        <li>
-                                                            <Link
-                                                                href={route(
-                                                                    "profile.users.edit",
-                                                                )}
-                                                                className="text-green-600"
-                                                            >
-                                                                <UserRound
-                                                                    size={18}
-                                                                />
-                                                                Profile &
-                                                                Settings
-                                                            </Link>
-                                                        </li>
-                                                        <li>
-                                                            <Link
-                                                                href={route(
-                                                                    "logout",
-                                                                )}
-                                                                className="text-red-600"
-                                                            >
-                                                                <HouseArrowRight
-                                                                    size={18}
-                                                                />
-                                                                Logout
-                                                            </Link>
-                                                        </li>
-                                                    </ul>
-                                                </details>
+                                                    </div>
+                                                </Link>
                                             </li>
                                         </ul>
                                     </Auth>
@@ -157,7 +155,7 @@ export default function InternalLayout({ children }) {
                                         </div>
                                         <div className="border-y-2 border-transparent hover:border-white transition-all delay-100 duration-80 ease-in-out">
                                             <Link
-                                                href={route('client.login')}
+                                                href={route("client.login")}
                                                 className="no-underline! text-sm"
                                             >
                                                 Client Portal
@@ -180,8 +178,8 @@ export default function InternalLayout({ children }) {
                                 aria-label="close sidebar"
                                 className="drawer-overlay"
                             ></label>
-                            <div className="flex min-h-full flex-col items-start bg-base-200 is-drawer-close:w-14 is-drawer-open:w-64 p-2">
-                                <div className="w-full flex flex-row justify-end">
+                            <div className="grid grid-rows-[auto_1fr] min-h-full bg-base-200 is-drawer-close:w-14 is-drawer-open:w-64 p-2">
+                                <div className="w-full flex flex-row justify-center">
                                     <img
                                         src={logo}
                                         alt="logo"
@@ -189,36 +187,54 @@ export default function InternalLayout({ children }) {
                                         width="140"
                                     />
                                 </div>
-                                {/* Sidebar content here */}
-                                <ul className="menu w-full grow space-y-3 -mx-4">
-                                    {/* List item */}
-                                    <li>
-                                        <button
-                                            className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
-                                            data-tip="Homepage"
-                                        >
-                                            {/* Home icon */}
-                                            <House size={20} />
-                                            <span className="is-drawer-close:hidden">
-                                                Homepage
-                                            </span>
-                                        </button>
-                                    </li>
+                                <div className="grid grid-rows-12 pt-4">
+                                    {/* Sidebar content here */}
+                                    <ul className="menu w-full grow space-y-3 -mx-3 row-span-11">
+                                        {/* List item */}
+                                        <li>
+                                            <Link
+                                                className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                                                data-tip="Homepage"
+																								href={route('home')}
+                                            >
+                                                {/* Home icon */}
+                                                <House size={20} />
+                                                <span className="is-drawer-close:hidden">
+                                                    Homepage
+                                                </span>
+                                            </Link>
+                                        </li>
 
-                                    {/* List item */}
-                                    <li>
-                                        <button
-                                            className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
-                                            data-tip="Settings"
-                                        >
-                                            {/* Settings icon */}
-                                            <Settings size={20} />
-                                            <span className="is-drawer-close:hidden">
-                                                Settings
-                                            </span>
-                                        </button>
-                                    </li>
-                                </ul>
+                                        {/* List item */}
+                                        <li>
+                                            <button
+                                                className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                                                data-tip="Settings"
+                                            >
+                                                {/* Settings icon */}
+                                                <Settings size={20} />
+                                                <span className="is-drawer-close:hidden">
+                                                    Settings
+                                                </span>
+                                            </button>
+                                        </li>
+                                    </ul>
+
+                                    <ul className="menu w-full grow space-y-3 -mx-3">
+                                        <li>
+                                            <Link
+                                                className="is-drawer-close:tooltip is-drawer-close:tooltip-right text-red-600"
+                                                data-tip="Logout"
+                                                href={route("logout")}
+                                            >
+                                                <HouseArrowRight size={20} />
+                                                <span className="is-drawer-close:hidden">
+                                                    Logout
+                                                </span>
+                                            </Link>
+                                        </li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
                     </Auth>

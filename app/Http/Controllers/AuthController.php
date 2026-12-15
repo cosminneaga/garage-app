@@ -47,12 +47,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return redirect()
-            ->intended(route('home'))
-            ->with(self::flashMessage(
-                'success',
-                'Login successful',
-                'You are logged in and can now access your account.',
-            ));
+            ->intended(route('home'));
     }
 
     public function logout(Request $request)

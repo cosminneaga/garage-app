@@ -40,6 +40,10 @@ class UserPolicy implements StandardPolicyInterface
 
     public function update(User $user, mixed $model): bool
     {
+				if ($user->isMe($model)) {
+					return true;
+				}
+				
         Permission::isSuper();
 
         if (!Permission::can(UserPermission::USER, 'update')) {

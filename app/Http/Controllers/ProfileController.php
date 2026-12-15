@@ -19,64 +19,56 @@ use Inertia\Response;
 
 class ProfileController extends Controller
 {
-    public function edit(Request $request): Response
-    {
-        $user = Auth::user();
+	public function edit(Request $request): Response
+	{
+		$user = Auth::user();
 
-        $tabs = ['details', 'contact', 'address', 'settings'];
+		$tabs = ['details', 'contact', 'address', 'settings'];
 
-        return match ($request->query('tab')) {
-            $tabs[0] => Inertia::render('Profile/Index', ResourcesUser::tab($tabs[0], $user->only(ResourcesUser::PROFILE->fields()), $tabs)),
-            $tabs[1] => Inertia::render('Profile/Contact', ResourcesUser::tab($tabs[1], $user->contact->only(ResourcesContact::BASIC->fields()), $tabs)),
-            $tabs[2] => Inertia::render(
-                'Profile/Address',
-                ResourcesUser::tab(
-                    $tabs[2],
-                    Address::select(ResourcesAddress::BASIC->fields())->with(['country', 'state', 'city'])->find($user->address->id),
-                    $tabs
-                )
-            ),
-            $tabs[3] => Inertia::render('Profile/Settings', ResourcesUser::tab($tabs[3], $user->settings->only(ResourcesUserSettings::BASIC->fields()), $tabs)),
-            default => Inertia::render('Profile/Index', ResourcesUser::tab($tabs[0], $user->only(ResourcesUser::PROFILE->fields()), $tabs)),
-        };
-    }
+		return match ($request->query('tab')) {
+			$tabs[0] => Inertia::render('Profile/Index', ResourcesUser::tab($tabs[0], $user->only(ResourcesUser::PROFILE->fields()), $tabs)),
+			$tabs[1] => Inertia::render('Profile/Contact', ResourcesUser::tab($tabs[1], $user->contact->only(ResourcesContact::BASIC->fields()), $tabs)),
+			$tabs[2] => Inertia::render(
+				'Profile/Address',
+				ResourcesUser::tab(
+					$tabs[2],
+					Address::select(ResourcesAddress::BASIC->fields())->with(['country', 'state', 'city'])->find($user->address->id),
+					$tabs
+				)
+			),
+			$tabs[3] => Inertia::render('Profile/Settings', ResourcesUser::tab($tabs[3], $user->settings->only(ResourcesUserSettings::BASIC->fields()), $tabs)),
+			default => Inertia::render('Profile/Index', ResourcesUser::tab($tabs[0], $user->only(ResourcesUser::PROFILE->fields()), $tabs)),
+		};
+	}
 
-    public function clientEdit()
-    {
-        $user = Auth::guard('client')->user();
+	public function clientEdit()
+	{
+		$user = Auth::guard('client')->user();
 
-        return match (request()->query('tab')) {
-            'statistics' => view('pages.client.portal.profile.statistics', ['user' => $user]),
-            'contacts' => view('pages.client.portal.profile.contacts', ['user' => $user]),
-            'addresses' => view('pages.client.portal.profile.addresses', [
-                'user' => $user,
-                'countries' => [],
-            ]),
-            'settings' => view('pages.client.portal.profile.settings', ['user' => $user]),
-            default => Inertia::render('Profile/Index'),
-        };
-    }
+		return match (request()->query('tab')) {
+			'statistics' => view('pages.client.portal.profile.statistics', ['user' => $user]),
+			'contacts' => view('pages.client.portal.profile.contacts', ['user' => $user]),
+			'addresses' => view('pages.client.portal.profile.addresses', [
+				'user' => $user,
+				'countries' => [],
+			]),
+			'settings' => view('pages.client.portal.profile.settings', ['user' => $user]),
+			default => Inertia::render('Profile/Index'),
+		};
+	}
 
-    public function update(
-        UpdateProfileRequest $request,
-        // Request $request,
-        UserUpdateAction $action
-    ): RedirectResponse {
-        dd($request->safe()->all());
+	public function update(
+		UpdateProfileRequest $request,
+		UserUpdateAction $action
+	): RedirectResponse {
+		$user = Auth::guard('web')->user() ?? Auth::guard('client')->user();
+		$action->handle($request->safe()->all(), $user);
 
-        $user = Auth::guard('web')->user() ?? Auth::guard('client')->user();
-        $action->handle($request->safe()->all(), $user);
-
-        return back()
-            ->with(self::flashMessage(
-                'success',
-                'Profile updated',
-                'Your profile has been updated successfully',
-            ));
-    }
-
-    public function clientUpdate(Request $request): void
-    {
-        //
-    }
+		return back()
+			->with(self::flashMessage(
+				'success',
+				'Profile updated',
+				'Your profile has been updated successfully',
+			));
+	}
 }
