@@ -24,6 +24,7 @@
         "@tailwindcss/typography": "^0.5.19",
         "@tailwindcss/vite": "^4.3.5",
         "alpinejs": "^3.15.11",
+        "debounce": "^4.0.0",
         "dropzone": "^6.3.5",
         "flowbite": "^4.0.2",
         "laravel-echo": "^2.4.0",
@@ -36,6 +37,7 @@
         "react-dom": "^19.3.1",
         "react-toastify": "^11.2.0",
         "tailwindcss": "^4.3.5",
+        "use-debounce": "^10.1.1",
         "ziggy-js": "^2.7.0"
     }
 }
