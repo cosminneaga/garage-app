@@ -3,63 +3,121 @@ import { Search } from "lucide-react";
 import debounce from "debounce";
 import { useDebouncedCallback } from "use-debounce";
 
-export default function SearchQuery({ name, label, description = "" }) {
+export default function SearchQuery({
+    name,
+    label,
+    route_name,
+    mapping = { selector: "id", label: "name" },
+    description = "",
+}) {
     const isFirstRender = useRef(true);
-    const [value, setValue] = useState("");
-		const [selected, setSelected] = useState(null);
-    const [data, setData] = useState([]);
-    const [dropdown, setDropdown] = useState(true);
+    const listRef = useRef(null);
+    const processing = useRef(false);
+    const [search, setSearch] = useState({
+        id: null,
+        name: "",
+        action: "render",
+    });
+    const previousSearch = useRef(search);
+    const [listData, setListData] = useState([]);
 
     const fetchData = debounce(async (search) => {
-        const res = await fetch(route("search.countries", { search: search }), {
+        const res = await fetch(route(route_name, { search: search }), {
             method: "QUERY",
         });
-        setData(await res.json());
+        setListData(await res.json());
+				// listRef.current?.scrollTo({
+        //     top: listRef.current.scrollHeight,
+        //     behavior: "smooth",
+        // });
+				console.log('exec')
+				listRef.current.scrollTop = listRef.current.scrollHeight;
     }, 750);
-
     const debounced = useDebouncedCallback((v) => fetchData(v), 750);
-    useEffect(() => debounced(value), [value]);
+
+    useEffect(() => {
+        if (isFirstRender.current) {
+            isFirstRender.current = false;
+            return;
+        }
+
+        if (
+            search.action === "input-focus" &&
+            previousSearch.current.action === "input-focus"
+        ) {
+            return;
+        }
+
+        if (search.action === "item-click") {
+            return;
+        }
+
+        debounced(search.name);
+        previousSearch.current = search;
+    }, [search]);
+
+    const onItemClick = (item) => {
+        document.activeElement?.blur();
+        setSearch({
+            id: item[mapping.selector],
+            name: item[mapping.label],
+            action: "item-click",
+        });
+    };
 
     return (
         <>
-            <div className="dropdown">
+            <div className="dropdown w-full">
                 <fieldset className="fieldset">
                     <legend className="fieldset-legend">{label}</legend>
-                    <label className="input">
+                    <label className="input relative">
                         <Search size="20" />
                         <input
-                            type="search"
+                            type="text"
                             required
                             placeholder="Search"
                             name={`${name}-search`}
                             id={`${name}-search`}
-                            // onKeyUp={(e) => setValue(e.target.value)}
-                            onChange={(e) => setValue(e.target.value)}
-                            defaultValue={value}
+                            onChange={(e) =>
+                                setSearch({
+                                    id: null,
+                                    name: e.target.value,
+                                    action: "input-value",
+                                })
+                            }
+                            onFocus={(e) =>
+                                setSearch({
+                                    id: null,
+                                    name: e.target.value,
+                                    action: "input-focus",
+                                })
+                            }
+                            value={search.name}
                             tabIndex={0}
+                            className="z-1"
                         />
-												<input
-													name={name}
-													id={name}
-													className="hidden"
-													defaultValue={selected}
-													onChange={() => setDropdown(false)}
-												/>
+                        <input
+                            name={name}
+                            id={name}
+                            className="hidden absolute top-0 left-0 z-0"
+                            defaultValue={search.id}
+                        />
                     </label>
                     <p className="label">{description}</p>
                 </fieldset>
 
                 <ul
                     tabIndex={-1}
-                    className="dropdown-content menu bg-base-100 rounded-box z-1 p-2 shadow-sm w-full"
+                    className="dropdown-content menu bg-base-100 rounded-box py-2 px-4 shadow-sm z-1"
+                    ref={listRef}
                 >
-                    {data.map((d) => (
+                    {listData.map((item) => (
                         <li
-                            key={d.id}
+                            key={item[mapping.selector]}
                             className="py-2 text-xs opacity-60 tracking-wide hover:opacity-100! hover:cursor-pointer!"
-														onClick={() => {setDropdown(false); setSelected(d.id); setValue(d.name);}}
+                            onClick={() => onItemClick(item)}
                         >
-                            {d.name}
+                            {item[mapping.label]}
                         </li>
                     ))}
                 </ul>

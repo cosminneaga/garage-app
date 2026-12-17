@@ -44,6 +44,16 @@ export default function Address({ data, slug, label, tabs }) {
 
             <div className="bg-base-300 p-4">
                 <form onSubmit={submit}>
+                    
+										{/* country_id */}
+                    <SearchQuery
+                        name="country_id"
+                        label="Country"
+                        description="Select one of the countries listed"
+                        mapping={{ selector: "id", label: "name" }}
+                        route_name="search.countries"
+                    />
+										
                     <fieldset className="fieldset">
                         <legend className="fieldset-legend">Street Name</legend>
                         <input
@@ -122,9 +132,6 @@ export default function Address({ data, slug, label, tabs }) {
                         />
                         <p className="label">2T</p>
                     </fieldset>
-
-                    {/* country_id */}
-                    <SearchQuery name="country_id" label="Country" description="Select one of the countries listed" />
                 </form>
             </div>
         </>
