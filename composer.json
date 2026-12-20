@@ -13,7 +13,6 @@
         "barryvdh/laravel-dompdf": "^3.1",
         "blade-ui-kit/blade-heroicons": "^2.7",
         "elegantly/laravel-invoices": "^6.2",
-        "inertiajs/inertia-laravel": "^3.8",
         "itsgoingd/clockwork": "^5.3",
         "laravel/framework": "^13.0",
         "laravel/octane": "^2.20",
@@ -27,8 +26,7 @@
         "spatie/laravel-activitylog": "^5.0",
         "spatie/laravel-permission": "^7.2",
         "spiral/roadrunner-cli": "^2.6.0",
-        "spiral/roadrunner-http": "^3.3.0",
-        "tightenco/ziggy": "^2.7"
+        "spiral/roadrunner-http": "^3.3.0"
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^3.7",
@@ -60,15 +58,12 @@
     },
     "scripts": {
         "migrate:world" : [
-			"@php artisan world:refresh --force",
+						"@php artisan world:refresh --force",
             "@php -d memory_limit=2G artisan db:seed --class=WorldSeeder"
         ],
         "migrate:vehicle": [
             "@php artisan migrate:refresh --database=vehicles --path=database/migrations/vehicles",
             "@php -d memory_limit=2G artisan db:seed --class=VehicleSeeder"
-        ],
-        "migrate:invoice": [
-            "@php artisan migrate:refresh --database=invoices --path=database/migrations/invoices"
         ],
         "migrate:local": [
             "@php artisan migrate:fresh",
@@ -122,8 +117,15 @@
             "@php artisan key:generate",
             "@php artisan migrate --force",
             "bun install",
-            "npm run build"
+            "npm run build",
+						"@php artisan octane:install"
         ],
+				"setup:roadrunner": [
+					"wget https://github.com/roadrunner-server/roadrunner/releases/download/v3.5.0/roadrunner-3.5.0-linux-amd64.tar.gz",
+					"tar -xzf roadrunner-3.5.0-linux-amd64.tar.gz",
+					"cp roadrunner-3.5.0-linux-amd64/rr .",
+					"chmod +x rr"
+				],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
             "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan octane:start --server=roadrunner --watch --host=0.0.0.0\" \"php artisan reverb:start\" \"php artisan queue:listen --tries=1 --timeout=0\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite --kill-others"
