@@ -31,6 +31,7 @@ enum UserPermission: string
     case INVOICE_LINE_ITEM = 'invoice_line_item';
 
     case USER = 'user';
+		case USER_SETTING = 'user_setting';
     case MANAGER = 'manager';
 
     case CAR_DATA = 'car_data';
@@ -60,6 +61,7 @@ enum UserPermission: string
             self::INVOICE_ITEM => 'Invoice Item',
 
             self::USER => 'User',
+						self::USER_SETTING => 'User Settings',
             self::MANAGER => 'Manager',
 
             self::CAR_DATA => 'Car Data',

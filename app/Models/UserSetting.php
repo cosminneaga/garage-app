@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Policies\UserSettingsPolicy;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Support\Carbon;
-use Illuminate\Database\Eloquent\Collection;
-use Spatie\Activitylog\Models\Activity;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
+use Spatie\Activitylog\Models\Activity;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 
 /**
@@ -37,6 +39,7 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
 #[Fillable([
     'default_company',
 ])]
+#[UsePolicy(UserSettingsPolicy::class)]
 class UserSetting extends Model
 {
     use LogsActivity;

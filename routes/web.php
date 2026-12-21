@@ -19,6 +19,7 @@ use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SuperController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\UserSettingsController;
 use App\Http\Controllers\VehicleController;
 use App\Http\Controllers\VehicleInfoController;
 use App\Http\Controllers\WorkorderController;
@@ -57,9 +58,13 @@ Route::controller(ProfileController::class)
     ->group(function () {
         Route::get('/profile/users', 'edit')->name('profile.users.edit');
         Route::put('/profile/users', 'update')->name('profile.users.update');
-
-
     });
+
+Route::controller(UserSettingsController::class)
+->middleware(['auth'])
+->group(function () {
+    Route::put('/users/{user}/settings', 'update')->name('users.settings.update');
+});
 
 // Route::controller(AuthController::class)
 //     ->middleware('guest')
