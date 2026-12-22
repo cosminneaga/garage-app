@@ -44,16 +44,44 @@ export default function Address({ data, slug, label, tabs }) {
 
             <div className="bg-base-300 p-4">
                 <form onSubmit={submit}>
-                    
-										{/* country_id */}
-                    <SearchQuery
-                        name="country_id"
-                        label="Country"
-                        description="Select one of the countries listed"
-                        mapping={{ selector: "id", label: "name" }}
-                        route_name="search.countries"
-                    />
-										
+                    {/* country_id */}
+                    <div className="flex gap-2">
+                        <SearchQuery
+                            name="country_id"
+                            label="Country"
+                            description="Select one of the countries listed"
+                            mapping={{ selector: "id", label: "name" }}
+                            route_name="search.countries"
+                            onChange={(country_id) =>
+                                setData("country_id", country_id)
+                            }
+                        />
+
+                        <SearchQuery
+                            name="state_id"
+                            label="State"
+                            description="Select one of the states listed"
+                            mapping={{ selector: "id", label: "name" }}
+                            route_name="search.countries.states"
+                            route_parameters={{ country: formData.country_id }}
+                            onChange={(state_id) =>
+                                setData("state_id", state_id)
+                            }
+                            key={`state-${formData.country_id}`}
+                        />
+
+                        <SearchQuery
+                            name="city_id"
+                            label="City"
+                            description="Select one of the cities listed"
+                            mapping={{ selector: "id", label: "name" }}
+                            route_name="search.states.cities"
+                            route_parameters={{ state: formData.state_id }}
+                            onChange={(state_id) => setData("city_id", city_id)}
+                            key={`city-${formData.state_id}`}
+                        />
+                    </div>
+
                     <fieldset className="fieldset">
                         <legend className="fieldset-legend">Street Name</legend>
                         <input
@@ -132,6 +160,16 @@ export default function Address({ data, slug, label, tabs }) {
                         />
                         <p className="label">2T</p>
                     </fieldset>
+
+                    <div className="mt-4">
+                        <button
+                            type="submit"
+                            className="btn btn-primary"
+                            disabled={processing || !isDirty}
+                        >
+                            Submit
+                        </button>
+                    </div>
                 </form>
             </div>
         </>

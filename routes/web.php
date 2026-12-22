@@ -336,7 +336,6 @@ Route::controller(WorldController::class)
     // ->middleware(['auth'])
     ->group(function () {
         Route::get('/country/{country}', 'country')->name('world.country');
-        Route::match(['QUERY'], '/search/countries', 'index')->name('search.countries');
     });
 
 
@@ -418,5 +417,10 @@ Route::controller(SearchController::class)
     ->group(function () {
         Route::match(['QUERY'], '/companies/{company}/clients', 'companyClient')->name('companies.clients.search');
         Route::match(['QUERY'], '/companies/{company}/vehicles', 'companyVehicle')->name('companies.vehicles.search');
+
         Route::match(['QUERY'], '/vehicle/info/makes/search', 'vehicleInfo')->name('vehicle.info.makes.search');
+
+        Route::match(['QUERY'], '/search/countries', 'countries')->name('search.countries');
+				Route::match(['QUERY'], '/search/countries/{country}/states', 'states')->name('search.countries.states');
+				Route::match(['QUERY'], '/search/states/{state}/cities', 'cities')->name('search.states.cities');
     });

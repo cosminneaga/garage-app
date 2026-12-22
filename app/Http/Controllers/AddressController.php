@@ -66,7 +66,7 @@ class AddressController extends Controller
         string|int $model_id
     ): RedirectResponse {
         self::guard('update', $request, $model_id);
-        $this->authorize('update', self::$entity->address);
+        $this->authorize('update', $address);
         self::$entity->address->update($request->safe()->all());
 
         return back()

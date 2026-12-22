@@ -38,30 +38,8 @@ return [
     */
 
     'accepted_locales' => [
-        'ar',
-        'az',
-        'bn',
-        'br',
-        'de',
         'en',
-        'es',
-        'fa',
-        'fr',
-        'hr',
-        'hu',
-        'hy',
-        'it',
-        'ja',
-        'kr',
-        'ne',
-        'nl',
-        'pl',
-        'pt',
         'ro',
-        'ru',
-        'sw',
-        'tr',
-        'zh',
     ],
 
     /*
@@ -77,7 +55,7 @@ return [
         'timezones' => true,
         'currencies' => true,
         'languages' => true,
-        'geolocate' => true,
+        'geolocate' => false,
     ],
 
     /*

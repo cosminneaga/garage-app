@@ -3,13 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Enums\Related\RelatedModel;
+use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\Company;
 use App\Models\Vehicle;
 use App\Models\Vehicle\VehicleMake;
+use App\Models\World\Country;
+use App\Models\World\State;
 use App\Traits\RelatedModelGuard;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class SearchController extends Controller
 {
@@ -60,4 +64,40 @@ class SearchController extends Controller
 
         return response()->json($clients);
     }
+		
+		public function countries(Request $request): JsonResponse
+    {
+        $search = $request->string('search')->value();
+        $countries = DB::connection('world')
+            ->table('countries')
+            ->where('name', 'LIKE', "%{$search}%")
+            ->limit(10)
+            ->get();
+
+        return response()->json($countries);
+    }
+
+		public function states(Request $request, Country $country): JsonResponse
+		{
+			$search = $request->string('search')->value();
+			$states = DB::connection('world')
+				->table('states')
+				->where('country_id', $country->id)
+				->where('name', 'LIKE', "%{$search}%")
+				->get();
+
+			return response()->json($states);
+		}
+
+		public function cities(Request $request, State $state): JsonResponse
+		{
+			$search = $request->string('search')->value();
+			$cities = DB::connection('world')
+				->table('cities')
+				->where('state_id', $state->id)
+				->where('name', 'LIKE', "%{$search}%")
+				->get();
+
+			return response()->json($cities);
+		}
 }

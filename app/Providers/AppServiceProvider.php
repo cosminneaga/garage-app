@@ -25,6 +25,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+				ini_set('memory_limit', '1G');
+
         Gate::before(function ($user): ?bool {
             if (! $user->active) {
                 return false;

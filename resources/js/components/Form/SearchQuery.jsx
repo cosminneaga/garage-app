@@ -9,6 +9,9 @@ export default function SearchQuery({
     route_name,
     mapping = { selector: "id", label: "name" },
     description = "",
+    route_parameters = {},
+    onInput,
+    onChange,
 }) {
     const isFirstRender = useRef(true);
     const listRef = useRef(null);
@@ -22,16 +25,19 @@ export default function SearchQuery({
     const [listData, setListData] = useState([]);
 
     const fetchData = debounce(async (search) => {
-        const res = await fetch(route(route_name, { search: search }), {
-            method: "QUERY",
-        });
+        const res = await fetch(
+            route(route_name, { search: search, ...route_parameters }),
+            {
+                method: "QUERY",
+            },
+        );
         setListData(await res.json());
-				// listRef.current?.scrollTo({
+        // listRef.current?.scrollTo({
         //     top: listRef.current.scrollHeight,
         //     behavior: "smooth",
         // });
-				console.log('exec')
-				listRef.current.scrollTop = listRef.current.scrollHeight;
+
+        listRef.current.scrollTop = listRef.current.scrollHeight;
     }, 750);
     const debounced = useDebouncedCallback((v) => fetchData(v), 750);
 
@@ -40,6 +46,8 @@ export default function SearchQuery({
             isFirstRender.current = false;
             return;
         }
+
+				onChange(search.id)
 
         if (
             search.action === "input-focus" &&
@@ -78,20 +86,20 @@ export default function SearchQuery({
                             placeholder="Search"
                             name={`${name}-search`}
                             id={`${name}-search`}
-                            onChange={(e) =>
+                            onChange={(e) => {
                                 setSearch({
-                                    id: null,
+                                    id: search.id,
                                     name: e.target.value,
                                     action: "input-value",
-                                })
-                            }
-                            onFocus={(e) =>
+                                });
+                            }}
+                            onFocus={(e) => {
                                 setSearch({
-                                    id: null,
+                                    id: search.id,
                                     name: e.target.value,
                                     action: "input-focus",
-                                })
-                            }
+                                });
+                            }}
                             value={search.name}
                             tabIndex={0}
                             className="z-1"
@@ -108,7 +116,7 @@ export default function SearchQuery({
 
                 <ul
                     tabIndex={-1}
-                    className="dropdown-content menu bg-base-100 rounded-box py-2 px-4 shadow-sm z-1"
+                    className="dropdown-content bg-base-100 rounded-box py-2 px-4 shadow-sm z-99 max-h-45 overflow-y-auto"
                     ref={listRef}
                 >
                     {listData.map((item) => (

@@ -58,12 +58,12 @@
     },
     "scripts": {
         "migrate:world" : [
-						"@php artisan world:refresh --force",
-            "@php -d memory_limit=2G artisan db:seed --class=WorldSeeder"
+						"@php -d memory_limit=1G artisan migrate:fresh --database=world --path=database/migrations/world",
+            "@php -d memory_limit=1G artisan db:seed --class=WorldSeeder"
         ],
         "migrate:vehicle": [
-            "@php artisan migrate:refresh --database=vehicles --path=database/migrations/vehicles",
-            "@php -d memory_limit=2G artisan db:seed --class=VehicleSeeder"
+            "@php -d memory_limit=1G artisan migrate:refresh --database=vehicles --path=database/migrations/vehicles",
+            "@php -d memory_limit=1G artisan db:seed --class=VehicleSeeder"
         ],
         "migrate:local": [
             "@php artisan migrate:fresh",
@@ -128,7 +128,7 @@
 				],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan octane:start --server=roadrunner --watch --host=0.0.0.0\" \"php artisan reverb:start\" \"php artisan queue:listen --tries=1 --timeout=0\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite --kill-others"
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan octane:start --server=roadrunner --watch\" \"php artisan reverb:start\" \"php artisan queue:listen --tries=1 --timeout=0\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite --kill-others"
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",

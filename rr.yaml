@@ -1,0 +1,12 @@
+version: "3"
+
+http:
+  address: 0.0.0.0:8000
+  pool:
+    num_workers: 4
+    supervisor:
+      watch_tick: 5s
+      ttl: 0s
+      idle_ttl: 0s
+      max_worker_memory: 256
+      exec_ttl: 0s
