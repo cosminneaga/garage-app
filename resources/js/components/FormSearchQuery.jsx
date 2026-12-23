@@ -3,7 +3,7 @@ import { Search } from "lucide-react";
 import debounce from "debounce";
 import { useDebouncedCallback } from "use-debounce";
 
-export default function SearchQuery({
+export default function FormSearchQuery({
     name,
     label,
     description = "",

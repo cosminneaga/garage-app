@@ -19,12 +19,15 @@ class UpdateProfileRequest extends FormRequest
 
     public function rules(): array
     {
+				$guard = Auth::getDefaultDriver();
+
         return [
             'name' =>               ['required', 'string', 'max:255'],
             'email' =>              ['required', 'email', 'max:255'],
             'image' =>              ['nullable', 'mimes:png,jpg,jpeg,webp', 'max:5000'],
             'password' =>           ['sometimes', 'nullable', 'string'],
-            'password_confirmed' => ['required_with:password', 'nullable', 'string', 'same:password'],
+            'confirm' => 						['required_with:password', 'nullable', 'string', 'same:password'],
+						'old_password' =>				['required_with:password,confirm', 'nullable', 'string', 'current_password:'.$guard]
         ];
     }
 }

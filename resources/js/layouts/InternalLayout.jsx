@@ -20,18 +20,17 @@ export default function InternalLayout({ children }) {
 		const { flash } = usePage();
     const { logo, auth, errors } = usePage().props;
 
-    // ! ERRORS & ALERTS from session flash
     useEffect(() => {
         toast(flash?.message, {
             type: flash?.type ?? "info",
         });
 
-        Object.values(errors).forEach((ent) => {
-            toast(ent, {
-                type: "error",
-            });
-        });
-    }, [flash, errors]);
+        // Object.values(errors).forEach((ent) => {
+        //     toast(ent, {
+        //         type: "error",
+        //     });
+        // });
+    }, [flash]);
 
     return (
         <>

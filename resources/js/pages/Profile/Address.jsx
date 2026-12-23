@@ -1,6 +1,6 @@
 import { Link, Form } from "@inertiajs/react";
 import { useState } from "react";
-import SearchQuery from "../../components/Form/SearchQuery";
+import FormSearchQuery from "../../components/FormSearchQuery";
 
 export default function Address({ data, slug, label, tabs, auth }) {
     const [address, setAddress] = useState({
@@ -31,7 +31,7 @@ export default function Address({ data, slug, label, tabs, auth }) {
                     disableWhileProcessing
                     className="inert:opacity-50 inert:pointer-events-none grid gap-2 grid-cols-1 md:grid-cols-3"
                 >
-                    <SearchQuery
+                    <FormSearchQuery
                         name="country_id"
                         label="Country"
                         description="Select one of the countries listed"
@@ -41,7 +41,7 @@ export default function Address({ data, slug, label, tabs, auth }) {
                         onChange={(id) => setAddress({ ...address, country_id: id })}
                     />
 
-                    <SearchQuery
+                    <FormSearchQuery
                         name="state_id"
                         label="State"
                         description="Select one of the states listed"
@@ -55,7 +55,7 @@ export default function Address({ data, slug, label, tabs, auth }) {
                         key={`state-${address.country_id}`}
                     />
 
-                    <SearchQuery
+                    <FormSearchQuery
                         name="city_id"
                         label="City"
                         description="Select one of the cities listed"
