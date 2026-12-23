@@ -1,27 +1,6 @@
-import { Link, useForm } from "@inertiajs/react";
+import { Link, Form } from "@inertiajs/react";
 
 export default function Contact({ data, slug, label, tabs, auth }) {
-    const {
-        data: formData,
-        setData,
-        put,
-        processing,
-        errors,
-        isDirty,
-    } = useForm({
-        email: data.email,
-        mobile: data.mobile,
-        landline: data.landline,
-        url: data.url,
-        info: data.info,
-    });
-
-    const submit = (e) => {
-        e.preventDefault();
-        if (!isDirty) return;
-        put(route("contact.user.update", [data.id, auth.id]));
-    };
-
     return (
         <>
             <div role="tablist" className="tabs">
@@ -38,16 +17,20 @@ export default function Contact({ data, slug, label, tabs, auth }) {
             </div>
 
             <div className="bg-base-300 p-4">
-                <form onSubmit={submit}>
+                <Form
+                    action={route("contact.user.update", [data.id, auth.id])}
+                    method="PUT"
+                    disableWhileProcessing
+                    className="inert:opacity-50 inert:pointer-events-none"
+                >
                     <fieldset className="fieldset">
                         <legend className="fieldset-legend">Email</legend>
                         <input
                             type="email"
                             name="email"
                             id="email"
-                            value={formData.email}
+                            defaultValue={data.email}
                             className="input"
-                            onChange={(e) => setData("email", e.target.value)}
                         />
                         <p className="label">johndoe@garage.com</p>
                     </fieldset>
@@ -57,9 +40,8 @@ export default function Contact({ data, slug, label, tabs, auth }) {
                             type="text"
                             name="mobile"
                             id="mobile"
-                            value={formData.mobile}
+                            defaultValue={data.mobile}
                             className="input"
-                            onChange={(e) => setData("mobile", e.target.value)}
                         />
                         <p className="label">+(469) 4536.3893</p>
                     </fieldset>
@@ -69,9 +51,8 @@ export default function Contact({ data, slug, label, tabs, auth }) {
                             type="text"
                             name="landline"
                             id="landline"
-                            value={formData.landline}
+                            defaultValue={data.landline}
                             className="input"
-                            onChange={(e) => setData("landline", e.target.value)}
                         />
                         <p className="label">+(469) 4536.3893</p>
                     </fieldset>
@@ -81,33 +62,30 @@ export default function Contact({ data, slug, label, tabs, auth }) {
                             type="text"
                             name="url"
                             id="url"
-                            value={formData.url}
+                            defaultValue={data.url}
                             className="input"
-                            onChange={(e) => setData("url", e.target.value)}
                         />
                         <p className="label">https://www.johndoe.com</p>
                     </fieldset>
                     <fieldset className="fieldset">
                         <legend className="fieldset-legend">Info</legend>
-												<textarea
-													name="info"
-													id="info"
-													value={formData.info}
-													className="textarea"
-													onChange={(e) => setData("info", e.target.value)}
-												></textarea>
+                        <textarea
+                            name="info"
+                            id="info"
+                            defaultValue={data.info}
+                            className="textarea"
+                        ></textarea>
                     </fieldset>
 
                     <div className="mt-4">
                         <button
                             type="submit"
                             className="btn btn-primary"
-                            disabled={processing || !isDirty}
                         >
-                            Submit
+                            Update
                         </button>
                     </div>
-                </form>
+                </Form>
             </div>
         </>
     );

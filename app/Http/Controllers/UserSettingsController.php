@@ -14,9 +14,7 @@ class UserSettingsController extends Controller
     public function update(UpdateUserSettingsRequest $request, User $user)
     {
         UserSetting::where('user_id', $user->id)
-            ->update([
-                'default_company' => $request->safe()->input('default_company'),
-            ]);
+            ->update($request->safe()->all());
 
         return back()->with(self::flashMessage(
             'success',

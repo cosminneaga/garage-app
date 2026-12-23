@@ -17,7 +17,8 @@ import {
 } from "lucide-react";
 
 export default function InternalLayout({ children }) {
-    const { logo, auth, flash, errors } = usePage().props;
+		const { flash } = usePage();
+    const { logo, auth, errors } = usePage().props;
 
     // ! ERRORS & ALERTS from session flash
     useEffect(() => {
@@ -123,6 +124,7 @@ export default function InternalLayout({ children }) {
                                                         "profile.users.edit",
                                                     )}
                                                 >
+																										<UserRound size={17} />
                                                     Profile
                                                     <div className="avatar">
                                                         <div className="w-5 rounded-full">

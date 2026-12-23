@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Enums\PaymentMethod;
+use App\Enums\Ui\ThemeEnum;
 use App\Enums\UserRole;
 use App\Enums\WeekDays;
 use App\Helpers\FileStorageHelper;
@@ -172,12 +173,15 @@ class LocalEnv extends Seeder
         // 8. create & set default_company for created users
         $users[1]->settings()->create([
             'default_company' => $company->id,
+						'theme' => ThemeEnum::LIGHT->value
         ]);
         $users[2]->settings()->create([
             'default_company' => $company->id,
+						'theme' => ThemeEnum::LIGHT->value
         ]);
         $users[3]->settings()->create([
             'default_company' => $company->id,
+						'theme' => ThemeEnum::LIGHT->value
         ]);
 
         // 9. create supplier & attach to company

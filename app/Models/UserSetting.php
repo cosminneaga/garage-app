@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\Ui\ThemeEnum;
 use App\Policies\UserSettingsPolicy;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
@@ -38,11 +39,23 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
  */
 #[Fillable([
     'default_company',
+		'theme',
 ])]
 #[UsePolicy(UserSettingsPolicy::class)]
 class UserSetting extends Model
 {
     use LogsActivity;
+
+		protected $attributes = [
+			'theme' => ThemeEnum::LIGHT->value,
+		];
+
+		protected function casts(): array
+		{
+			return [
+				'theme' => ThemeEnum::class
+			];
+		}
 
     public function user(): BelongsTo
     {

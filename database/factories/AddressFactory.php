@@ -2,7 +2,6 @@
 
 namespace Database\Factories;
 
-use App\Dto\Coordinates;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -21,7 +20,7 @@ class AddressFactory extends Factory
             'number' => fake()->buildingNumber(),
             'name' => fake()->streetName(),
             'postcode' => fake()->postcode(),
-            'coordinates' => new Coordinates(fake()->latitude(), fake()->longitude()),
+            // 'coordinates' => new Coordinates(fake()->latitude(), fake()->longitude()),
             'building' => fake()->buildingNumber(),
             'floor' => fake()->buildingNumber(),
             'unit' => fake()->buildingNumber(),

@@ -13,6 +13,7 @@ use Exception;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class ContactController extends Controller
 {
@@ -66,12 +67,11 @@ class ContactController extends Controller
         self::guard('update', $request, $model_id);
         $contact->update($request->safe()->all());
 
-        return back()
-            ->with(self::flashMessage(
-                'success',
-                'Resource updated',
-                'Contact updated successfully'
-            ));
+				return Inertia::flash([
+					'type' => 'success',
+					'title' => 'Resource updated',
+					'message' => 'Contact updated successfully'
+				])->back();
     }
 
     public function modelDestroy(

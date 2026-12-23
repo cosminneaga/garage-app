@@ -49,11 +49,11 @@ class HandleInertiaRequests extends Middleware
                 'email' => $user->email,
                 'active' => $user->active,
                 'avatar' => Storage::disk('local')->response($user->image_path),
-                'roles' => $user?->roles->pluck('name') ?? [],
-                'permissions' => $user?->permissions->pluck('name') ?? [],
+                'roles' => $user->roles->pluck('name') ?? [],
+                'permissions' => $user->permissions->pluck('name') ?? [],
+								'settings' => $user->settings,
             ] : null,
             'logo' => asset('logo-4x3.webp'),
-            'flash' => fn () => $request->session()->get('message'),
         ];
     }
 }

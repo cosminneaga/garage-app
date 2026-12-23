@@ -1,23 +1,6 @@
-import { Link, useForm } from "@inertiajs/react";
+import { Link, Form } from "@inertiajs/react";
 
 export default function Settings({ data, slug, label, tabs, auth }) {
-
-    const {
-        data: formData,
-        setData,
-        put,
-        processing,
-        errors,
-        isDirty,
-    } = useForm({
-        default_company: data.default_company,
-    });
-
-    const submit = (e) => {
-        e.preventDefault();
-        if (!isDirty) return;
-        put(route("users.settings.update", auth.id));
-    };
 
     return (
         <>
@@ -35,7 +18,13 @@ export default function Settings({ data, slug, label, tabs, auth }) {
             </div>
 
             <div className="bg-base-300 p-4">
-                <form onSubmit={submit}>
+                <Form
+                    action={route("users.settings.update", auth.id)}
+                    method="PUT"
+                    disableWhileProcessing
+                    className="inert:opacity-50 inert:pointer-events-none"
+                    onSuccess={(d) => window.location.reload()}
+                >
                     <legend className="fieldset-legend">
                         Select a company
                     </legend>
@@ -44,8 +33,7 @@ export default function Settings({ data, slug, label, tabs, auth }) {
                             name="default_company"
                             id="default_company"
                             className="input"
-                            defaultValue={formData.default_company}
-														onChange={(e) => setData("default_company", e.target.value)}
+                            defaultValue={auth.settings.default_company}
                         >
                             {data.available_companies.map((company) => (
                                 <option key={company.id} value={company.id}>
@@ -57,17 +45,30 @@ export default function Settings({ data, slug, label, tabs, auth }) {
                             Companies that you are linked to
                         </p>
                     </fieldset>
+                    <fieldset className="fieldset">
+                        <select
+                            name="theme"
+                            id="theme"
+                            className="input"
+                            defaultValue={auth.settings.theme}
+                        >
+                            {data.themes.map((t) => (
+                                <option key={t.value} value={t.value}>
+                                    {t.label}
+                                </option>
+                            ))}
+                        </select>
+                        <p className="label">
+                            Choose the desired application theme
+                        </p>
+                    </fieldset>
 
                     <div className="mt-4">
-                        <button
-                            type="submit"
-                            className="btn btn-primary"
-                            disabled={processing || !isDirty}
-                        >
-                            Submit
+                        <button type="submit" className="btn btn-primary">
+                            Update
                         </button>
                     </div>
-                </form>
+                </Form>
             </div>
         </>
     );

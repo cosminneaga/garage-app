@@ -13,6 +13,7 @@ use Exception;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class AddressController extends Controller
 {
@@ -69,12 +70,11 @@ class AddressController extends Controller
         $this->authorize('update', $address);
         self::$entity->address->update($request->safe()->all());
 
-        return back()
-            ->with(self::flashMessage(
-                'success',
-                'Resource updated',
-                'Address updated successfully'
-            ));
+				return Inertia::flash([
+					'type' => 'success',
+					'title' => 'Resource updated',
+					'message' => 'Address updated successfully'
+				])->back();
     }
 
     public function modelDestroy(

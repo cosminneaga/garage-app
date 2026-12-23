@@ -71,6 +71,7 @@ class SearchController extends Controller
         $countries = DB::connection('world')
             ->table('countries')
             ->where('name', 'LIKE', "%{$search}%")
+						->orWhere('id', $search)
             ->limit(10)
             ->get();
 
@@ -83,7 +84,7 @@ class SearchController extends Controller
 			$states = DB::connection('world')
 				->table('states')
 				->where('country_id', $country->id)
-				->where('name', 'LIKE', "%{$search}%")
+				->where(fn ($query) => $query->where('name', 'LIKE', "%{$search}%")->orWhere('id', $search))
 				->get();
 
 			return response()->json($states);
@@ -95,7 +96,7 @@ class SearchController extends Controller
 			$cities = DB::connection('world')
 				->table('cities')
 				->where('state_id', $state->id)
-				->where('name', 'LIKE', "%{$search}%")
+				->where(fn ($query) => $query->where('name', 'LIKE', "%{$search}%")->orWhere('id', $search))
 				->get();
 
 			return response()->json($cities);

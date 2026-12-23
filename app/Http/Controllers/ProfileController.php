@@ -10,9 +10,9 @@ use App\Enums\Resources\ResourcesCompany;
 use App\Enums\Resources\ResourcesContact;
 use App\Enums\Resources\ResourcesUser;
 use App\Enums\Resources\ResourcesUserSettings;
+use App\Enums\Ui\ThemeEnum;
 use App\Http\Requests\UpdateProfileRequest;
 use App\Models\Address;
-use App\Traits\ResponseMessage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -21,9 +21,6 @@ use Inertia\Response;
 
 class ProfileController extends Controller
 {
-	
-		use ResponseMessage;		 
-
     public function edit(Request $request): Response
     {
         $user = Auth::user();
@@ -46,6 +43,7 @@ class ProfileController extends Controller
                 ResourcesUser::tab($tabs[3], [
                     ...$user->settings->only(ResourcesUserSettings::BASIC->fields()),
                     'available_companies' => $user->companies->map(fn ($company) => $company->only(ResourcesCompany::BASIC->fields())),
+										'themes' => ThemeEnum::options(),
                 ], $tabs)
             ),
             default => Inertia::render('Profile/Index', ResourcesUser::tab($tabs[0], $user->only(ResourcesUser::PROFILE->fields()), $tabs)),
@@ -75,11 +73,10 @@ class ProfileController extends Controller
         $user = Auth::guard('web')->user() ?? Auth::guard('client')->user();
         $action->handle($request->safe()->all(), $user);
 
-        return back()
-            ->with(self::flashMessage(
-                'success',
-                'Profile updated',
-                'Your profile has been updated successfully',
-            ));
+				return Inertia::flash([
+					'type' => 'success',
+					'title' => 'Profile updated',
+					'message' => 'Your profile has been updated successfully'
+				])->back();
     }
 }

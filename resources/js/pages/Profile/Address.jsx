@@ -1,31 +1,13 @@
-import { Link, useForm } from "@inertiajs/react";
+import { Link, Form } from "@inertiajs/react";
+import { useState } from "react";
 import SearchQuery from "../../components/Form/SearchQuery";
 
-export default function Address({ data, slug, label, tabs }) {
-    const {
-        data: formData,
-        setData,
-        put,
-        processing,
-        errors,
-        isDirty,
-    } = useForm({
-        name: data.name,
-        number: data.number,
-        postcode: data.postcode,
-        unit: data.unit,
-        floor: data.floor,
-        building: data.building,
+export default function Address({ data, slug, label, tabs, auth }) {
+    const [address, setAddress] = useState({
         country_id: data.country_id,
         state_id: data.state_id,
         city_id: data.city_id,
     });
-
-    const submit = (e) => {
-        e.preventDefault();
-        if (!isDirty) return;
-        put(route("address.user.update", [data.id, auth.id]));
-    };
 
     return (
         <>
@@ -43,44 +25,49 @@ export default function Address({ data, slug, label, tabs }) {
             </div>
 
             <div className="bg-base-300 p-4">
-                <form onSubmit={submit}>
-                    {/* country_id */}
-                    <div className="flex gap-2">
-                        <SearchQuery
-                            name="country_id"
-                            label="Country"
-                            description="Select one of the countries listed"
-                            mapping={{ selector: "id", label: "name" }}
-                            route_name="search.countries"
-                            onChange={(country_id) =>
-                                setData("country_id", country_id)
-                            }
-                        />
+                <Form
+                    action={route("address.user.update", [data.id, auth.id])}
+                    method="PUT"
+                    disableWhileProcessing
+                    className="inert:opacity-50 inert:pointer-events-none grid gap-2 grid-cols-1 md:grid-cols-3"
+                >
+                    <SearchQuery
+                        name="country_id"
+                        label="Country"
+                        description="Select one of the countries listed"
+                        mapping={{ selector: "id", label: "name" }}
+                        route_name="search.countries"
+												defaultValue={data.country_id}
+                        onChange={(id) => setAddress({ ...address, country_id: id })}
+                    />
 
-                        <SearchQuery
-                            name="state_id"
-                            label="State"
-                            description="Select one of the states listed"
-                            mapping={{ selector: "id", label: "name" }}
-                            route_name="search.countries.states"
-                            route_parameters={{ country: formData.country_id }}
-                            onChange={(state_id) =>
-                                setData("state_id", state_id)
-                            }
-                            key={`state-${formData.country_id}`}
-                        />
+                    <SearchQuery
+                        name="state_id"
+                        label="State"
+                        description="Select one of the states listed"
+                        mapping={{ selector: "id", label: "name" }}
+                        route_name="search.countries.states"
+                        route_parameters={{ country: address.country_id }}
+												defaultValue={data.state_id}
+                        onChange={(id) =>
+                            setAddress({ ...address, state_id: id })
+                        }
+                        key={`state-${address.country_id}`}
+                    />
 
-                        <SearchQuery
-                            name="city_id"
-                            label="City"
-                            description="Select one of the cities listed"
-                            mapping={{ selector: "id", label: "name" }}
-                            route_name="search.states.cities"
-                            route_parameters={{ state: formData.state_id }}
-                            onChange={(state_id) => setData("city_id", city_id)}
-                            key={`city-${formData.state_id}`}
-                        />
-                    </div>
+                    <SearchQuery
+                        name="city_id"
+                        label="City"
+                        description="Select one of the cities listed"
+                        mapping={{ selector: "id", label: "name" }}
+                        route_name="search.states.cities"
+                        route_parameters={{ state: address.state_id }}
+												defaultValue={data.city_id}
+                        onChange={(id) =>
+                            setAddress({ ...address, city_id: id })
+                        }
+                        key={`city-${address.state_id}`}
+                    />
 
                     <fieldset className="fieldset">
                         <legend className="fieldset-legend">Street Name</legend>
@@ -88,9 +75,8 @@ export default function Address({ data, slug, label, tabs }) {
                             type="text"
                             name="name"
                             id="name"
-                            value={formData.name}
+                            defaultValue={data.name}
                             className="input"
-                            onChange={(e) => setData("name", e.target.value)}
                         />
                         <p className="label">Flower Street</p>
                     </fieldset>
@@ -102,9 +88,8 @@ export default function Address({ data, slug, label, tabs }) {
                             type="text"
                             name="number"
                             id="number"
-                            value={formData.number}
+                            defaultValue={data.number}
                             className="input"
-                            onChange={(e) => setData("number", e.target.value)}
                         />
                         <p className="label">Flower Street</p>
                     </fieldset>
@@ -114,11 +99,8 @@ export default function Address({ data, slug, label, tabs }) {
                             type="text"
                             name="postcode"
                             id="postcode"
-                            value={formData.postcode}
+                            defaultValue={data.postcode}
                             className="input"
-                            onChange={(e) =>
-                                setData("postcode", e.target.value)
-                            }
                         />
                         <p className="label">362 9203</p>
                     </fieldset>
@@ -128,9 +110,8 @@ export default function Address({ data, slug, label, tabs }) {
                             type="text"
                             name="unit"
                             id="unit"
-                            value={formData.unit}
+                            defaultValue={data.unit}
                             className="input"
-                            onChange={(e) => setData("unit", e.target.value)}
                         />
                         <p className="label">Unit 1B</p>
                     </fieldset>
@@ -140,9 +121,8 @@ export default function Address({ data, slug, label, tabs }) {
                             type="text"
                             name="floor"
                             id="floor"
-                            value={formData.floor}
+                            defaultValue={data.floor}
                             className="input"
-                            onChange={(e) => setData("floor", e.target.value)}
                         />
                         <p className="label">3rd</p>
                     </fieldset>
@@ -152,25 +132,18 @@ export default function Address({ data, slug, label, tabs }) {
                             type="text"
                             name="building"
                             id="building"
-                            value={formData.building}
+                            defaultValue={data.building}
                             className="input"
-                            onChange={(e) =>
-                                setData("building", e.target.value)
-                            }
                         />
                         <p className="label">2T</p>
                     </fieldset>
 
                     <div className="mt-4">
-                        <button
-                            type="submit"
-                            className="btn btn-primary"
-                            disabled={processing || !isDirty}
-                        >
-                            Submit
+                        <button type="submit" className="btn btn-primary">
+                            Update
                         </button>
                     </div>
-                </form>
+                </Form>
             </div>
         </>
     );

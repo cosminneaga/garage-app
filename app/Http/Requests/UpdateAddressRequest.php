@@ -5,7 +5,6 @@ namespace App\Http\Requests;
 use App\Enums\UserPermission;
 use App\Helpers\Permission;
 use Illuminate\Foundation\Http\FormRequest;
-use Override;
 
 class UpdateAddressRequest extends FormRequest
 {
@@ -15,12 +14,6 @@ class UpdateAddressRequest extends FormRequest
     public function authorize(): bool
     {
         return Permission::can(UserPermission::ADDRESS, 'update');
-    }
-
-    #[Override]
-    protected function prepareForValidation()
-    {
-        $this->replace($this->input('address', []));
     }
 
     /**

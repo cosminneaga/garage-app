@@ -6,71 +6,55 @@ import { useDebouncedCallback } from "use-debounce";
 export default function SearchQuery({
     name,
     label,
-    route_name,
-    mapping = { selector: "id", label: "name" },
     description = "",
+    defaultValue = null,
+    route_name,
     route_parameters = {},
+    mapping = { selector: "id", label: "name" },
     onInput,
     onChange,
 }) {
-    const isFirstRender = useRef(true);
-    const listRef = useRef(null);
-    const processing = useRef(false);
-    const [search, setSearch] = useState({
-        id: null,
-        name: "",
-        action: "render",
-    });
-    const previousSearch = useRef(search);
-    const [listData, setListData] = useState([]);
+    const [value, setValue] = useState(defaultValue);
+    const [search, setSearch] = useState("");
+    const [list, setList] = useState([]);
+    const render = useRef(true);
 
-    const fetchData = debounce(async (search) => {
+    const fetchData = async (search, parameters) => {
         const res = await fetch(
-            route(route_name, { search: search, ...route_parameters }),
+            route(route_name, { ...parameters, search: search }),
             {
                 method: "QUERY",
             },
         );
-        setListData(await res.json());
-        // listRef.current?.scrollTo({
-        //     top: listRef.current.scrollHeight,
-        //     behavior: "smooth",
-        // });
-
-        listRef.current.scrollTop = listRef.current.scrollHeight;
-    }, 750);
-    const debounced = useDebouncedCallback((v) => fetchData(v), 750);
+        const json = await res.json();
+        setList(json);
+        return json;
+    };
+    const debounced = useDebouncedCallback((v, p) => fetchData(v, p), 750);
 
     useEffect(() => {
-        if (isFirstRender.current) {
-            isFirstRender.current = false;
+        if (render.current && defaultValue) {
+            render.current = false;
+            async function finit() {
+                const res = await fetchData(defaultValue, route_parameters);
+                res && res[0] && setSearch(res[0][mapping.label]);
+            }
+            finit();
             return;
         }
 
-				onChange(search.id)
-
-        if (
-            search.action === "input-focus" &&
-            previousSearch.current.action === "input-focus"
-        ) {
-            return;
-        }
-
-        if (search.action === "item-click") {
-            return;
-        }
-
-        debounced(search.name);
-        previousSearch.current = search;
+        debounced(search, route_parameters);
     }, [search]);
+
+    useEffect(() => {
+        onChange && onChange(value);
+        onInput && onInput(value);
+    }, [value]);
 
     const onItemClick = (item) => {
         document.activeElement?.blur();
-        setSearch({
-            id: item[mapping.selector],
-            name: item[mapping.label],
-            action: "item-click",
-        });
+        setSearch(item[mapping.label]);
+        setValue(item[mapping.selector]);
     };
 
     return (
@@ -86,21 +70,9 @@ export default function SearchQuery({
                             placeholder="Search"
                             name={`${name}-search`}
                             id={`${name}-search`}
-                            onChange={(e) => {
-                                setSearch({
-                                    id: search.id,
-                                    name: e.target.value,
-                                    action: "input-value",
-                                });
-                            }}
-                            onFocus={(e) => {
-                                setSearch({
-                                    id: search.id,
-                                    name: e.target.value,
-                                    action: "input-focus",
-                                });
-                            }}
-                            value={search.name}
+                            onInput={(e) => setSearch(e.target.value)}
+                            onFocus={(e) => fetchData(search, route_parameters)}
+                            value={search}
                             tabIndex={0}
                             className="z-1"
                         />
@@ -108,7 +80,8 @@ export default function SearchQuery({
                             name={name}
                             id={name}
                             className="hidden absolute top-0 left-0 z-0"
-                            defaultValue={search.id}
+                            value={value}
+                            onInput={(e) => setValue(e.target.value)}
                         />
                     </label>
                     <p className="label">{description}</p>
@@ -117,9 +90,8 @@ export default function SearchQuery({
                 <ul
                     tabIndex={-1}
                     className="dropdown-content bg-base-100 rounded-box py-2 px-4 shadow-sm z-99 max-h-45 overflow-y-auto"
-                    ref={listRef}
                 >
-                    {listData.map((item) => (
+                    {list.map((item) => (
                         <li
                             key={item[mapping.selector]}
                             className="py-2 text-xs opacity-60 tracking-wide hover:opacity-100! hover:cursor-pointer!"

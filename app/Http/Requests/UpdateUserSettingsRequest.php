@@ -25,7 +25,8 @@ class UpdateUserSettingsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'default_company' => ['required','integer','exists:companies,id'],
+            'default_company' => 		['required','integer','exists:companies,id'],
+						'theme'=>								['required', 'string'],
         ];
     }
 }

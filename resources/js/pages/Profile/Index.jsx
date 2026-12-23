@@ -1,24 +1,6 @@
-import { Link, useForm } from "@inertiajs/react";
+import { Link, Form } from "@inertiajs/react";
 
-export default function Profile({ data, slug, label, tabs }) {
-    const {
-        data: formData,
-        setData,
-        put,
-        processing,
-        errors,
-        isDirty,
-    } = useForm({
-        name: data.name,
-        email: data.email,
-    });
-
-    const submit = (e) => {
-        e.preventDefault();
-        if (!isDirty) return;
-        put(route("profile.users.update", data.id));
-    };
-
+export default function Profile({ data, slug, label, tabs, auth }) {
     return (
         <>
             <div role="tablist" className="tabs">
@@ -35,16 +17,20 @@ export default function Profile({ data, slug, label, tabs }) {
             </div>
 
             <div className="bg-base-200 p-4">
-                <form onSubmit={submit}>
+                <Form
+                    action={route("profile.users.update", auth.id)}
+                    method="PUT"
+                    disableWhileProcessing
+                    className="inert:opacity-50 inert:pointer-events-none"
+								>
                     <fieldset className="fieldset">
                         <legend className="fieldset-legend">Name</legend>
                         <input
                             type="text"
                             name="name"
                             id="name"
-                            value={formData.name}
+                            defaultValue={data.name}
                             className="input"
-                            onChange={(e) => setData("name", e.target.value)}
                         />
                         <p className="label">John Doe</p>
                     </fieldset>
@@ -54,9 +40,8 @@ export default function Profile({ data, slug, label, tabs }) {
                             type="email"
                             name="email"
                             id="email"
-                            value={formData.email}
+                            defaultValue={data.email}
                             className="input"
-                            onChange={(e) => setData("email", e.target.value)}
                         />
                         <p className="label">johndoe@garage.com</p>
                     </fieldset>
@@ -65,12 +50,11 @@ export default function Profile({ data, slug, label, tabs }) {
                         <button
                             type="submit"
                             className="btn btn-primary"
-                            disabled={processing || !isDirty}
                         >
-                            Submit
+                            Update
                         </button>
                     </div>
-                </form>
+                </Form>
             </div>
         </>
     );
